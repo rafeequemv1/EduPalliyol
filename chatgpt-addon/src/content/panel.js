@@ -50,7 +50,8 @@
       h('input', {
         type: 'checkbox',
         checked: !!EPG.settings[key],
-        onchange: async (e) => { await EPG.saveSetting(key, e.target.checked); after && after(e.target.checked); }
+        // Read the value before awaiting: inside a shadow root, e.target is cleared once the event ends.
+        onchange: async (e) => { const on = e.target.checked; await EPG.saveSetting(key, on); after && after(on); }
       }),
       h('span', { class: 'tog-ui' }),
       h('span', { class: 'tog-txt' }, h('b', null, label), help ? h('small', null, help) : null)

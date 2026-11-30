@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Live demo — EduPalliyol Companion</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/features/playground/mock.css">
+<link rel="stylesheet" href="/features/playground/ext/page.css">
+<link rel="stylesheet" href="/features/playground/tour.css">
+</head>
+<body>
+  <div class="chrome" aria-hidden="false">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <button class="navbtn" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="navbtn" type="button" aria-label="Reload page" id="reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+    <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>chatgpt.com</b><span id="urlpath"></span></span></div>
+    <div class="ext-icons"><img src="/assets/logo-mark-32.png" alt="EduPalliyol Companion extension" title="EduPalliyol Companion"></div>
+  </div>
+  <div class="app">
+    <nav class="side" aria-label="Chat history">
+      <div class="side-top"><span class="mark">C</span><button class="cbtn" type="button" aria-label="Close sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
+      <a class="side-item" data-testid="create-new-chat-button" id="newchat" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>New chat</a>
+      <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search chats</div>
+      <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Library</div>
+      <div class="side-h">Chats</div>
+      <div id="chatlist"></div>
+      <div class="side-user"><span class="avatar">A</span><div>Anu Thomas<small>Plus</small></div></div>
+    </nav>
+    <main class="main">
+      <header class="top">
+        <button class="model" type="button" data-testid="model-switcher-dropdown-button">ChatGPT 5 <span>▾</span></button>
+        <button class="share" type="button">Share</button>
+      </header>
+      <div class="thread" id="thread"></div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <button class="cbtn" type="button" aria-label="Add files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div id="prompt-textarea" class="ProseMirror" contenteditable="true" role="textbox" aria-label="Message ChatGPT"></div>
+          <button class="cbtn" type="button" aria-label="Voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button id="send" type="button" data-testid="send-button" aria-label="Send prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+        <p class="disclaimer">Live demo of the EduPalliyol Companion extension on a ChatGPT-style page. Not affiliated with OpenAI.</p>
+      </div>
+    </main>
+  </div>
+  <div id="tour-layer"></div>
+
+  <script src="/features/playground/shim.js"></script>
+  <script src="/features/playground/mock.js"></script>
+  <script src="/features/playground/seeds.js"></script>
+  <!-- The real extension code, copied from chatgpt-addon/src/content by tools/build_features.py -->
+  <script src="/features/playground/ext/core.js"></script>
+  <script src="/features/playground/ext/dom.js"></script>
+  <script src="/features/playground/ext/markdown.js"></script>
+  <script src="/features/playground/ext/api.js"></script>
+  <script src="/features/playground/ext/prompts.js"></script>
+  <script src="/features/playground/ext/study.js"></script>
+  <script src="/features/playground/ext/rules.js"></script>
+  <script src="/features/playground/ext/safety.js"></script>
+  <script src="/features/playground/ext/usage.js"></script>
+  <script src="/features/playground/ext/composer.js"></script>
+  <script src="/features/playground/ext/panel.js"></script>
+  <script src="/features/playground/ext/main.js"></script>
+  <script src="/features/playground/tour.js"></script>
+</body>
+</html>

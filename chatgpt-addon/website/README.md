@@ -18,7 +18,8 @@ Plain static HTML, no build step. Hosted on Vercel, `vercel.json` turns on clean
 | `site-extra.css` | The few styles the template doesn't have |
 | `theme-chatgpt.css` | ChatGPT-style colours, type and buttons (loaded last) |
 | `assets/` | Logo, favicon, OG image, product screenshots |
-| `features/demo.js`, `features/demo.css` | Animated demos on the features page (one scripted scene per feature) |
+| `features/play.js`, `features/play.css` | The live demo frame on the features page (Watch / Try it yourself / Restart) |
+| `features/playground/` | The live demo itself: a ChatGPT-style page (`mock.*`) running the **real extension code** (`ext/`, copied by the build script) with a Chrome stand-in (`shim.js`), starting data per demo (`seeds.js`) and the guided tours (`tour.*`) |
 | `tools/build_features.py` | Builds the features and privacy pages, copying the header and footer from `index.html` |
 
 ## Common changes
@@ -29,9 +30,11 @@ Plain static HTML, no build step. Hosted on Vercel, `vercel.json` turns on clean
 - **Edit features page text:** edit the `F` list in `tools/build_features.py`, then run
   `python3 chatgpt-addon/website/tools/build_features.py`.
 - **Change the header or footer:** edit `index.html`, then run the build script so the other pages match.
-- **Edit a demo:** each feature's scene is in the `SCENES` object in `features/demo.js`: a `setup` that draws the
-  starting screen, then `steps` of `[caption, async function (a) { … }]` using helpers such as `a.click`, `a.type`,
-  `a.stream`, `a.toast` and `a.overlay`. Demos only run while on screen, loop, restart when you switch features,
-  and wait for Play when the visitor prefers reduced motion. Screenshots remain as a fallback without JavaScript.
+- **Edit a demo:** tours are in `TOURS` in `features/playground/tour.js`. Each step has a `say` caption, a `target`
+  (the element to ring), a `done` check (when the visitor has done it), and an `act` that performs it in Watch mode.
+  Starting data per demo is in `seeds.js`; chats and canned answers are in `mock.js`. Open
+  `/features/playground/?scene=rules&mode=try` to work on one directly.
+- **After changing the extension:** run the build script — it copies `src/content` into `features/playground/ext`,
+  so the demos always run the current extension.
 - **Refresh screenshots:** run `node chatgpt-addon/tests/make-screenshots.js`. It drives the real extension on
   `tests/marketing-mock.html` and writes WebP files to `assets/`.

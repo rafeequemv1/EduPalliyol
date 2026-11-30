@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/features/features.css">
-    <link rel="stylesheet" href="/features/demo.css">
+    <link rel="stylesheet" href="/features/play.css">
     <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="/site-extra.css">
     <link rel="stylesheet" href="/theme-chatgpt.css">
@@ -134,7 +134,7 @@
           <div class="md-panel-intro">
             <p class="eyebrow">EduPalliyol Companion</p>
             <h1>See every feature</h1>
-            <p class="lead">Each feature answers a complaint ChatGPT users raise again and again. Pick one on the left, or a card below, to watch it work.</p>
+            <p class="lead">Each feature answers a complaint ChatGPT users raise again and again. Pick one on the left, or a card below: watch it work, then try it yourself. The demos run the real extension.</p>
             <div class="feature-hero-cta">
               <a class="button button-primary button-lg" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
               <a class="button button-ghost button-lg" href="/#pricing">It's free — see why</a>
@@ -186,7 +186,7 @@
             <p class="lead">Whatever you type is saved as you type, every chat you open is copied into your browser, and recent prompts can be resent in one click.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> Long answers die with "network error" mid-reply, chats sometimes fail to load or lose messages, and a refresh wipes a half-written prompt. The usual advice is "copy your prompt before you send it".</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="recover"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-recover.webp" width="1360" height="1440" loading="lazy" alt="Recover section with a vanished-message warning, an unsent message, recently sent prompts and saved chat copies"></figure></noscript>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="recover" data-poster="/assets/show-recover.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-recover.webp" width="1360" height="1440" loading="lazy" alt="Recover section with a vanished-message warning, an unsent message, recently sent prompts and saved chat copies"></figure></noscript>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li>Saves the message box every time you pause typing, separately for each chat</li><li>Offers a Restore button when you come back to a chat with unsent text</li><li>Keeps your last 50 sent prompts so you can resend one after an error</li><li>Copies every chat you open into your browser while answers stream, including half-finished ones</li><li>Warns when saved messages are no longer on the page and lets you download or copy them</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Just use ChatGPT — saving is automatic</li><li>Open the panel → <b>Tools</b> → <b>Recover</b></li><li>Click <b>Insert</b> on a draft or prompt, or <b>Download</b> a saved copy</li></ol></div>
@@ -203,7 +203,7 @@
             <p class="lead">Write your rules once — for every chat, a folder or a single chat — and they ride along with your messages automatically.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> Users report that ChatGPT follows custom instructions for the first few replies, then drifts back to old habits, and that memory sometimes says it saved a rule when it didn't. The common workaround is pasting instructions into every chat.</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="rules"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-rules.webp" width="1360" height="1440" loading="lazy" alt="Rules tab with rules for every chat, rules for this chat and a preview of what gets added"></figure></noscript>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="rules" data-poster="/assets/show-rules.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-rules.webp" width="1360" height="1440" loading="lazy" alt="Rules tab with rules for every chat, rules for this chat and a preview of what gets added"></figure></noscript>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li>Rules at three levels: everywhere, per folder (subfolders inherit) and per chat</li><li>Added to every message, every 2nd, 3rd or 5th, or only the first</li><li>A green "Rules on" badge while rules are active</li><li>A preview of exactly what will be added to your next message</li><li>"Check last answer against rules" asks ChatGPT to list any rule it broke and fix it</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Rules</b></li><li>Type one rule per line</li><li>Send messages as usual — rules are added for you</li></ol></div>
@@ -220,7 +220,7 @@
             <p class="lead">Hover any answer to copy it with its headings, bold text, tables and code — and equations that stay editable in Word.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> Pasting ChatGPT answers into Word or Google Docs often drops bold and italics and turns tables into lines of pipes and dashes. A whole category of single-purpose tools exists just to fix this.</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="copy"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-copy.webp" width="1880" height="1280" loading="lazy" alt="Copy for Word, Copy for Docs and Markdown buttons over a ChatGPT answer"></figure><figure class="fx-shot"><img src="/assets/show-math.webp" width="1880" height="1280" loading="lazy" alt="Copy for Word and Copy LaTeX buttons over an equation"></figure></noscript>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="copy" data-poster="/assets/show-copy.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-copy.webp" width="1880" height="1280" loading="lazy" alt="Copy for Word, Copy for Docs and Markdown buttons over a ChatGPT answer"></figure><figure class="fx-shot"><img src="/assets/show-math.webp" width="1880" height="1280" loading="lazy" alt="Copy for Word and Copy LaTeX buttons over an equation"></figure></noscript>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li>Copy for Word: real Word tables, headings and code blocks, equations as editable Word equations</li><li>Copy for Docs: the same formatting, with equations as LaTeX (Google Docs can't take Word equations)</li><li>Markdown copy for notes apps and websites</li><li>Hover a single equation to copy it for Word or as LaTeX</li><li>Copy a whole chat, or chosen messages, from the Export tab</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Hover over an answer</li><li>Click <b>Copy for Word</b> or <b>Copy for Docs</b></li><li>Paste into your document</li></ol></div>
@@ -237,7 +237,7 @@
             <p class="lead">Sort your whole history into folders and tags, then archive, delete, move or export many chats at once.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> Bulk delete is among the most requested ChatGPT features: we found more than ten separate threads asking for it on OpenAI's own forum, all asking for the same thing — search, select many, delete or archive.</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="chats"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-chats.webp" width="1360" height="1440" loading="lazy" alt="Chats filtered to older than 6 months, three selected, with a bulk action bar"></figure></noscript>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="chats" data-poster="/assets/show-chats.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-chats.webp" width="1360" height="1440" loading="lazy" alt="Chats filtered to older than 6 months, three selected, with a bulk action bar"></figure></noscript>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li>Folders with subfolders, tags and search</li><li><b>Load all chats</b> fetches your full history, not just the sidebar</li><li>Filter by date: last 7 or 30 days, or older than 1, 3, 6 or 12 months</li><li>Select all matching chats, then move, tag, export, archive or delete</li><li>Auto-sort files chats into folders by keywords in their titles</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Chats</b></li><li>Create folders and click <b>Load all chats</b></li><li>Search or filter, tick chats (or <b>Select all</b>), pick an action</li></ol></div>
@@ -254,7 +254,7 @@
             <p class="lead">Check every reference in an answer, keep answers to your own notes, and turn chats into flashcards and quizzes.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> ChatGPT can invent references that look real, and studies have found fabricated citations in a large share of AI-generated reference lists. Even Study Mode can state wrong facts confidently.</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="study"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-study.webp" width="1360" height="1440" loading="lazy" alt="Check sources results with Found and Not found badges"></figure></noscript>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="study" data-poster="/assets/show-study.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-study.webp" width="1360" height="1440" loading="lazy" alt="Check sources results with Found and Not found badges"></figure></noscript>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li><b>Check sources</b>: looks up every reference and DOI in Crossref and flags ones that don't exist or point to another paper</li><li><b>Notes-only mode</b>: ChatGPT answers only from the files and notes you shared</li><li><b>Double-check</b>: ChatGPT lists each claim with a confidence level</li><li>Flashcards in one click, exported to Anki, Quizlet or CSV</li><li><b>Quiz me</b> on anything in the chat</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Study</b></li><li>Pick which answer to work with</li><li>Click <b>Check sources</b>, <b>Get cards</b> or <b>Quiz me</b></li></ol></div>
@@ -271,7 +271,7 @@
             <p class="lead">Save prompts with fill-in blanks and pick them by typing // in the message box. Comes with 13 prompts for students and teachers.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> Retyping the same long prompts is one of the most common reasons people install ChatGPT extensions — prompt libraries are among the most-installed add-ons.</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="prompts"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-prompts.webp" width="2360" height="1800" loading="lazy" alt="The prompt picker open after typing two slashes"></figure></noscript>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="prompts" data-poster="/assets/show-prompts.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-prompts.webp" width="2360" height="1800" loading="lazy" alt="The prompt picker open after typing two slashes"></figure></noscript>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li>Type // or press Alt+Shift+P to open the picker</li><li>Fill-in blanks such as {{topic}} or {{class:9}} with defaults</li><li>Starter prompts: explain simply, explain in Malayalam, chapter to notes, model exam answer, lesson plan, worksheet and more</li><li>Categories, search, import and export</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Type <code>//</code> in ChatGPT's message box</li><li>Search and press Enter</li><li>Fill in the blanks and insert</li></ol></div>
@@ -288,7 +288,7 @@
             <p class="lead">Download any chat as Markdown, PDF, Word, text or JSON — the whole conversation, only the answers, or the messages you pick.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> ChatGPT's built-in export emails you one big file of your entire account. There is no simple way to save one chat, or part of one, in a usable format.</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="export"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-export.webp" width="1360" height="1440" loading="lazy" alt="Export tab with Markdown, PDF and Word buttons and a list of messages to include"></figure></noscript>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="export" data-poster="/assets/show-export.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-export.webp" width="1360" height="1440" loading="lazy" alt="Export tab with Markdown, PDF and Word buttons and a list of messages to include"></figure></noscript>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li>Markdown with code blocks, tables and equations ($LaTeX$) preserved</li><li>PDF through your browser's print window, with real equations</li><li>Word document, plain text and JSON</li><li>Choose all messages, only questions, only answers or any mix</li><li>Export many chats into one file from the Chats tab</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Export</b></li><li>Untick messages you don't want</li><li>Pick a format</li></ol></div>
@@ -305,7 +305,7 @@
             <p class="lead">Make long chats scroll and type faster, jump straight to any question, and continue in a fresh chat without losing context.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> Long ChatGPT chats get slow — browser tabs can grow past a gigabyte — and answers get worse as the thread grows. "Start a new chat" fixes it but loses everything the chat built up.</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="longchats"></div></section>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="longchats" data-poster="/assets/show-recover.webp"></div></section>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li><b>Speed mode</b> lets the browser skip drawing messages you aren't looking at</li><li><b>Show only the last N messages</b> to lighten very long chats</li><li>A list of every question in the chat to jump to</li><li><b>Continue in a new chat</b>: carries your questions and latest answers, or a ChatGPT-written summary, into a new chat</li><li>A word count and a warning when a chat is getting very long</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Tools</b></li><li>Turn on <b>Speed mode</b>, or click a question to jump</li><li>Use <b>Quick carry-over</b> to start fresh</li></ol></div>
@@ -322,7 +322,7 @@
             <p class="lead">Bookmark important questions, keep private notes for each chat, see how close you are to your limits, and stop sending half-written messages.</p>
           </div>
           <p class="fx-why"><strong>The problem.</strong> Users hit message limits without warning, lose track of key moments in long chats, and accidentally send messages by pressing Enter.</p>
-          <section class="feature-demo-section md-demo"><div class="md-stage" data-demo="tools"></div></section>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="tools" data-poster="/assets/show-recover.webp"></div></section>
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li>Bookmarks across all chats</li><li>Private notes for each chat</li><li>A usage counter per model (last 3 hours, today, 7 days) with a warning at your own limit</li><li>Optional: Enter adds a new line, Ctrl/⌘+Enter sends</li><li>Back up and restore your folders, rules and prompts</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Tools</b></li><li>Star a question to bookmark it</li><li>Set your limit under <b>Usage</b>, and the Enter key under <b>Settings</b></li></ol></div>
@@ -376,6 +376,6 @@
     </footer>
 
     <script src="/site.js" defer></script>
-    <script src="/features/demo.js" defer></script>
+    <script src="/features/play.js" defer></script>
   </body>
 </html>

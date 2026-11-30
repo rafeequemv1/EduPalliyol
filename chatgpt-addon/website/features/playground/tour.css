@@ -1,0 +1,38 @@
+/* Tour overlay for the live demo: ring, hint bubble, cursor, result cards. */
+#tour-layer { inset: 0; pointer-events: none; position: fixed; z-index: 2147483600; }
+#tour-layer button { cursor: pointer; font: inherit; }
+.tr-ring { border: 2.5px solid #10a37f; border-radius: 12px; box-shadow: 0 0 0 4px rgba(16, 163, 127, .18); opacity: 0; position: fixed; transition: left .25s, top .25s, width .25s, height .25s, opacity .2s; }
+.tr-ring::after { animation: tr-pulse 1.6s ease-out infinite; border: 2px solid rgba(16, 163, 127, .55); border-radius: 14px; content: ""; inset: -6px; position: absolute; }
+@keyframes tr-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12); } }
+.tr-bubble { background: #0d0d0d; border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, .28); color: #fff; font: 14px/1.45 Inter, system-ui, sans-serif; max-width: 320px; opacity: 0; padding: 11px 14px; pointer-events: auto; position: fixed; transition: opacity .2s, left .25s, top .25s; z-index: 2; }
+.tr-say { margin: 0; }
+.tr-say b { color: #6ee7b7; font-size: 12px; margin-right: 4px; }
+.tr-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.tr-actions:empty { display: none; }
+.tr-actions button, .tr-finish button { background: #10a37f; border: 0; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 600; padding: 5px 14px; }
+.tr-actions button.ghost { background: transparent; border: 1px solid rgba(255, 255, 255, .45); }
+.tr-cursor { left: 0; opacity: 0; position: fixed; top: 0; transition: transform .7s cubic-bezier(.3, .7, .25, 1), opacity .3s; z-index: 3; }
+.tr-cursor svg { display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+.tr-cursor::before { border: 2px solid rgba(16, 163, 127, .85); border-radius: 50%; content: ""; height: 30px; left: -14px; opacity: 0; position: absolute; top: -14px; width: 30px; }
+.tr-cursor.click::before { animation: tr-ripple .45s ease-out; }
+@keyframes tr-ripple { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.5); } }
+.tr-card { animation: tr-in .35s ease; background: #fff; border: 1px solid #e3e3e3; border-radius: 14px; bottom: 90px; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); display: flex; flex-direction: column; left: 270px; max-height: 60vh; overflow: hidden; pointer-events: auto; position: fixed; width: 440px; z-index: 1; }
+@keyframes tr-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+.tr-card-h { align-items: center; background: #2b579a; color: #fff; display: flex; font: 600 13px Inter, system-ui, sans-serif; justify-content: space-between; padding: 8px 12px; }
+.tr-card-h button { background: none; border: 0; color: #fff; font-size: 14px; }
+.tr-card-b { overflow: auto; padding: 14px 18px; }
+.tr-doc { font: 13.5px/1.5 Calibri, Carlito, "Segoe UI", sans-serif; }
+.tr-doc table { border-collapse: collapse; margin: 6px 0; }
+.tr-doc td, .tr-doc th { border: 1px solid #999; padding: 3px 8px; }
+.tr-doc h3 { color: #1f3864; font-size: 17px; margin: 0 0 6px; }
+.tr-doc p { margin: 0 0 8px; }
+.tr-pre { font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; margin: 0; white-space: pre-wrap; }
+.tr-frame { border: 0; height: 320px; width: 100%; }
+.tr-card-f { border-top: 1px solid #eee; padding: 8px 12px; text-align: right; }
+.tr-save { background: #0d0d0d; border: 0; border-radius: 999px; color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 12px; }
+.tr-finish { animation: tr-in .35s ease; background: #0d0d0d; border-radius: 16px; top: 64px; box-shadow: 0 18px 44px rgba(0, 0, 0, .3); color: #fff; display: flex; flex-direction: column; font: 14px/1.45 Inter, system-ui, sans-serif; gap: 6px; left: 50%; padding: 16px 18px; pointer-events: auto; position: fixed; transform: translateX(-50%); width: 340px; }
+.tr-finish b { font-size: 16px; }
+.tr-finish div { display: flex; gap: 8px; margin-top: 6px; }
+.tr-finish button.ghost { background: transparent; border: 1px solid rgba(255, 255, 255, .45); }
+.tr-bar { align-items: center; background: #0d0d0d; border-radius: 999px; bottom: 12px; color: #fff; display: flex; font: 13px Inter, system-ui, sans-serif; gap: 8px; left: 50%; padding: 6px 6px 6px 14px; position: fixed; transform: translateX(-50%); z-index: 2147483601; }
+.tr-bar button { background: #10a37f; border: 0; border-radius: 999px; color: #fff; font-weight: 600; padding: 4px 12px; }

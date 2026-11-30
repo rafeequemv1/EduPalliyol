@@ -126,7 +126,8 @@ def nav_item(fid, title, desc, active=False):
 def panel(f, nxt):
     # Animated demo, with the screenshot as a fallback when scripts are off.
     still = ''.join(f'<figure class="fx-shot"><img src="/assets/{s}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(a)}"></figure>' for s, w, h, a in f['shots'])
-    shots = (f'<section class="feature-demo-section md-demo"><div class="md-stage" data-demo="{f["id"]}"></div></section>'
+    poster = f'/assets/{f["shots"][0][0]}' if f['shots'] else '/assets/show-recover.webp'
+    shots = (f'<section class="feature-demo-section md-demo"><div class="pg" data-scene="{f["id"]}" data-poster="{poster}"></div></section>'
              + (f'<noscript>{still}</noscript>' if still else ''))
     does = ''.join(f'<li>{d}</li>' for d in f['does'])
     how = ''.join(f'<li>{d}</li>' for d in f['how'])
@@ -161,7 +162,7 @@ panels = ''.join(panel(f, F[i + 1] if i + 1 < len(F) else None) for i, f in enum
 
 page = head('Features — EduPalliyol Companion for ChatGPT',
             'Every feature of EduPalliyol Companion: draft autosave and saved chat copies, pinned rules, Copy for Word and Docs, folders and bulk actions, source checks, flashcards, prompts, export and long-chat tools.',
-            '    <link rel="stylesheet" href="/features/features.css">\n    <link rel="stylesheet" href="/features/demo.css">\n', ' class="feature-page feature-master"') + HEADER + f'''    <main class="md-main">
+            '    <link rel="stylesheet" href="/features/features.css">\n    <link rel="stylesheet" href="/features/play.css">\n', ' class="feature-page feature-master"') + HEADER + f'''    <main class="md-main">
       <nav class="feature-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span class="feature-breadcrumb-sep" aria-hidden="true">/</span>
@@ -193,7 +194,7 @@ page = head('Features — EduPalliyol Companion for ChatGPT',
           <div class="md-panel-intro">
             <p class="eyebrow">EduPalliyol Companion</p>
             <h1>See every feature</h1>
-            <p class="lead">Each feature answers a complaint ChatGPT users raise again and again. Pick one on the left, or a card below, to watch it work.</p>
+            <p class="lead">Each feature answers a complaint ChatGPT users raise again and again. Pick one on the left, or a card below: watch it work, then try it yourself. The demos run the real extension.</p>
             <div class="feature-hero-cta">
               <a class="button button-primary button-lg" data-store href="/#install">{CHROME}Add to Chrome — free</a>
               <a class="button button-ghost button-lg" href="/#pricing">It's free — see why</a>
@@ -207,7 +208,7 @@ page = head('Features — EduPalliyol Companion for ChatGPT',
     </main>
 
 ''' + FOOTER + '''    <script src="/site.js" defer></script>
-    <script src="/features/demo.js" defer></script>
+    <script src="/features/play.js" defer></script>
   </body>
 </html>
 '''
@@ -268,4 +269,12 @@ privacy = head('Privacy policy — EduPalliyol Companion for ChatGPT',
 </html>
 '''
 open(os.path.join(ROOT, 'privacy.html'), 'w', encoding='utf-8').write(privacy)
-print('built features/index.html and privacy.html')
+
+# The live demos run the real extension code: copy it in, so the demo never drifts from the extension.
+import shutil
+src = os.path.join(os.path.dirname(ROOT), 'src', 'content')
+dst = os.path.join(ROOT, 'features', 'playground', 'ext')
+os.makedirs(dst, exist_ok=True)
+for name in os.listdir(src):
+    shutil.copy(os.path.join(src, name), os.path.join(dst, name))
+print('built features/index.html and privacy.html, copied extension code into features/playground/ext')
