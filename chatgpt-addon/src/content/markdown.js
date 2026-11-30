@@ -203,7 +203,7 @@
   const DOC_CSS = `
     body{font:15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2233;max-width:760px;margin:24px auto;padding:0 16px}
     h1.title{font-size:24px;margin:0 0 4px} .meta{color:#5d667a;font-size:12px;margin-bottom:24px}
-    .msg{margin:0 0 20px;page-break-inside:auto} .role{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#2f5bea;margin-bottom:4px}
+    .msg{margin:0 0 20px;page-break-inside:auto} .role{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#0e7c5e;margin-bottom:4px}
     .msg.user{background:#f6f7fb;border:1px solid #e2e5ee;border-radius:10px;padding:10px 14px} .msg.user .role{color:#5d667a}
     pre{background:#f3f4f8;border:1px solid #e2e5ee;border-radius:8px;padding:10px;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace}
     code{font-family:ui-monospace,Consolas,monospace;background:#f3f4f8;padding:1px 4px;border-radius:4px} pre code{background:none;padding:0}

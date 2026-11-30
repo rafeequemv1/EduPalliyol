@@ -21,11 +21,12 @@ def head(title, desc, css, body_attrs=''):
     <meta property="og:title" content="{html.escape(title)}">
     <meta property="og:description" content="{html.escape(desc)}">
     <meta property="og:image" content="/assets/og-image.png">
-    <meta name="theme-color" content="#faf9f7">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="/assets/favicon.png" type="image/png">
 {FONTS}    <link rel="stylesheet" href="/styles.css">
 {css}    <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="/site-extra.css">
+    <link rel="stylesheet" href="/theme-chatgpt.css">
   </head>
   <body{body_attrs}>
 '''

@@ -13,15 +13,16 @@
     <meta property="og:description" content="Never lose a prompt or answer, pin rules ChatGPT won't forget, copy into Word and Docs with formatting, and clean up hundreds of chats. Free, no tracking.">
     <meta property="og:image" content="/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#faf9f7">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="/assets/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="/home-flow.css">
     <link rel="stylesheet" href="/site-extra.css">
+    <link rel="stylesheet" href="/theme-chatgpt.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -89,7 +90,7 @@
             <span class="hero-works-label">Fixes</span>
             <ul>
               <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z" fill="#1e8e3e"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lost prompts</li>
-              <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#0b57d0"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>Forgotten instructions</li>
+              <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#10a37f"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>Forgotten instructions</li>
               <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="#2b579a"/><path d="M8 11l1.5 6 2.5-5 2.5 5 1.5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg></span>Broken copy-paste</li>
               <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="#fbbc04"/></svg></span>Chat clutter</li>
               <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#ea4335" stroke-width="2.2"/><path d="m16.5 16.5 4 4" stroke="#ea4335" stroke-width="2.2" stroke-linecap="round"/></svg></span>Made-up sources</li>
@@ -109,7 +110,7 @@
             <p class="flow-col-label">Keeps safe</p>
             <a class="flow-card" href="/features#recover"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z" fill="#1e8e3e"/></svg></span><span class="flow-name">Drafts and sent prompts<small>Saved as you type, restored after a reload</small></span></span><span class="flow-panel fp-chat"><i></i><i></i></span></a>
             <a class="flow-card" href="/features#recover"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#34a853"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="flow-name">Saved chat copies<small>Even answers that fail halfway</small></span></span><span class="flow-panel "><i style="width:85%"></i><i style="width:60%"></i><i style="width:75%"></i></span></a>
-            <a class="flow-card" href="/features#rules"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0b57d0"/><path d="M7 9h10M7 13h10M7 17h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="flow-name">Pinned rules<small>Instructions that don't drift</small></span></span><span class="flow-panel fp-page"><i></i><i></i><i></i></span></a>
+            <a class="flow-card" href="/features#rules"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#10a37f"/><path d="M7 9h10M7 13h10M7 17h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="flow-name">Pinned rules<small>Instructions that don't drift</small></span></span><span class="flow-panel fp-page"><i></i><i></i><i></i></span></a>
             <a class="flow-card" href="/features#study"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#ea4335" stroke-width="2.2"/><path d="m16.5 16.5 4 4" stroke="#ea4335" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="flow-name">Source checks<small>Every reference looked up</small></span></span><span class="flow-panel "><i style="width:70%"></i><i style="width:90%"></i><i style="width:55%"></i></span></a>
             <a class="flow-card" href="/features#chats"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="#fbbc04"/></svg></span><span class="flow-name">Folders and tags<small>Your whole history, sorted</small></span></span><span class="flow-panel fp-squares"><b></b><b></b><b></b></span></a>
           </div>
@@ -151,7 +152,7 @@
           </div>
           <div class="show-row is-reverse">
             <div class="show-copy">
-              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0b57d0"/><path d="M7 9h10M7 13h10M7 17h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#10a37f"/><path d="M7 9h10M7 13h10M7 17h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
               <h3>Rules that stick</h3>
               <p class="show-quote">The complaint: ChatGPT follows your instructions for a few replies, then slides back to its old habits.</p>
               <p>Pin rules for every chat, a folder or one chat — "British English", "no emojis", "cite sources". They're added to your messages automatically, a "Rules on" badge shows they're working, and one click checks the last answer against them.</p>

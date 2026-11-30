@@ -1,8 +1,10 @@
 # EduPalliyol Companion website
 
 Landing page, features page and privacy policy for the ChatGPT extension. It follows the NotebookTools site
-template: `styles.css`, `theme.css`, `home-flow.css` and `features/features.css` are copied from it unchanged,
-and the pages use the same sections and classes (hero, flow map, showcase rows, "And a lot more", pricing, FAQ,
+template: `styles.css`, `theme.css`, `home-flow.css` and `features/features.css` are copied from it, with the
+blue palette shifted to green by `tools/recolor.py` (same brightness, so contrast is unchanged). `theme-chatgpt.css`,
+loaded last, gives the ChatGPT-style look: Inter, near-black text, white and grey surfaces, black pill buttons and a
+green accent. The pages use the template's sections and classes (hero, flow map, showcase rows, "And a lot more", pricing, FAQ,
 CTA band, footer; features page with sidebar and panels).
 
 Plain static HTML, no build step. Hosted on Vercel, `vercel.json` turns on clean URLs (`/features`, `/privacy`).
@@ -14,6 +16,7 @@ Plain static HTML, no build step. Hosted on Vercel, `vercel.json` turns on clean
 | `privacy.html` | Privacy policy (generated) |
 | `site.js` | Menu, install links, features panel switcher |
 | `site-extra.css` | The few styles the template doesn't have |
+| `theme-chatgpt.css` | ChatGPT-style colours, type and buttons (loaded last) |
 | `assets/` | Logo, favicon, OG image, product screenshots |
 | `tools/build_features.py` | Builds the features and privacy pages, copying the header and footer from `index.html` |
 
