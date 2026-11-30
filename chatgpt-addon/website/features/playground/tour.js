@@ -459,8 +459,9 @@
     var t = ++token;
     var steps = tour.steps;
     var mode = state.mode;
-    window.confirm = mode === 'watch' ? function () { return true; } : window.__confirm || window.confirm;
-    window.prompt = mode === 'watch' ? function (m, d) { return d || 'Science'; } : window.__prompt || window.prompt;
+    // The demo has no real data, and some hosts block dialogs, so confirm and prompt answer for the visitor.
+    window.confirm = function () { return true; };
+    window.prompt = function (m, d) { return d || 'Science'; };
     try {
       await wait(700, t);
       if (state.step === 0 && tour.start) { tour.start(); await wait(500, t); }
@@ -539,7 +540,7 @@
     D.reset();
     try { sessionStorage.setItem(TKEY, JSON.stringify({ mode: mode, step: 0 })); } catch (e) { /* ignore */ }
     var url = new URL(location.href);
-    url.pathname = '/features/playground/';
+    url.pathname = D.base + 'index.html';
     url.searchParams.set('mode', mode);
     url.searchParams.delete('chat');
     location.href = url.toString();

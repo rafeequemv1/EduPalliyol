@@ -11,7 +11,9 @@
   var boxes = [];
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
-  var url = function (scene, mode, fresh) { return '/features/playground/?scene=' + scene + '&mode=' + mode + (fresh ? '&fresh=1' : ''); };
+  // The demo page sits next to this script, wherever the site is served from.
+  var PG = new URL('playground/index.html', (document.currentScript && document.currentScript.src) || location.href).href;
+  var url = function (scene, mode, fresh) { return PG + '?scene=' + scene + '&mode=' + mode + (fresh ? '&fresh=1' : ''); };
 
   function setup(box) {
     var scene = box.getAttribute('data-scene');

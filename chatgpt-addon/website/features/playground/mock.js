@@ -3,7 +3,10 @@
 (function () {
   'use strict';
   var DEMO = window.EPG_DEMO;
-  var BASE = '/features/playground/';
+  // This page's folder, wherever the site is served from.
+  var BASE = location.pathname.replace(/c\/[\w-]+\/?$/, '').replace(/index\.html$/, '');
+  if (!/\/$/.test(BASE)) BASE += '/';
+  DEMO.base = BASE;
   var QS = location.search;
   var now = Date.now() / 1000;
   var DAY = 86400;
@@ -218,7 +221,7 @@
   $('#reload').addEventListener('click', function () { DEMO.reload(); });
   DEMO.reload = function () {
     var url = new URL(location.href);
-    url.pathname = BASE;
+    url.pathname = BASE + 'index.html';
     if (current) url.searchParams.set('chat', current);
     location.href = url.toString();
   };

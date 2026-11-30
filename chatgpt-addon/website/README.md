@@ -36,5 +36,7 @@ Plain static HTML, no build step. Hosted on Vercel, `vercel.json` turns on clean
   `/features/playground/?scene=rules&mode=try` to work on one directly.
 - **After changing the extension:** run the build script — it copies `src/content` into `features/playground/ext`,
   so the demos always run the current extension.
+- **Preview or host anywhere:** `python3 chatgpt-addon/website/tools/export_static.py OUT_DIR` writes a copy with
+  relative links that works from any folder or plain static host (no clean-URL support needed).
 - **Refresh screenshots:** run `node chatgpt-addon/tests/make-screenshots.js`. It drives the real extension on
   `tests/marketing-mock.html` and writes WebP files to `assets/`.

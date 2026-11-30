@@ -6,13 +6,16 @@
 var STORE_URL = "";
 
 (function () {
+  // The home link knows where the site root is (also when it's served from a sub-folder).
+  var logo = document.querySelector(".site-header .logo");
+  var home = ((logo && logo.getAttribute("href")) || "/").replace(/#.*$/, "");
   document.querySelectorAll("a[data-store]").forEach(function (a) {
     if (STORE_URL) {
       a.href = STORE_URL;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
     } else {
-      a.href = "/#install";
+      a.href = home + "#install";
     }
   });
 
