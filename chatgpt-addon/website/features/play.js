@@ -86,7 +86,7 @@
   function load(s) {
     if (s.frame || s.box.classList.contains('is-small')) return;
     var f = document.createElement('iframe');
-    f.title = 'Live demo of the 100x for ChatGPT extension';
+    f.title = 'Live demo of the 100xChatGPT extension';
     f.setAttribute('allow', 'clipboard-read; clipboard-write');
     f.width = W;
     f.height = H;

@@ -8,7 +8,7 @@ It is a plain HTML/JS app with no build step, server or sign-up. Open `index.htm
 
 ## Also in this repo
 
-- `chatgpt-addon/`: **100x for ChatGPT**, a Chrome extension that adds folders, bulk actions, export,
+- `chatgpt-addon/`: **100xChatGPT**, a Chrome extension that adds folders, bulk actions, export,
   a prompt library, flashcards, source checks and long-chat tools to ChatGPT. See `chatgpt-addon/README.md`.
 
 ## The tests

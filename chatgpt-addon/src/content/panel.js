@@ -74,14 +74,14 @@
       root.addEventListener(ev, (e) => e.stopPropagation());
     }
 
-    launcher = h('button', { class: 'launcher', type: 'button', title: '100x for ChatGPT (Alt+Shift+G)', 'aria-label': 'Open 100x for ChatGPT', onclick: () => toggleOpen() }, svg(LOGO));
+    launcher = h('button', { class: 'launcher', type: 'button', title: '100xChatGPT (Alt+Shift+G)', 'aria-label': 'Open 100xChatGPT', onclick: () => toggleOpen() }, svg(LOGO));
     subtitle = h('div', { class: 'sub' });
     tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
     body = h('div', { class: 'body' });
-    panel = h('aside', { class: 'panel', 'aria-label': '100x for ChatGPT' },
+    panel = h('aside', { class: 'panel', 'aria-label': '100xChatGPT' },
       h('header', { class: 'top' },
         svg(LOGO),
-        h('div', { class: 'brand' }, h('div', { class: 'name' }, '100x for ChatGPT'), subtitle),
+        h('div', { class: 'brand' }, h('div', { class: 'name' }, '100xChatGPT'), subtitle),
         rulesPill = h('button', { class: 'pill hidden', type: 'button', title: 'Pinned rules are added to your messages', onclick: () => { state.tab = 'rules'; render(); } }, 'Rules on'),
         h('button', { class: 'icon-btn', type: 'button', title: 'Refresh', 'aria-label': 'Refresh', onclick: () => render() }, '↻'),
         h('button', { class: 'icon-btn', type: 'button', title: 'Close (Alt+Shift+G)', 'aria-label': 'Close', onclick: () => toggleOpen(false) }, '✕')
@@ -110,7 +110,7 @@
   function showRulesState() {
     const on = !!EPG.rules.currentText;
     launcher.classList.toggle('has-rules', on);
-    launcher.title = on ? '100x for ChatGPT — pinned rules are on (Alt+Shift+G)' : '100x for ChatGPT (Alt+Shift+G)';
+    launcher.title = on ? '100xChatGPT — pinned rules are on (Alt+Shift+G)' : '100xChatGPT (Alt+Shift+G)';
     rulesPill.classList.toggle('hidden', !on);
   }
 
@@ -1083,7 +1083,7 @@
         delete all.pendingCompose;
         delete all.capIndex;
         for (const k of Object.keys(all)) if (k.startsWith('cap:')) delete all[k]; // saved chat copies: download them under Recover
-        EPG.download(`100x-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(all, null, 2), 'application/json');
+        EPG.download(`100xchatgpt-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(all, null, 2), 'application/json');
       }), 'ghost sm'), btn('Restore', () => fileIn.click(), 'ghost sm'),
       btn('Reset', run(async () => {
         if (!confirm('Delete all folders, tags, prompts, rules, notes, bookmarks, drafts, saved chat copies and settings kept by this extension? Your ChatGPT chats themselves are not touched.')) return;

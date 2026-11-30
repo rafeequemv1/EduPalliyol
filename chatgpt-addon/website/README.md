@@ -1,4 +1,4 @@
-# 100x for ChatGPT website
+# 100xChatGPT website
 
 Landing page, features page and privacy policy for the ChatGPT extension. It follows the NotebookTools site
 template: `styles.css`, `theme.css`, `home-flow.css` and `features/features.css` are copied from it, with the
