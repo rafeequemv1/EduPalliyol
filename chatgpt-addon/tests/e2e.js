@@ -16,11 +16,12 @@ const ok = (cond, name, extra = '') => {
 };
 
 const API_CHATS = [
-  { id: 'aaa-111', title: 'Photosynthesis basics', update_time: 5 },
-  { id: 'bbb-222', title: "Physics: Newton's laws", update_time: 4 },
-  { id: 'ccc-333', title: 'Malayalam essay help', update_time: 3 },
-  { id: 'ddd-444', title: 'Chemistry revision', update_time: 2 },
-  { id: 'eee-555', title: 'History notes', update_time: 1 }
+  // update_time in epoch seconds (as ChatGPT sends) — some as ISO strings too
+  { id: 'aaa-111', title: 'Photosynthesis basics', update_time: Date.now() / 1000 - 1 * 86400 },
+  { id: 'bbb-222', title: "Physics: Newton's laws", update_time: Date.now() / 1000 - 10 * 86400 },
+  { id: 'ccc-333', title: 'Malayalam essay help', update_time: new Date(Date.now() - 40 * 86400000).toISOString() },
+  { id: 'ddd-444', title: 'Chemistry revision', update_time: Date.now() / 1000 - 200 * 86400 },
+  { id: 'eee-555', title: 'History notes', update_time: Date.now() / 1000 - 400 * 86400 }
 ];
 
 (async () => {
@@ -128,6 +129,22 @@ const API_CHATS = [
   await S('input[type="search"]').fill('');
   await page.waitForTimeout(200);
 
+  // date filter + select all matching
+  await S('select[aria-label="Filter by date"]').selectOption('old180');
+  await page.waitForTimeout(400);
+  ok(await S('.citem').count() === 2, 'date filter: older than 6 months', `${await S('.citem').count()}`);
+  await S('.chead button:has-text("Select all 2")').click();
+  await page.waitForTimeout(150);
+  ok((await S('.bulk-n').innerText()).startsWith('2 selected'), 'select all matching');
+  await S('.bulk-n button:has-text("clear")').click();
+  await S('select[aria-label="Filter by date"]').selectOption('new30');
+  await page.waitForTimeout(400);
+  ok(await S('.citem').count() === 2, 'date filter: last 30 days (epoch + ISO dates)', `${await S('.citem').count()}`);
+  await S('select[aria-label="Filter by date"]').selectOption('');
+  await page.waitForTimeout(400);
+  await S('input[type="search"]').fill('');
+  await page.waitForTimeout(200);
+
   // ---- bulk export
   await S('.citem:has-text("Chemistry") input').check();
   await S('.citem:has-text("History") input').check();
@@ -165,6 +182,12 @@ const API_CHATS = [
   const [docDl] = await Promise.all([page.waitForEvent('download'), S("button:text-is(\"Word\")").click()]);
   const doc = fs.readFileSync(await docDl.path(), 'utf8');
   ok(docDl.suggestedFilename().endsWith('.doc') && doc.includes('urn:schemas-microsoft-com:office:word') && doc.includes('<table>'), 'Word export');
+
+  // rich copy of the whole chat
+  await S(".body button:text-is(\"Copy for Word\")").click();
+  await page.waitForTimeout(300);
+  const richWord = await page.evaluate(async () => { const it = (await navigator.clipboard.read())[0]; return (await it.getType('text/html')).text(); });
+  ok(richWord.includes('<math') && richWord.includes('border:1px solid') && richWord.includes('<b>You</b>'), 'export: copy chat for Word (equations + table styles)');
 
   // ---- prompts
   await tab('prompts');
@@ -279,16 +302,87 @@ const API_CHATS = [
   const statText = await S('.stats').innerText();
   ok(/2\s*today/.test(statText), 'usage counter counts sends', statText.replace(/\s+/g, ' '));
 
+  // ---- copy bar on answers
+  await page.locator('[data-message-id="a1"] h2').hover();
+  await page.waitForTimeout(250);
+  ok(await S('.msgbar:not(.hidden)').count() === 1, 'copy bar appears on an answer');
+  await S('.msgbar button:has-text("Copy for Docs")').click();
+  await page.waitForTimeout(300);
+  const docsClip = await page.evaluate(async () => {
+    const it = (await navigator.clipboard.read())[0];
+    return { html: await (await it.getType('text/html')).text(), text: await (await it.getType('text/plain')).text() };
+  });
+  ok(docsClip.html.includes('<table') && docsClip.html.includes('border:1px solid') && docsClip.html.includes('$6CO_2$') && !docsClip.html.includes('<math'), 'Copy for Docs: styled table, LaTeX equations');
+  ok(docsClip.text.includes('| Term | Meaning |'), 'Copy for Docs: Markdown as plain-text fallback');
+  await page.locator('[data-message-id="a1"] h2').hover();
+  await page.waitForTimeout(250);
+  await S('.msgbar button:has-text("Copy for Word")').click();
+  await page.waitForTimeout(300);
+  const wordClip = await page.evaluate(async () => { const it = (await navigator.clipboard.read())[0]; return (await it.getType('text/html')).text(); });
+  ok(wordClip.includes('<math') && wordClip.includes('<pre'), 'Copy for Word: MathML equations and code');
+
+  // ---- recover: saved copies, vanished messages, sent prompts
+  await page.waitForTimeout(3000); // capture runs every 2.5 s
+  await tab('tools');
+  const recText = await S('.sec:has(h3:has-text("Recover"))').innerText();
+  ok(/This chat:\s*\d+ messages saved/.test(recText), 'chat saved locally', (recText.match(/This chat:[^\n]*/) || [''])[0]);
+  ok(recText.includes('What is ATP?'), 'recently sent prompts listed');
+  await page.evaluate(() => document.querySelector('[data-message-id="u1"]').closest('article').remove());
+  await S('button[aria-label="Refresh"]').click();
+  await page.waitForTimeout(400);
+  ok(await S('.alert:has-text("1 saved message is not on the page")').count() === 1, 'detects a vanished message');
+  const [capDl] = await Promise.all([page.waitForEvent('download'), S('.alert button:has-text("Download saved copy")').click()]);
+  const capMd = fs.readFileSync(await capDl.path(), 'utf8');
+  ok(capMd.includes('Explain photosynthesis for class 9') && capMd.includes('saved copy'), 'saved copy still has the vanished message');
+
+  // ---- pinned rules
+  await tab('rules');
+  await S('.sec:has(h3:has-text("Everywhere")) textarea').fill('Use British English\nNo emojis');
+  await page.waitForTimeout(900);
+  ok(await S('.pill:not(.hidden)').count() === 1, 'rules indicator shows');
+  ok((await S('.preview').innerText()).includes('- No emojis'), 'rules preview');
+  await page.locator('#prompt-textarea').click();
+  await page.keyboard.type('Explain respiration');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(700);
+  let sentNow = await page.evaluate(() => window.sent);
+  const last = sentNow[sentNow.length - 1];
+  ok(last.startsWith('Explain respiration') && last.includes('[My standing rules') && last.includes('- Use British English'), 'rules added to sent message', JSON.stringify(last.slice(0, 120)));
+  await S('.sec:has(h3:has-text("How often")) select').selectOption('0');
+  await page.waitForTimeout(300);
+  await page.locator('#prompt-textarea').click();
+  await page.keyboard.type('And photosynthesis?');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(700);
+  sentNow = await page.evaluate(() => window.sent);
+  ok(sentNow[sentNow.length - 1] === 'And photosynthesis?', '"first message only" skips rules later in a chat');
+  await S('.sec:has(h3:has-text("Everywhere")) textarea').fill('');
+  await page.waitForTimeout(900);
+  ok(await S('.pill.hidden').count() === 1, 'rules indicator hides when cleared');
+
   // ---- continue in a new chat
+  await tab('tools');
   await S('button:has-text("Quick carry-over")').click();
   await page.waitForTimeout(2000);
   const carried = await page.locator('#prompt-textarea').innerText();
-  ok(page.url().endsWith('/') && carried.includes('continuing a previous chat') && carried.includes('Explain photosynthesis'), 'carry-over opens new chat with context', page.url());
+  ok(page.url().endsWith('/') && carried.includes('continuing a previous chat') && carried.includes('Give sources') && carried.includes('What is ATP?') && !carried.includes('[Use only my notes]') && !carried.includes('standing rules'), 'carry-over opens new chat with context', page.url() + ' ' + JSON.stringify(carried.slice(0, 300)));
 
   // ---- keyboard: panel toggle via palette event check done; close panel
   await S('button[aria-label="Close"]').click();
   await page.waitForTimeout(300);
   ok(await S('.panel.open').count() === 0, 'panel closes');
+
+  // ---- unsent draft survives a reload
+  await page.locator('#prompt-textarea').click();
+  await page.keyboard.type('A long prompt I do not want to lose');
+  await page.waitForTimeout(1200);
+  await page.reload();
+  await page.waitForSelector('#epg-host', { state: 'attached' });
+  await page.waitForTimeout(2500);
+  ok(await S('.toast:has-text("unsent message") .toast-act').count() === 1, 'offers to restore an unsent draft');
+  await S('.toast-act:has-text("Restore")').click();
+  await page.waitForTimeout(300);
+  ok((await page.locator('#prompt-textarea').innerText()).includes('A long prompt I do not want to lose'), 'draft restored after reload');
 
   ok(errors.length === 0, 'no page errors', errors.join(' | '));
   if (process.env.SHOT) {

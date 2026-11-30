@@ -3,8 +3,8 @@
 A Chrome extension that adds a side panel to ChatGPT (chatgpt.com) to fix the most common complaints from
 ChatGPT users, with extra tools for students and teachers.
 
-No build step, no server and no account: everything you save (folders, tags, prompts, notes, bookmarks)
-stays in your browser.
+No build step, no server and no account: everything you save (folders, tags, prompts, rules, notes,
+bookmarks, drafts, saved chat copies) stays in your browser.
 
 ## Install (developer mode)
 
@@ -17,8 +17,11 @@ stays in your browser.
 
 | Pain point | What the extension does | Where |
 |---|---|---|
+| Long prompts and answers lost to "network error", refreshes or vanished messages | **Never lose your work**: the message box autosaves as you type (restore after a reload), recent sent messages can be resent, and every chat you open is saved locally while answers stream. It warns when saved messages are no longer on the page | Tools → Recover |
+| ChatGPT forgets your instructions in long chats | **Pinned rules** for every chat, a folder or one chat, added to your messages automatically (every message, every Nth, or first only), with a "Rules on" indicator and a "check last answer against rules" button | Rules tab |
+| Pasting into Word / Google Docs breaks bold, tables and equations | Hover any answer → **Copy for Word** or **Copy for Docs** with formatting intact (equations editable in Word, LaTeX in Docs); also for whole chats | Any answer, Export tab |
 | Hundreds of chats in one long list | Folders with subfolders, tags, search, keyword auto-sort | Chats tab |
-| No bulk actions | Select many chats → move, tag, export, archive or delete | Chats tab |
+| No bulk actions | Select many chats (or **select all** search results, filter **by date** such as "older than 6 months") → move, tag, export, archive or delete | Chats tab |
 | Sidebar only shows recent chats | **Load all chats** fetches your whole history | Chats tab |
 | Exporting is all-or-nothing by email | Export one chat (or chosen messages) to Markdown, PDF, Word, text or JSON; export many chats into one file | Export tab, Chats tab |
 | Equations break when copied into Word | Hover an equation → **Copy for Word** (pastes as an editable Word equation) or **Copy LaTeX** | Any answer |
@@ -32,10 +35,22 @@ stays in your browser.
 | Enter sends half-written messages | Optional: Enter adds a line, Ctrl/⌘+Enter sends | Tools tab → Settings |
 | Can't mark important messages | Bookmark questions (across chats) and keep private notes per chat | Tools tab |
 
+## Built to be trusted
+
+Reviews of the best-known ChatGPT extension complain about upgrade pop-ups that can't be turned off, basic
+features moved behind a paywall, account emails collected without asking, and messages that fail to send.
+This extension is built the other way:
+
+- No pop-ups, no paywall, no account.
+- No analytics, no tracking, no email collection.
+- It never inserts anything into ChatGPT's own page. If adding notes-only text or rules to a message fails, the
+  message is still sent as you wrote it.
+
 ## Privacy
 
-- Folders, tags, prompts, notes, bookmarks and usage counts are stored in `chrome.storage.local` on your computer only.
-  Use **Tools → Back up my data** to move them to another computer.
+- Folders, tags, prompts, rules, notes, bookmarks, drafts, saved chat copies and usage counts are stored in
+  `chrome.storage.local` on your computer only. Use **Tools → Back up my data** to move settings to another computer,
+  and **Tools → Recover → Download all** for saved chat copies. Saving chat copies can be turned off.
 - Listing, archiving, deleting and bulk-exporting chats use ChatGPT's own web API with your existing ChatGPT login,
   the same requests chatgpt.com makes. Nothing is sent anywhere else.
 - **Check sources** sends only the reference text or DOI to `api.crossref.org` (and `doi.org` for DOIs not in Crossref).
@@ -52,11 +67,14 @@ src/content/markdown.js    HTML → Markdown / PDF / Word, equations
 src/content/api.js         ChatGPT web API (list, archive, delete, fetch chats)
 src/content/prompts.js     starter prompt library and {{variable}} filling
 src/content/study.js       flashcard parsing/export, source checking, study prompts
+src/content/rules.js       pinned rules (global, folder, chat)
+src/content/safety.js      draft autosave, sent-message history, local chat copies
 src/content/usage.js       message counter
-src/content/composer.js    Enter behaviour, notes-only mode, // trigger, carry-over
+src/content/composer.js    Enter behaviour, adding notes-only text and rules on send, // trigger, carry-over
 src/content/panel.js       the side panel UI (shadow DOM)
 src/content/main.js        start-up, navigation and new-message handling
 tests/e2e.js               end-to-end test with a mock ChatGPT page
+STORE_LISTING.md           draft Chrome Web Store listing and privacy answers
 ```
 
 ## Testing
@@ -66,9 +84,10 @@ node chatgpt-addon/tests/e2e.js
 ```
 
 This loads the real extension into Chromium (Playwright) and serves a mock ChatGPT page and mock ChatGPT API at
-`https://chatgpt.com`. It runs 47 checks across folders, bulk actions, every export format, prompts, Enter
-behaviour, notes-only mode, flashcards, source checks (against live Crossref when reachable), the equation copy
-bar, the navigator, collapsing, usage counting and carry-over.
+`https://chatgpt.com`. It runs 66 checks across folders, bulk actions (select all, date filters), every export format,
+Copy for Word/Docs, prompts, pinned rules, Enter behaviour, notes-only mode, flashcards, source checks (against
+live Crossref when reachable), the equation copy bar, the navigator, collapsing, usage counting, carry-over, saved
+chat copies, vanished-message detection and draft restore after a reload.
 
 ## Known limits
 
@@ -82,3 +101,7 @@ bar, the navigator, collapsing, usage counting and carry-over.
 - Word export is an HTML-based `.doc` (opens in Word and LibreOffice). Equations in it are LaTeX text; use
   **Copy for Word** for individual equations.
 - The usage counter only sees messages sent from this browser.
+- Saved chat copies only include chats you have opened in this browser since installing, and only the messages
+  that were on the page. ChatGPT loads very long chats in pieces, so scroll through once to save all of it.
+- Pinned rules are visible in your messages (ChatGPT has no hidden channel for them), and use a little of the
+  chat's context each time. Use "every Nth message" to cut that down.

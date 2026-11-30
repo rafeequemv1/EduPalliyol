@@ -15,8 +15,15 @@
       collapseKeep: 0,       // show only the last N messages (0 = show all)
       weeklyCap: 0,          // warn when weekly messages reach this number (0 = off)
       mathToolbar: true,     // copy buttons when hovering an equation
+      msgBar: true,          // "Copy for Word / Docs" when hovering an answer
+      captureOn: true,       // keep a local copy of chats as you read them
+      rulesEvery: 1,         // add pinned rules to every Nth message (0 = first message only)
       showLauncher: true
     },
+    rules: { global: { text: '', on: true }, folders: {}, chats: {} },
+    drafts: {},         // {chatId|'new': {text, t, title}} unsent text in the message box
+    sentPrompts: [],    // [{text, t, chatId, title}] last messages you sent
+    capIndex: {},       // {chatId: {title, t, n}} index of saved chat copies (each in key "cap:<id>")
     usage: [],          // [{t, m}] one entry per message sent
     bookmarks: {},      // {chatId: {title, items: [{id, text}]}}
     notes: {},          // {chatId: text}
@@ -36,6 +43,7 @@
       if (!alive()) return clone(DEFAULTS[key]);
       const r = await chrome.storage.local.get(key);
       const v = r[key];
+      if (key === 'rules') return { ...clone(DEFAULTS.rules), ...(v || {}) };
       if (key === 'settings') return { ...DEFAULTS.settings, ...(v || {}) };
       return v === undefined ? clone(DEFAULTS[key]) : v;
     },
@@ -163,5 +171,6 @@
   EPG.on = (ev, fn) => ((listeners[ev] = listeners[ev] || []).push(fn));
   EPG.emit = (ev, data) => (listeners[ev] || []).forEach((fn) => { try { fn(data); } catch (e) { console.error('[EPG]', e); } });
 
-  EPG.toast = (msg, kind) => EPG.emit('toast', { msg, kind });
+  // action: optional {label, fn} shown as a button in the toast
+  EPG.toast = (msg, kind, action) => EPG.emit('toast', { msg, kind, action });
 })();

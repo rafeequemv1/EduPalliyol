@@ -33,6 +33,8 @@
     EPG.panelState.studyMsg = 'last';
     if (!dom.chatId()) EPG.composer.fillPending();
     scrollPending();
+    EPG.rules.refresh();
+    setTimeout(() => EPG.safety.offerDraft(), 1500);
     setTimeout(() => { EPG.applyCollapse(); EPG.panel.refreshIfIdle(); }, 800);
   }
 
@@ -48,6 +50,7 @@
         EPG.panel.applyLauncher();
       }
       if (ch.folders || ch.chatMeta) EPG.panel.refreshIfIdle(['chats']);
+      if (ch.rules || ch.folders || ch.chatMeta) EPG.rules.refresh();
       if (ch.prompts) EPG.panel.refreshIfIdle(['prompts']);
     });
 
@@ -79,6 +82,7 @@
       if (msg && msg.type === 'prompt-palette') EPG.panel.openPalette();
     });
 
+    EPG.safety.start();
     onRoute();
   }
 

@@ -223,6 +223,31 @@
 ${body}</body></html>`;
   }
 
+  // ---------- rich copy for Word / Google Docs ----------
+  // Word turns MathML into editable equations; Google Docs can't, so Docs gets LaTeX.
+  // Inline styles because pasted HTML loses stylesheets.
+  function richHTML(msgs, target = 'word') {
+    const math = target === 'word' ? 'mathml' : 'tex';
+    const div = document.createElement('div');
+    div.innerHTML = msgs.map((m) => {
+      const label = msgs.length > 1 ? `<p><b>${roleName(m.role)}</b></p>` : '';
+      return label + cleanHTML(m, math);
+    }).join(msgs.length > 1 ? '<hr>' : '');
+    const set = (sel, css) => div.querySelectorAll(sel).forEach((e) => e.setAttribute('style', css));
+    set('table', 'border-collapse:collapse;margin:8px 0');
+    set('td', 'border:1px solid #999;padding:4px 8px;vertical-align:top');
+    set('th', 'border:1px solid #999;padding:4px 8px;vertical-align:top;font-weight:bold;background:#f2f2f2');
+    set('pre', 'font-family:Consolas,Courier New,monospace;font-size:10pt;background:#f5f5f5;padding:8px;white-space:pre-wrap');
+    set('code', 'font-family:Consolas,Courier New,monospace');
+    set('blockquote', 'border-left:3px solid #ccc;margin:8px 0;padding-left:10px;color:#444');
+    set('.eq', 'text-align:center;margin:8px 0');
+    return div.innerHTML;
+  }
+
+  function richText(msgs) {
+    return msgs.map((m) => (msgs.length > 1 ? `${roleName(m.role)}:\n` : '') + messageMarkdown(m)).join('\n\n');
+  }
+
   // Print through a hidden frame, so no pop-up blocker gets involved.
   function printHTML(html) {
     const frame = document.createElement('iframe');
@@ -242,6 +267,6 @@ ${body}</body></html>`;
 
   EPG.md = {
     texOf, mathmlOf, toMarkdown, messageMarkdown, cleanHTML, collect,
-    chatToMarkdown, chatToText, chatToJSON, chatToHTML, printHTML, roleName
+    chatToMarkdown, chatToText, chatToJSON, chatToHTML, printHTML, roleName, richHTML, richText
   };
 })();

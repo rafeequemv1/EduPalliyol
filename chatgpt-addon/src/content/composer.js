@@ -11,14 +11,42 @@
     return !!(c && t && (c === t || c.contains(t)));
   };
 
-  function needsNotesPrefix(text) {
-    return EPG.settings.notesOnly && text.trim() && !text.includes(EPG.study.NOTES_MARK);
+  // What the message should become before sending (notes-only prefix, pinned
+  // rules suffix), or null when nothing needs adding.
+  function transform(text) {
+    let out = text;
+    let changed = false;
+    if (EPG.settings.notesOnly && !text.includes(EPG.study.NOTES_MARK)) {
+      out = EPG.study.TEXT.notesOnly + '\n\n' + out;
+      changed = true;
+    }
+    const r = EPG.rules.currentText;
+    if (r && !text.includes(EPG.rules.MARK) && EPG.rules.shouldApply()) {
+      out += EPG.rules.format(r);
+      changed = true;
+    }
+    return changed ? out : null;
   }
 
-  async function prefixAndSend() {
-    dom.setComposer(EPG.study.TEXT.notesOnly, { mode: 'prepend' });
-    await EPG.sleep(80);
-    await dom.send();
+  // Never lose the message: if adding text fails, send what the user wrote.
+  async function injectAndSend(full) {
+    EPG.injecting = true; // don't save our own edit as an "unsent draft"
+    try {
+      try {
+        dom.setComposer(full);
+        await EPG.sleep(80);
+      } catch (e) {
+        console.error('[EPG] inject', e);
+      }
+      await dom.send();
+    } finally {
+      setTimeout(() => { EPG.injecting = false; }, 1000);
+    }
+  }
+
+  function beforeSend(text) {
+    EPG.usage.record();
+    EPG.safety.markSent(text);
   }
 
   function insertNewline(target) {
@@ -57,11 +85,12 @@
     const text = dom.composerText();
     if (!text.trim() || dom.isGenerating()) return;
 
-    EPG.usage.record();
-    if (needsNotesPrefix(text)) {
+    beforeSend(text);
+    const full = transform(text);
+    if (full) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      prefixAndSend().catch((err) => EPG.toast(err.message, 'bad'));
+      injectAndSend(full).catch((err) => EPG.toast(err.message, 'bad'));
     } else if (s.enterNewline) {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -78,12 +107,18 @@
     if (!btn) return;
     const text = dom.composerText();
     if (!text.trim()) return;
-    EPG.usage.record();
-    if (needsNotesPrefix(text)) {
+    beforeSend(text);
+    const full = transform(text);
+    if (full) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      prefixAndSend().catch((err) => EPG.toast(err.message, 'bad'));
+      injectAndSend(full).catch((err) => EPG.toast(err.message, 'bad'));
     }
+  }, true);
+
+  // Save drafts as you type.
+  document.addEventListener('input', (e) => {
+    if (inComposer(e.target)) EPG.safety.onInput();
   }, true);
 
   // Typing // at the start of a line opens the prompt library.
@@ -116,5 +151,5 @@
     EPG.toast('Your previous chat is in the message box. Review it, then press Enter.', 'good');
   }
 
-  EPG.composer = { fillPending };
+  EPG.composer = { fillPending, transform };
 })();

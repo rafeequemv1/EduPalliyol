@@ -26,11 +26,12 @@
   };
   EPG.panelState = state;
 
-  let host, root, panel, body, subtitle, tabsEl, toastsEl, modal, mathbar, launcher;
+  let host, root, panel, body, subtitle, tabsEl, toastsEl, modal, mathbar, msgbar, launcher, rulesPill;
 
   const TABS = [
     ['chats', 'Chats'],
     ['prompts', 'Prompts'],
+    ['rules', 'Rules'],
     ['study', 'Study'],
     ['export', 'Export'],
     ['tools', 'Tools']
@@ -80,6 +81,7 @@
       h('header', { class: 'top' },
         svg(LOGO),
         h('div', { class: 'brand' }, h('div', { class: 'name' }, 'EduPalliyol Companion'), subtitle),
+        rulesPill = h('button', { class: 'pill hidden', type: 'button', title: 'Pinned rules are added to your messages', onclick: () => { state.tab = 'rules'; render(); } }, 'Rules on'),
         h('button', { class: 'icon-btn', type: 'button', title: 'Refresh', 'aria-label': 'Refresh', onclick: () => render() }, '↻'),
         h('button', { class: 'icon-btn', type: 'button', title: 'Close (Alt+Shift+G)', 'aria-label': 'Close', onclick: () => toggleOpen(false) }, '✕')
       ),
@@ -88,11 +90,7 @@
     );
     toastsEl = h('div', { class: 'toasts', 'aria-live': 'polite' });
     modal = h('div', { class: 'modal hidden', onclick: (e) => { if (e.target === modal) closeModal(); } });
-    mathbar = h('div', { class: 'mathbar hidden' },
-      h('button', { type: 'button', onclick: run(() => copyMath('word')) }, 'Copy for Word'),
-      h('button', { type: 'button', onclick: run(() => copyMath('tex')) }, 'Copy LaTeX')
-    );
-    root.append(launcher, panel, toastsEl, modal, mathbar);
+    root.append(launcher, panel, toastsEl, modal);
     document.documentElement.appendChild(host);
 
     for (const [id, label] of TABS) {
@@ -101,9 +99,18 @@
     syncTheme();
     new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
     applyLauncher();
-    setupMathbar();
+    setupHoverBars();
     EPG.on('toast', showToast);
     EPG.on('palette', () => openPalette());
+    EPG.on('rules-changed', showRulesState);
+  }
+
+  // A dot on the launcher and a pill in the header while pinned rules are active.
+  function showRulesState() {
+    const on = !!EPG.rules.currentText;
+    launcher.classList.toggle('has-rules', on);
+    launcher.title = on ? 'EduPalliyol Companion — pinned rules are on (Alt+Shift+G)' : 'EduPalliyol Companion (Alt+Shift+G)';
+    rulesPill.classList.toggle('hidden', !on);
   }
 
   function syncTheme() {
@@ -131,7 +138,7 @@
     try {
       subtitle.textContent = dom.chatId() ? snippet(dom.chatTitle(), 42) : 'New chat';
       for (const b of tabsEl.children) b.setAttribute('aria-selected', String(b.dataset.tab === state.tab));
-      const fn = { chats: renderChats, prompts: renderPrompts, study: renderStudy, export: renderExport, tools: renderTools }[state.tab];
+      const fn = { chats: renderChats, prompts: renderPrompts, rules: renderRules, study: renderStudy, export: renderExport, tools: renderTools }[state.tab];
       const content = await fn();
       const scroll = body.scrollTop;
       put(body, content);
@@ -161,8 +168,32 @@
     const map = new Map();
     for (const [id, m] of Object.entries(meta)) map.set(id, { id, title: m.title || 'Untitled chat', order: 3 });
     dom.sidebarChats().forEach((c, i) => map.set(c.id, { id: c.id, title: c.title, order: 2, i }));
-    (state.apiChats || []).forEach((c, i) => map.set(c.id, { id: c.id, title: c.title, order: 1, i }));
+    (state.apiChats || []).forEach((c, i) => map.set(c.id, { id: c.id, title: c.title, order: 1, i, updated: toMs(c.updated) }));
     return [...map.values()].sort((a, b) => a.order - b.order || (a.i ?? 0) - (b.i ?? 0));
+  }
+
+  // ChatGPT gives update times as epoch seconds or ISO strings.
+  function toMs(v) {
+    if (v == null) return null;
+    if (typeof v === 'number') return v < 1e12 ? v * 1000 : v;
+    const n = Date.parse(v);
+    return Number.isNaN(n) ? null : n;
+  }
+  const DATE_FILTERS = [
+    ['', 'Any time'],
+    ['new7', 'Last 7 days'],
+    ['new30', 'Last 30 days'],
+    ['old30', 'Older than 1 month'],
+    ['old90', 'Older than 3 months'],
+    ['old180', 'Older than 6 months'],
+    ['old365', 'Older than 1 year']
+  ];
+  function dateOk(updated, f) {
+    if (!f) return true;
+    if (!updated) return false;
+    const days = (Date.now() - updated) / 86400000;
+    const n = +f.slice(3);
+    return f.startsWith('new') ? days <= n : days > n;
   }
 
   function folderTree(folders) {
@@ -284,6 +315,7 @@
         const tags = (meta[c.id] && meta[c.id].tags) || [];
         if (state.tag && !tags.includes(state.tag)) return false;
         if (q && !c.title.toLowerCase().includes(q) && !tags.some((t) => t.includes(q))) return false;
+        if (!dateOk(c.updated, state.date)) return false;
         return true;
       });
     };
@@ -299,7 +331,10 @@
             type: 'checkbox', checked: allOn,
             onchange: (e) => { shown.forEach((c) => (e.target.checked ? state.selected.add(c.id) : state.selected.delete(c.id))); drawList(); }
           }), ` ${vis.length} chat${vis.length === 1 ? '' : 's'}`),
-          vis.length > 300 ? h('span', { class: 'muted' }, 'showing first 300') : null
+          vis.length > 300 ? h('span', { class: 'muted' }, 'showing first 300') : null,
+          vis.length > 1 && !vis.every((c) => state.selected.has(c.id))
+            ? h('button', { type: 'button', class: 'link', onclick: () => { vis.forEach((c) => state.selected.add(c.id)); drawList(); } }, `Select all ${vis.length}`)
+            : null
         ),
         ...shown.map((c) => {
           const m = meta[c.id] || {};
@@ -359,6 +394,8 @@
     const tagSel = h('select', { class: 'inp', onchange: (e) => { state.tag = e.target.value; drawList(); } },
       h('option', { value: '' }, 'All tags'),
       allTags.map((t) => h('option', { value: t, selected: state.tag === t }, '#' + t)));
+    const dateSel = h('select', { class: 'inp', 'aria-label': 'Filter by date', onchange: (e) => { state.date = e.target.value; drawList(); render(); } },
+      DATE_FILTERS.map(([v, l]) => h('option', { value: v, selected: (state.date || '') === v }, l)));
     const loadBtn = btn(state.apiChats ? 'Reload chats' : 'Load all chats', run(async () => {
       loadBtn.disabled = true;
       state.apiStatus = 'Loading…';
@@ -375,8 +412,9 @@
 
     wrap.appendChild(section('Chats',
       row(search),
-      row(tagSel, loadBtn),
-      statusEl,
+      row(tagSel, dateSel),
+      row(loadBtn, statusEl),
+      state.date && !state.apiChats ? hint('Dates come from your ChatGPT account — click "Load all chats" to filter by date.') : null,
       listEl
     ));
     wrap.appendChild(bulkEl);
@@ -454,13 +492,15 @@
     if (!confirm(`${verb} ${ids.length} chat${ids.length > 1 ? 's' : ''} in your ChatGPT account?${warn}`)) return;
     let ok = 0;
     let lastErr = '';
-    for (const id of ids) {
-      try { await EPG.api[action](id); ok++; } catch (e) { lastErr = e.message; }
+    const done = new Set();
+    if (ids.length > 10) EPG.toast(`${verb === 'Archive' ? 'Archiving' : 'Deleting'} ${ids.length} chats… keep this tab open.`);
+    for (const [i, id] of ids.entries()) {
+      try { await EPG.api[action](id); ok++; done.add(id); } catch (e) { lastErr = e.message; }
+      if (ids.length > 10 && (i + 1) % 25 === 0 && i + 1 < ids.length) EPG.toast(`${i + 1} of ${ids.length} done…`);
       await EPG.sleep(250);
     }
-    const done = new Set(ids);
     if (state.apiChats) state.apiChats = state.apiChats.filter((c) => !done.has(c.id));
-    if (action === 'remove') await store.update('chatMeta', (meta) => { ids.forEach((id) => delete meta[id]); return meta; });
+    if (action === 'remove') await store.update('chatMeta', (meta) => { done.forEach((id) => delete meta[id]); return meta; });
     state.selected.clear();
     EPG.toast(ok === ids.length
       ? `${verb}d ${ok} chat${ok > 1 ? 's' : ''}. Reload the page to refresh ChatGPT's sidebar.`
@@ -645,6 +685,79 @@
   }
 
   // =====================================================================
+  // RULES TAB
+  // =====================================================================
+  async function renderRules() {
+    const [r, meta, folders] = await Promise.all([store.get('rules'), store.get('chatMeta'), store.get('folders')]);
+    const cid = dom.chatId();
+    const fid = cid && meta[cid] && meta[cid].folderId;
+    const folder = folders.find((f) => f.id === fid);
+    const wrap = h('div');
+    const saveRules = EPG.debounce(async (fn) => {
+      await store.update('rules', (cur) => { fn(cur); return cur; });
+      await EPG.rules.refresh();
+      drawPreview();
+    }, 400);
+    const area = (value, placeholder, onSave) => {
+      const ta = h('textarea', { class: 'inp ta', rows: 4, placeholder });
+      ta.value = value || '';
+      ta.addEventListener('input', () => saveRules((cur) => onSave(cur, ta.value)));
+      return ta;
+    };
+
+    wrap.appendChild(section('Why',
+      hint('ChatGPT drifts from your instructions in long chats. Rules you pin here are added to the end of your messages automatically, so they stay fresh. Write one rule per line.')
+    ));
+
+    wrap.appendChild(section('Everywhere',
+      h('label', { class: 'check' }, h('input', {
+        type: 'checkbox', checked: r.global.on !== false,
+        onchange: (e) => saveRules((cur) => { cur.global = { ...cur.global, on: e.target.checked }; })
+      }), ' Use these in every chat'),
+      area(r.global.text, 'e.g.\nUse British English\nNo emojis\nKeep answers under 200 words unless I ask', (cur, v) => { cur.global = { ...cur.global, text: v }; })
+    ));
+
+    if (folder) {
+      wrap.appendChild(section(`Folder: ${folder.name}`,
+        area(r.folders[folder.id], 'Rules for every chat in this folder (and its subfolders)', (cur, v) => { cur.folders[folder.id] = v; if (!v.trim()) delete cur.folders[folder.id]; }),
+        hint('Put chats in folders from the Chats tab to share rules between them.')
+      ));
+    }
+    if (cid) {
+      wrap.appendChild(section('This chat only',
+        area(r.chats[cid], 'Rules just for this chat', (cur, v) => { cur.chats[cid] = v; if (!v.trim()) delete cur.chats[cid]; })
+      ));
+    } else {
+      wrap.appendChild(section('This chat only', hint('Send a first message, then you can add rules for this chat.')));
+    }
+
+    const every = h('select', { class: 'inp', onchange: run(async (e) => { await EPG.saveSetting('rulesEvery', +e.target.value); drawPreview(); }) },
+      [[1, 'Every message'], [2, 'Every 2nd message'], [3, 'Every 3rd message'], [5, 'Every 5th message'], [0, 'First message only']]
+        .map(([v, l]) => h('option', { value: v, selected: EPG.settings.rulesEvery === v }, l)));
+    const preview = h('pre', { class: 'preview' });
+    const status = h('div', { class: 'muted small' });
+    const drawPreview = () => {
+      const t = EPG.rules.currentText;
+      status.textContent = t
+        ? (EPG.rules.shouldApply() ? 'Your next message will include these rules:' : 'Rules are on, but your next message skips them (see "Add rules to").')
+        : 'No rules active for this chat.';
+      preview.textContent = t ? EPG.rules.format(t).trim() : '';
+      preview.classList.toggle('hidden', !t);
+    };
+    wrap.appendChild(section('How often',
+      row(h('span', { class: 'lbl' }, 'Add rules to'), every),
+      status, preview,
+      row(btn('Check last answer against rules', run(async () => {
+        if (!EPG.rules.currentText) throw new Error('Add some rules first.');
+        if (!dom.messages().some((m) => m.role === 'assistant')) throw new Error('There is no answer to check yet.');
+        await askChatGPT(EPG.rules.checkPrompt(EPG.rules.currentText));
+      }), 'ghost'))
+    ));
+    drawPreview();
+    return wrap;
+  }
+
+  // =====================================================================
   // STUDY TAB
   // =====================================================================
   function studyMessage() {
@@ -808,6 +921,10 @@
         btn('JSON', run(() => EPG.download(name('json'), EPG.md.chatToJSON(chat()), 'application/json')), 'ghost sm'),
         btn('Copy as Markdown', run(async () => { await EPG.copyText(EPG.md.chatToMarkdown(chat(), { headings: state.headings })); EPG.toast('Copied.', 'good'); }), 'ghost sm')
       ),
+      row(
+        btn('Copy for Word', run(async () => { const c = chat(); await EPG.copyRich({ text: EPG.md.richText(c.msgs), html: EPG.md.richHTML(c.msgs, 'word') }); EPG.toast('Copied with formatting — paste into Word.', 'good'); }), 'ghost sm'),
+        btn('Copy for Google Docs', run(async () => { const c = chat(); await EPG.copyRich({ text: EPG.md.richText(c.msgs), html: EPG.md.richHTML(c.msgs, 'docs') }); EPG.toast('Copied with formatting — paste into Google Docs.', 'good'); }), 'ghost sm')
+      ),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.headings, onchange: (e) => { state.headings = e.target.checked; } }), ' Label each message "You" / "ChatGPT" in Markdown'),
       hint('PDF opens your browser\'s print window — choose "Save as PDF". Equations stay as real equations in PDF and as LaTeX ($…$) in Markdown and Word. To put one equation into Word properly, hover it and use "Copy for Word".')
     ));
@@ -840,7 +957,7 @@
 
   function carryOverText() {
     const msgs = dom.messages();
-    const qs = msgs.filter((m) => m.role === 'user').map((m) => snippet(dom.messageText(m), 400));
+    const qs = msgs.filter((m) => m.role === 'user').map((m) => snippet(EPG.rules.clean(dom.messageText(m)), 400));
     const answers = msgs.filter((m) => m.role === 'assistant').slice(-2).map((m) => {
       const t = EPG.md.messageMarkdown(m);
       return t.length > 4000 ? t.slice(0, 4000) + '\n…(cut)' : t;
@@ -868,12 +985,14 @@
     const marked = new Set(((cid && bookmarks[cid]) || { items: [] }).items.map((x) => x.id));
     const wrap = h('div');
 
+    wrap.appendChild(await renderRecover());
+
     // Navigator
     const qs = msgs.filter((m) => m.role === 'user');
     wrap.appendChild(section(`Jump to a question${qs.length ? ` (${qs.length})` : ''}`,
       qs.length
         ? h('ol', { class: 'nav' }, qs.map((m) => h('li', { class: marked.has(m.id) ? 'marked' : '' },
-          h('button', { type: 'button', class: 'nav-q', onclick: () => dom.scrollToMessage(m.id) }, snippet(dom.messageText(m), 90) || '(attachment)'),
+          h('button', { type: 'button', class: 'nav-q', onclick: () => dom.scrollToMessage(m.id) }, snippet(EPG.rules.clean(dom.messageText(m)), 90) || '(attachment)'),
           h('button', { type: 'button', class: 'star', title: marked.has(m.id) ? 'Remove bookmark' : 'Bookmark', 'aria-label': 'Bookmark', onclick: run(() => toggleBookmark(m, cid)) }, marked.has(m.id) ? '★' : '☆')
         )))
         : hint('Your questions in this chat will be listed here, so you can jump around long chats.')
@@ -953,14 +1072,17 @@
     wrap.appendChild(section('Settings',
       toggle('Enter adds a new line', 'enterNewline', 'Press Ctrl+Enter (⌘+Enter on Mac) to send, so you never send a half-written message.'),
       toggle('// opens prompts', 'slashPrompts', 'Type // in the message box to pick a saved prompt.'),
+      toggle('Copy bar on answers', 'msgBar', 'Hover over an answer to copy it for Word or Google Docs with formatting intact.'),
       toggle('Show the launcher button', 'showLauncher', 'You can always open the panel with Alt+Shift+G or the toolbar icon.', () => applyLauncher()),
       row(btn('Back up my data', run(async () => {
         const all = await store.getAll();
         delete all.pendingCompose;
+        delete all.capIndex;
+        for (const k of Object.keys(all)) if (k.startsWith('cap:')) delete all[k]; // saved chat copies: download them under Recover
         EPG.download(`edupalliyol-chatgpt-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(all, null, 2), 'application/json');
       }), 'ghost sm'), btn('Restore', () => fileIn.click(), 'ghost sm'),
       btn('Reset', run(async () => {
-        if (!confirm('Delete all folders, tags, prompts, notes, bookmarks and settings saved by this extension? Your ChatGPT chats are not touched.')) return;
+        if (!confirm('Delete all folders, tags, prompts, rules, notes, bookmarks, drafts, saved chat copies and settings kept by this extension? Your ChatGPT chats themselves are not touched.')) return;
         await chrome.storage.local.clear();
         await EPG.loadSettings();
         EPG.toast('Reset.', 'good');
@@ -970,6 +1092,107 @@
       hint('Folders, tags, prompts, notes and bookmarks are stored only in this browser. Back up before switching computers.')
     ));
     return wrap;
+  }
+
+  // =====================================================================
+  // RECOVER (never lose your work)
+  // =====================================================================
+  function ago(t) {
+    const m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return `${m} min ago`;
+    const hr = Math.round(m / 60);
+    if (hr < 24) return `${hr} h ago`;
+    return new Date(t).toLocaleDateString();
+  }
+
+  async function downloadCapture(id) {
+    const cap = await EPG.safety.loadCapture(id);
+    if (!cap) throw new Error('No saved copy for that chat.');
+    EPG.download(`${EPG.slug(cap.title)} (saved copy).md`, EPG.safety.captureToMarkdown(id, cap), 'text/markdown;charset=utf-8');
+  }
+
+  async function renderRecover() {
+    const cid = dom.chatId();
+    const [drafts, sent, index, here] = await Promise.all([
+      store.get('drafts'), store.get('sentPrompts'), store.get('capIndex'), EPG.safety.missingHere()
+    ]);
+    const sec = section('Recover');
+    const textItem = (text, meta, extra) => h('div', { class: 'rec' },
+      h('div', { class: 'rec-text' }, snippet(text, 140)),
+      h('div', { class: 'rec-meta' }, h('span', { class: 'muted small' }, meta), h('span', { class: 'spacer' }),
+        h('button', { type: 'button', class: 'link', onclick: run(async () => { dom.setComposer(text, { mode: dom.composerText().trim() ? 'append' : 'replace' }); EPG.toast('Put back in the message box.', 'good'); }) }, 'Insert'),
+        h('button', { type: 'button', class: 'link', onclick: run(async () => { await EPG.copyText(text); EPG.toast('Copied.', 'good'); }) }, 'Copy'),
+        extra || null));
+
+    // Messages that were saved but aren't on the page any more.
+    if (here.missing.length) {
+      sec.appendChild(h('div', { class: 'alert' },
+        h('b', null, `${here.missing.length} saved message${here.missing.length > 1 ? 's are' : ' is'} not on the page now`),
+        h('div', { class: 'small' }, 'They may have been edited, be still loading further up, or have been lost. Your saved copy has them.'),
+        row(btn('Download saved copy', run(() => downloadCapture(cid)), 'sm'),
+          btn('Copy missing messages', run(async () => {
+            await EPG.copyText(here.missing.map((x) => `${EPG.md.roleName(x.role)}:\n${x.md}`).join('\n\n'));
+            EPG.toast('Copied.', 'good');
+          }), 'ghost sm'))));
+    }
+
+    // Unsent drafts
+    // Skip the draft that is still sitting in the message box right now.
+    const hereKey = dom.chatId() || 'new';
+    const inBox = dom.composerText().trim();
+    const dlist = Object.entries(drafts).filter(([k, d]) => !(k === hereKey && d.text.trim() === inBox)).sort((a, b) => b[1].t - a[1].t);
+    if (dlist.length) {
+      sec.appendChild(h('div', { class: 'sub-h' }, 'Unsent messages'));
+      for (const [key, d] of dlist.slice(0, 5)) {
+        sec.appendChild(textItem(d.text, `${d.title || 'Chat'} · ${ago(d.t)}`,
+          h('button', { type: 'button', class: 'link danger', title: 'Discard', onclick: run(async () => { await store.update('drafts', (x) => { delete x[key]; return x; }); render(); }) }, '✕')));
+      }
+    }
+
+    // Recently sent
+    if (sent.length) {
+      sec.appendChild(h('div', { class: 'sub-h' }, 'Recently sent — resend after an error'));
+      const n = state.sentMore ? 20 : 3;
+      for (const x of sent.slice(0, n)) sec.appendChild(textItem(x.text, `${x.title || 'Chat'} · ${ago(x.t)}`));
+      if (sent.length > 3) sec.appendChild(h('button', { type: 'button', class: 'link', onclick: () => { state.sentMore = !state.sentMore; render(); } }, state.sentMore ? 'Show fewer' : `Show more (${Math.min(sent.length, 20)})`));
+    }
+
+    // Saved copies of chats
+    const caps = Object.entries(index).sort((a, b) => b[1].t - a[1].t);
+    sec.appendChild(h('div', { class: 'sub-h' }, 'Saved copies of your chats'));
+    if (!EPG.settings.captureOn) sec.appendChild(hint('Saving is off.'));
+    const mine = cid && index[cid];
+    if (mine) {
+      sec.appendChild(h('div', { class: 'rec' },
+        h('div', { class: 'rec-meta' }, h('span', null, h('b', null, 'This chat: '), `${mine.n} messages saved · ${ago(mine.t)}`), h('span', { class: 'spacer' }),
+          h('button', { type: 'button', class: 'link', onclick: run(() => downloadCapture(cid)) }, 'Download'))));
+    }
+    const others = caps.filter(([id]) => id !== cid);
+    const shown = state.capsMore ? others.slice(0, 50) : others.slice(0, 4);
+    for (const [id, c] of shown) {
+      sec.appendChild(h('div', { class: 'rec' },
+        h('div', { class: 'rec-meta' }, h('span', { class: 'rec-title', title: c.title }, c.title), h('span', { class: 'muted small' }, ` ${c.n} msgs · ${ago(c.t)}`), h('span', { class: 'spacer' }),
+          h('button', { type: 'button', class: 'link', onclick: run(() => downloadCapture(id)) }, 'Download'),
+          h('button', { type: 'button', class: 'link danger', title: 'Delete saved copy', onclick: run(async () => { await EPG.safety.deleteCapture(id); render(); }) }, '✕'))));
+    }
+    if (others.length > 4) sec.appendChild(h('button', { type: 'button', class: 'link', onclick: () => { state.capsMore = !state.capsMore; render(); } }, state.capsMore ? 'Show fewer' : `Show all (${others.length})`));
+    if (!caps.length && EPG.settings.captureOn) sec.appendChild(hint('Chats you open are saved here automatically, including answers that fail halfway with a network error.'));
+    if (caps.length) {
+      sec.appendChild(row(
+        btn(`Download all (${caps.length})`, run(async () => {
+          const parts = [];
+          for (const [id] of caps) { const cap = await EPG.safety.loadCapture(id); if (cap) parts.push(EPG.safety.captureToMarkdown(id, cap)); }
+          EPG.download(`chatgpt-saved-copies-${new Date().toISOString().slice(0, 10)}.md`, parts.join('\n\n---\n\n'), 'text/markdown;charset=utf-8');
+        }), 'ghost sm'),
+        btn('Delete all copies', run(async () => {
+          if (!confirm('Delete every saved chat copy kept by this extension? Your chats on ChatGPT are not affected.')) return;
+          await EPG.safety.clearCaptures();
+          render();
+        }), 'ghost sm danger')));
+    }
+    sec.appendChild(toggle('Keep saved copies', 'captureOn', 'Saves each chat you open, in this browser only, as you read it.'));
+    return sec;
   }
 
   async function restoreBackup(e) {
@@ -988,70 +1211,118 @@
   }
 
   // =====================================================================
-  // EQUATION COPY BAR
+  // HOVER BARS: equation copy, and "Copy for Word / Docs" on every answer.
+  // They float in our shadow root; nothing is added to ChatGPT's page.
   // =====================================================================
-  let mathTarget = null;
-  let hideTimer = null;
-  let overBar = false;
-  function setupMathbar() {
-    mathbar.addEventListener('mouseenter', () => { overBar = true; clearTimeout(hideTimer); });
-    mathbar.addEventListener('mouseleave', () => { overBar = false; scheduleHide(); });
+  function hoverBar({ cls, buttons, find, place, enabled }) {
+    let target = null;
+    let timer = null;
+    let over = false;
+    const bar = h('div', { class: `hbar ${cls} hidden` },
+      buttons.map(([label, fn]) => h('button', {
+        type: 'button',
+        onclick: run(async () => { const t = target; if (!t) return; await fn(t); hide(); })
+      }, label)));
+    const show = (t) => {
+      target = t;
+      bar.classList.remove('hidden');
+      const bw = bar.offsetWidth || 200;
+      const { top, left } = place(t, bw);
+      // Keep clear of the panel when it is open.
+      const right = state.open ? panel.getBoundingClientRect().left : window.innerWidth;
+      bar.style.top = `${Math.max(4, top)}px`;
+      bar.style.left = `${Math.max(8, Math.min(right - bw - 8, left))}px`;
+    };
+    const hide = () => { target = null; bar.classList.add('hidden'); };
+    const later = () => { clearTimeout(timer); timer = setTimeout(() => { if (!over) hide(); }, 350); };
+    bar.addEventListener('mouseenter', () => { over = true; clearTimeout(timer); });
+    bar.addEventListener('mouseleave', () => { over = false; later(); });
     document.addEventListener('mouseover', (e) => {
-      if (!EPG.settings.mathToolbar) return;
+      if (!enabled()) { if (target) hide(); return; }
       const t = e.target;
       if (!(t instanceof Element) || t === host) return;
-      let k = t.closest('.katex');
-      while (k && k.parentElement && k.parentElement.closest('.katex')) k = k.parentElement.closest('.katex');
-      if (k && k.closest('[data-message-author-role]')) {
-        clearTimeout(hideTimer);
-        if (k !== mathTarget) showMathbar(k);
-      } else if (mathTarget && !overBar) scheduleHide();
+      const found = find(t);
+      if (found) {
+        clearTimeout(timer);
+        if (found !== target) show(found);
+      } else if (target && !over) later();
     }, true);
-    window.addEventListener('scroll', () => { if (mathTarget) hideMathbar(); }, true);
+    window.addEventListener('scroll', () => { if (target && !over) hide(); }, true);
+    return bar;
   }
-  function showMathbar(k) {
-    mathTarget = k;
-    const box = (k.closest('.katex-display') || k).getBoundingClientRect();
-    const target = k.getBoundingClientRect();
-    mathbar.classList.remove('hidden');
-    const bw = mathbar.offsetWidth || 190;
-    const top = target.top > 44 ? target.top - 36 : target.bottom + 6;
-    const left = Math.max(8, Math.min(window.innerWidth - bw - 8, (box === target ? target.left : target.left)));
-    mathbar.style.top = `${top}px`;
-    mathbar.style.left = `${left}px`;
+
+  function topKatex(t) {
+    let k = t.closest('.katex');
+    while (k && k.parentElement && k.parentElement.closest('.katex')) k = k.parentElement.closest('.katex');
+    return k && k.closest('[data-message-author-role]') ? k : null;
   }
-  function scheduleHide() {
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => { if (!overBar) hideMathbar(); }, 350);
-  }
-  function hideMathbar() {
-    mathTarget = null;
-    mathbar.classList.add('hidden');
-  }
-  async function copyMath(kind) {
-    const k = mathTarget;
-    if (!k) return;
-    if (kind === 'tex') {
-      await EPG.copyText(EPG.md.texOf(k));
-      EPG.toast('LaTeX copied.', 'good');
-    } else {
-      const mml = EPG.md.mathmlOf(k, !!k.closest('.katex-display'));
-      if (!mml) throw new Error('Could not read that equation.');
-      await EPG.copyRich({ text: mml, html: mml });
-      EPG.toast('Copied. Paste into Word (Ctrl+V) — it becomes an editable equation.', 'good');
-    }
-    hideMathbar();
+
+  function setupHoverBars() {
+    mathbar = hoverBar({
+      cls: 'mathbar',
+      enabled: () => EPG.settings.mathToolbar,
+      find: topKatex,
+      place: (k) => {
+        const r = k.getBoundingClientRect();
+        return { top: r.top > 44 ? r.top - 36 : r.bottom + 6, left: r.left };
+      },
+      buttons: [
+        ['Copy for Word', async (k) => {
+          const mml = EPG.md.mathmlOf(k, !!k.closest('.katex-display'));
+          if (!mml) throw new Error('Could not read that equation.');
+          await EPG.copyRich({ text: mml, html: mml });
+          EPG.toast('Copied. Paste into Word (Ctrl+V) — it becomes an editable equation.', 'good');
+        }],
+        ['Copy LaTeX', async (k) => { await EPG.copyText(EPG.md.texOf(k)); EPG.toast('LaTeX copied.', 'good'); }]
+      ]
+    });
+
+    const asMsg = (el) => ({ el, role: 'assistant', id: el.getAttribute('data-message-id') || 'x' });
+    const copyAnswer = (target) => async (el) => {
+      const m = asMsg(el);
+      await EPG.copyRich({ text: EPG.md.richText([m]), html: EPG.md.richHTML([m], target) });
+      EPG.toast(target === 'word'
+        ? 'Copied with formatting. Paste into Word — tables, headings and equations stay intact.'
+        : 'Copied with formatting. Paste into Google Docs — equations come as LaTeX.', 'good');
+    };
+    msgbar = hoverBar({
+      cls: 'msgbar',
+      enabled: () => EPG.settings.msgBar,
+      find: (t) => {
+        if (topKatex(t)) return null; // equation bar wins over the answer bar
+        const m = t.closest('[data-message-author-role="assistant"]');
+        if (!m) return null;
+        // Don't offer to copy an answer that is still being written.
+        const last = [...document.querySelectorAll('[data-message-author-role="assistant"]')].pop();
+        return dom.isGenerating() && m === last ? null : m;
+      },
+      place: (el, bw) => {
+        const r = dom.contentEl(el).getBoundingClientRect();
+        return { top: Math.min(Math.max(r.top + 2, 64), r.bottom - 30), left: r.right - bw };
+      },
+      buttons: [
+        ['Copy for Word', copyAnswer('word')],
+        ['Copy for Docs', copyAnswer('docs')],
+        ['Markdown', async (el) => { await EPG.copyText(EPG.md.messageMarkdown(asMsg(el))); EPG.toast('Markdown copied.', 'good'); }]
+      ]
+    });
+    root.append(mathbar, msgbar);
   }
 
   // =====================================================================
   // TOASTS
   // =====================================================================
-  function showToast({ msg, kind }) {
+  function showToast({ msg, kind, action }) {
     if (!toastsEl) return;
-    const t = h('div', { class: `toast ${kind || ''}`, role: 'status' }, msg);
+    const t = h('div', { class: `toast ${kind || ''}`, role: 'status' }, h('span', null, msg),
+      action ? h('button', {
+        type: 'button', class: 'toast-act',
+        onclick: run(async () => { t.remove(); await action.fn(); })
+      }, action.label) : null);
     toastsEl.appendChild(t);
-    setTimeout(() => t.classList.add('out'), 4200);
-    setTimeout(() => t.remove(), 4600);
+    const life = action ? 12000 : 4200;
+    setTimeout(() => t.classList.add('out'), life);
+    setTimeout(() => t.remove(), life + 400);
   }
 
   // =====================================================================
@@ -1070,6 +1341,9 @@
   .launcher{position:fixed;right:0;top:42%;z-index:2147483000;border:1px solid var(--border);border-right:0;background:var(--bg);border-radius:10px 0 0 10px;
     padding:8px 7px 8px 9px;box-shadow:var(--shadow);display:flex;transition:padding .15s}
   .launcher:hover{padding-right:12px}
+  .launcher.has-rules::after{content:"";position:absolute;top:5px;left:5px;width:8px;height:8px;border-radius:50%;background:var(--good);border:2px solid var(--bg)}
+  .pill{border:1px solid transparent;background:var(--good-soft);color:var(--good);font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap}
+  .preview{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px;white-space:pre-wrap;font:12px/1.45 ui-monospace,Consolas,monospace;margin:6px 0}
   .panel{position:fixed;top:0;right:0;height:100vh;width:min(400px,100vw);z-index:2147483001;background:var(--bg);color:var(--text);border-left:1px solid var(--border);
     box-shadow:var(--shadow);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .2s ease;visibility:hidden}
   .panel.open{transform:none;visibility:visible}
@@ -1078,7 +1352,7 @@
   .icon-btn{border:0;background:transparent;width:30px;height:30px;border-radius:8px;font-size:15px;color:var(--muted)}
   .icon-btn:hover{background:var(--bg2);color:var(--text)}
   .tabs{display:flex;gap:2px;padding:6px 10px 0;border-bottom:1px solid var(--border)}
-  .tabs button{flex:1;border:0;background:none;padding:8px 4px 9px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:12.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
   .tabs button[aria-selected="true"]{color:var(--primary);border-bottom-color:var(--primary)}
   .tabs button:hover{color:var(--text)}
   .body{flex:1;overflow-y:auto;padding:4px 0 24px;overscroll-behavior:contain}
@@ -1180,6 +1454,13 @@
   .nav-q:hover{color:var(--primary);text-decoration:underline}
   .star{border:0;background:none;color:var(--muted);font-size:14px;padding:0 4px}
   .nav li.marked .star,.star:hover{color:#e0a100}
+  .sub-h{font-weight:700;font-size:12px;margin:12px 0 4px}
+  .rec{border:1px solid var(--border);border-radius:8px;padding:6px 8px;margin:4px 0}
+  .rec-text{white-space:pre-wrap;word-break:break-word;font-size:12px}
+  .rec-meta{display:flex;align-items:center;gap:4px;font-size:12px;min-width:0}
+  .rec-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;font-weight:600}
+  .alert{background:var(--warn-soft);color:var(--text);border:1px solid var(--warn);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+  .alert b{color:var(--warn)}
   .bm-chat{margin-bottom:8px}.bm-title{font-weight:600;font-size:12px;margin-bottom:2px}
   .bm-item{display:block;border:0;background:none;padding:2px 0;text-align:left;color:var(--muted);width:100%}
   .bm-item:hover{color:var(--primary)}
@@ -1194,11 +1475,14 @@
   .pal-item{padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column}
   .pal-item span{color:var(--muted);font-size:12px}
   .pal-item.on,.pal-item:hover{background:var(--primary-soft)}
-  .mathbar{position:fixed;z-index:2147483003;display:flex;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:3px}
-  .mathbar button{border:0;background:none;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:600;color:var(--primary);white-space:nowrap}
-  .mathbar button:hover{background:var(--primary-soft)}
+  .hbar{position:fixed;z-index:2147483003;display:flex;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:3px}
+  .hbar button{border:0;background:none;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:600;color:var(--primary);white-space:nowrap}
+  .hbar button:hover{background:var(--primary-soft)}
+  .msgbar{opacity:.92}
   .toasts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483004;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(440px,calc(100vw - 32px))}
-  .toast{background:#1c2233;color:#fff;padding:9px 14px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;transition:opacity .3s,transform .3s;text-align:center}
+  .toast{background:#1c2233;color:#fff;padding:9px 14px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;transition:opacity .3s,transform .3s;text-align:center;pointer-events:auto;display:flex;gap:12px;align-items:center}
+  .toast-act{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:7px;padding:3px 10px;font-weight:700;font-size:12px;flex:none}
+  .toast-act:hover{background:rgba(255,255,255,.15)}
   .toast.good{background:#1f6e43}.toast.warn{background:#8a5300}.toast.bad{background:#a83226}
   .toast.out{opacity:0;transform:translateY(6px)}
   @media (prefers-reduced-motion:reduce){.panel,.toast,.tog-ui,.tog-ui::after{transition:none}}
