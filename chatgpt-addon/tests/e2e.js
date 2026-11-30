@@ -76,12 +76,21 @@ const API_CHATS = [
   ok(true, 'content script mounted');
 
   const S = (sel) => page.locator(`#epg-host >> ${sel}`);
-  const tab = async (name) => { await S(`.tabs button[data-tab="${name}"]`).click(); await page.waitForTimeout(250); };
+  // Opens a panel tab and unfolds every section in it. Old tab names map to where their content lives now.
+  const LEG = { export: 'chat', study: 'chat', rules: 'prompts', tools: 'chat' };
+  const tab = async (name) => {
+    await S(`.tabs button[data-tab="${LEG[name] || name}"]`).click();
+    await page.waitForTimeout(300);
+    await S('details.fold:not([open]) > summary').evaluateAll((els) => els.forEach((e) => e.click()));
+    await page.waitForTimeout(250);
+  };
 
   // ---- open panel
   await S('.launcher').click();
   await page.waitForTimeout(400);
   ok(await S('.panel.open').count() === 1, 'panel opens from launcher');
+  ok(await S('.qa').count() === 6, 'opens on "This chat" with quick actions');
+  await tab('chats');
 
   // ---- chats: sidebar list
   ok(await S('.citem').count() === 3, 'chats tab lists sidebar chats', `${await S('.citem').count()}`);
@@ -91,12 +100,14 @@ const API_CHATS = [
   await S('button:has-text("New folder")').click();
   await page.waitForTimeout(400);
   ok(await S('.frow:has-text("Science")').count() === 1, 'create folder');
-  await S('.sec:has(h3:has-text("This chat")) select').selectOption({ label: 'Science' });
+  await tab('chat');
+  await S('.sec:has(h3:text-is("This chat")) select').selectOption({ label: 'Science' });
   await page.waitForTimeout(400);
+  await S('.sec:has(h3:text-is("This chat")) input').fill('biology, exam');
+  await S('.sec:has(h3:text-is("This chat")) input').press('Tab');
+  await page.waitForTimeout(400);
+  await tab('chats');
   ok(await S('.frow:has-text("Science") .count').innerText() === '1', 'assign current chat to folder');
-  await S('.sec:has(h3:has-text("This chat")) input').fill('biology, exam');
-  await S('.sec:has(h3:has-text("This chat")) input').press('Tab');
-  await page.waitForTimeout(400);
   ok(await S('.citem.cur .chip:has-text("#biology")').count() === 1, 'tags saved and shown');
 
   // subfolder + keyword autosort
@@ -215,7 +226,7 @@ const API_CHATS = [
   await page.evaluate(() => (document.getElementById('prompt-textarea').innerHTML = ''));
 
   // ---- Enter for newline
-  await tab('tools');
+  await tab('settings');
   await S('.tog:has-text("Enter adds a new line")').click();
   await page.waitForTimeout(200);
   await page.locator('#prompt-textarea').click();
@@ -291,7 +302,9 @@ const API_CHATS = [
   ok(await S('.nav li').count() === 4, 'navigator lists questions', `${await S('.nav li').count()}`);
   await S('.nav li .star').first().click();
   await page.waitForTimeout(300);
+  await tab('settings');
   ok(await S('.bm-item').count() === 1, 'bookmark a question');
+  await tab('chat');
   await S('.sec:has(h3:has-text("Long chats")) input.num').fill('2');
   await S('button:has-text("Hide older")').click();
   await page.waitForTimeout(200);
@@ -299,6 +312,7 @@ const API_CHATS = [
   await S('button:has-text("Show all")').click();
   await page.waitForTimeout(200);
   ok(await page.locator('[data-epg-hidden="1"]').count() === 0, 'show all messages');
+  await tab('settings');
   const statText = await S('.stats').innerText();
   ok(/2\s*today/.test(statText), 'usage counter counts sends', statText.replace(/\s+/g, ' '));
 
@@ -323,7 +337,7 @@ const API_CHATS = [
 
   // ---- recover: saved copies, vanished messages, sent prompts
   await page.waitForTimeout(3000); // capture runs every 2.5 s
-  await tab('tools');
+  await tab('settings');
   const recText = await S('.sec:has(h3:has-text("Recover"))').innerText();
   ok(/This chat:\s*\d+ messages saved/.test(recText), 'chat saved locally', (recText.match(/This chat:[^\n]*/) || [''])[0]);
   ok(recText.includes('What is ATP?'), 'recently sent prompts listed');

@@ -57,7 +57,7 @@ F = [
        why='Long answers die with "network error" mid-reply, chats sometimes fail to load or lose messages, and a refresh wipes a half-written prompt. The usual advice is "copy your prompt before you send it".',
        shots=[('show-recover.webp', 1360, 1440, 'Recover section with a vanished-message warning, an unsent message, recently sent prompts and saved chat copies')],
        does=['Saves the message box every time you pause typing, separately for each chat', 'Offers a Restore button when you come back to a chat with unsent text', 'Keeps your last 50 sent prompts so you can resend one after an error', 'Copies every chat you open into your browser while answers stream, including half-finished ones', 'Warns when saved messages are no longer on the page and lets you download or copy them'],
-       how=['Just use ChatGPT — saving is automatic', 'Open the panel → <b>Tools</b> → <b>Recover</b>', 'Click <b>Insert</b> on a draft or prompt, or <b>Download</b> a saved copy']),
+       how=['Just use ChatGPT — saving is automatic', 'Open the panel → <b>Settings</b> → <b>Recover lost work</b>', 'Click <b>Insert</b> on a draft or prompt, or <b>Download</b> a saved copy']),
   dict(id='rules', name='Pinned rules', short='Instructions ChatGPT won\'t forget.',
        h1='Rules that stick, even in long chats',
        lead='Write your rules once — for every chat, a folder or a single chat — and they ride along with your messages automatically.',
@@ -105,7 +105,7 @@ F = [
        lead='Select text in any answer to highlight it in a colour, with a note. Search inside every chat you have opened, not just the titles.',
        why='ChatGPT\'s search only gets you to a chat, not to the answer you remember. There is no way to mark the parts of an answer that matter.',
        shots=[('show-chats.webp', 1360, 1440, 'Chats tab with search and filters')],
-       does=['Four highlight colours, plus notes on any highlight', 'Highlights come back every time you open the chat', 'All of a chat\'s highlights listed under Tools, one click to jump', '<b>Search inside messages</b> across your saved chat copies', 'Click a result to open the chat at that exact message'],
+       does=['Four highlight colours, plus notes on any highlight', 'Highlights come back every time you open the chat', 'All of a chat\'s highlights listed under This chat, one click to jump', '<b>Search inside messages</b> across your saved chat copies', 'Click a result to open the chat at that exact message'],
        how=['Select text in a message and pick a colour', 'Open the panel → <b>Chats</b> → tick <b>Search inside messages</b>', 'Type a word and click a result']),
   dict(id='export', name='Export', short='Markdown, PDF, Word, text, JSON.',
        h1='Export a chat, or just the parts you need',
@@ -120,14 +120,14 @@ F = [
        why='Long ChatGPT chats get slow — browser tabs can grow past a gigabyte — and answers get worse as the thread grows. "Start a new chat" fixes it but loses everything the chat built up.',
        shots=[],
        does=['<b>Speed mode</b> lets the browser skip drawing messages you aren\'t looking at', '<b>Show only the last N messages</b> to lighten very long chats', 'A list of every question in the chat to jump to', '<b>Continue in a new chat</b>: carries your questions and latest answers, or a ChatGPT-written summary, into a new chat', 'A word count and a warning when a chat is getting very long'],
-       how=['Open the panel → <b>Tools</b>', 'Turn on <b>Speed mode</b>, or click a question to jump', 'Use <b>Quick carry-over</b> to start fresh']),
+       how=['Open the panel → <b>This chat</b> → <b>Long chats</b>', 'Turn on <b>Speed mode</b>, or click a question to jump', 'Use <b>Quick carry-over</b> to start fresh']),
   dict(id='tools', name='Everyday tools', short='Bookmarks, notes, usage, Enter key.',
        h1='The small things that add up',
        lead='Recall past prompts with ↑, see when messages were sent, widen the chat, clean up old chats automatically, and send text from any website to ChatGPT.',
        why='Retyping a prompt you just sent, cramped answers, a sidebar full of chats from last year, and copy-pasting from other websites all add friction every day.',
        shots=[],
        does=['<b>↑ / ↓</b> in an empty message box brings back prompts you sent before', '<b>Timestamps</b> on every message', '<b>Chat width</b>: default, wide or full', '<b>Automatic clean-up</b>: archive or delete chats older than a month, 3 months, 6 months or a year — chats in folders, tagged or bookmarked are never touched', '<b>Right-click prompts</b>: select text on any website → right-click → 100xChatGPT', 'Bookmarks, private notes per chat, a usage counter with a weekly warning, and Enter-for-new-line'],
-       how=['Open the panel → <b>Tools</b>', 'Star a question to bookmark it', 'Set your limit under <b>Usage</b>, and the Enter key under <b>Settings</b>']),
+       how=['Open the panel → <b>Settings</b>', 'Star a question to bookmark it', 'Set your limit under <b>Usage</b>, and the Enter key under <b>Settings</b>']),
 ]
 
 def nav_item(fid, title, desc, active=False):
@@ -250,10 +250,10 @@ privacy = head('Privacy policy — 100xChatGPT',
         <tr><td>Folders, tags and chat titles</td><td>To organise your chats</td></tr>
         <tr><td>Pinned rules and saved prompts</td><td>To add them to your messages when you choose</td></tr>
         <tr><td>Unsent drafts and your last 50 sent prompts</td><td>So you can restore or resend them</td></tr>
-        <tr><td>Copies of chats you open (up to 200)</td><td>So answers lost to errors or outages can be recovered. Can be turned off and deleted under Tools → Recover.</td></tr>
+        <tr><td>Copies of chats you open (up to 200)</td><td>So answers lost to errors or outages can be recovered. Can be turned off and deleted under Settings → Recover lost work.</td></tr>
         <tr><td>Notes, bookmarks, highlights, usage counts and settings</td><td>For those features</td></tr>
       </table>
-      <p>Uninstalling the extension deletes all of it. You can also delete it any time under Tools → Settings → Reset.</p>
+      <p>Uninstalling the extension deletes all of it. You can also delete it any time under Settings → Reset.</p>
 
       <h2>Connections the extension makes</h2>
       <ul>

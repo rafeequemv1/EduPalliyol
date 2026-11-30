@@ -7,7 +7,8 @@
 
   const state = {
     open: false,
-    tab: 'chats',
+    tab: 'chat',
+    folds: {},
     folder: 'all',
     q: '',
     tag: '',
@@ -28,14 +29,15 @@
 
   let host, root, panel, body, subtitle, tabsEl, toastsEl, modal, mathbar, msgbar, launcher, rulesPill;
 
+  // Four tabs, named for what you're looking at.
   const TABS = [
-    ['chats', 'Chats'],
-    ['prompts', 'Prompts'],
-    ['rules', 'Rules'],
-    ['study', 'Study'],
-    ['export', 'Export'],
-    ['tools', 'Tools']
+    ['chat', 'This chat', '<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>'],
+    ['chats', 'All chats', '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'],
+    ['prompts', 'Prompts', '<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l4 3-4 3z"/>'],
+    ['settings', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>']
   ];
+  // Old tab names (and the sections they now live in), for links and older code.
+  const LEGACY = { rules: ['prompts', 'rules'], study: ['chat', 'study'], export: ['chat', 'export'], tools: ['chat', null] };
 
   const LOGO = `<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#10a37f"/><text x="16" y="20.6" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-weight="900" font-size="11.5" letter-spacing="-0.6" fill="#fff">100x</text></svg>`;
   const svg = (s) => { const span = h('span', { class: 'ico' }); span.innerHTML = s; return span; };
@@ -82,7 +84,7 @@
       h('header', { class: 'top' },
         svg(LOGO),
         h('div', { class: 'brand' }, h('div', { class: 'name' }, '100xChatGPT'), subtitle),
-        rulesPill = h('button', { class: 'pill hidden', type: 'button', title: 'Pinned rules are added to your messages', onclick: () => { state.tab = 'rules'; render(); } }, 'Rules on'),
+        rulesPill = h('button', { class: 'pill hidden', type: 'button', title: 'Pinned rules are added to your messages', onclick: () => goTo('prompts', 'rules') }, 'Rules on'),
         h('button', { class: 'icon-btn', type: 'button', title: 'Refresh', 'aria-label': 'Refresh', onclick: () => render() }, '↻'),
         h('button', { class: 'icon-btn', type: 'button', title: 'Close (Alt+Shift+G)', 'aria-label': 'Close', onclick: () => toggleOpen(false) }, '✕')
       ),
@@ -95,7 +97,8 @@
     document.documentElement.appendChild(host);
 
     for (const [id, label] of TABS) {
-      tabsEl.appendChild(h('button', { type: 'button', role: 'tab', 'data-tab': id, onclick: () => { state.tab = id; render(); } }, label));
+      tabsEl.appendChild(h('button', { type: 'button', role: 'tab', 'data-tab': TABS.find((t) => t[0] === id)[0], onclick: () => { state.tab = id; render(); } },
+        svg(`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABS.find((t) => t[0] === id)[2]}</svg>`), h('span', null, label)));
     }
     syncTheme();
     new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
@@ -141,7 +144,8 @@
     try {
       subtitle.textContent = dom.chatId() ? snippet(dom.chatTitle(), 42) : 'New chat';
       for (const b of tabsEl.children) b.setAttribute('aria-selected', String(b.dataset.tab === state.tab));
-      const fn = { chats: renderChats, prompts: renderPrompts, rules: renderRules, study: renderStudy, export: renderExport, tools: renderTools }[state.tab];
+      if (LEGACY[state.tab]) { const [t, f] = LEGACY[state.tab]; state.tab = t; if (f) state.folds[f] = true; }
+      const fn = { chat: renderChatTab, chats: renderChatsTab, prompts: renderPromptsTab, settings: renderSettingsTab }[state.tab] || renderChatTab;
       const content = await fn();
       // Keep the scroll position when refreshing a tab, start at the top on a new tab.
       const scroll = lastTab === state.tab ? body.scrollTop : 0;
@@ -165,6 +169,160 @@
     refreshIfIdle(tabs) { if (state.open && (!tabs || tabs.includes(state.tab)) && !typing()) render(); },
     applyLauncher
   };
+
+
+  // =====================================================================
+  // THE FOUR TABS: built from the sections below, grouped into folds that
+  // stay closed until you need them.
+  // =====================================================================
+  // A collapsible group. Remembers open/closed while the page is open.
+  function fold(id, title, status, nodes, openByDefault) {
+    const open = id in state.folds ? state.folds[id] : !!openByDefault;
+    const d = h('details', { class: 'fold', 'data-fold': id, open },
+      h('summary', null, h('span', { class: 'fold-t' }, title), status ? h('span', { class: 'fold-s' }, status) : null, h('span', { class: 'fold-c', 'aria-hidden': 'true' })),
+      h('div', { class: 'fold-b' }, nodes));
+    d.addEventListener('toggle', () => { state.folds[id] = d.open; });
+    // A section inside a fold doesn't need to repeat the fold's title.
+    d.querySelectorAll('.fold-b > .sec > h3').forEach((h3) => { if (h3.textContent.trim() === title) h3.classList.add('dup'); });
+    return d;
+  }
+  // The sections of an older tab, by their heading.
+  async function sectionsOf(fn) {
+    const wrap = await fn();
+    const out = {};
+    for (const el of [...wrap.children]) {
+      const h3 = el.querySelector(':scope > h3');
+      out[h3 ? h3.textContent.trim() : el.className] = el;
+    }
+    return { wrap, get: (name) => out[name] || null, all: () => [...wrap.children] };
+  }
+  const startsWith = (secs, prefix) => secs.all().find((el) => { const h3 = el.querySelector(':scope > h3'); return h3 && h3.textContent.startsWith(prefix); }) || null;
+
+  function openFold(id) { state.folds[id] = true; }
+  async function goTo(tab, foldId) { state.tab = tab; if (foldId) openFold(foldId); await render(); const f = foldId && body.querySelector(`[data-fold="${foldId}"]`); if (f) f.scrollIntoView({ block: 'start' }); }
+
+  // ----- This chat -----
+  async function renderChatTab() {
+    const cid = dom.chatId();
+    const msgs = dom.messages();
+    const answers = msgs.filter((m) => m.role === 'assistant');
+    const wrap = h('div');
+
+    if (!msgs.length) {
+      wrap.appendChild(h('div', { class: 'empty' },
+        h('b', null, cid ? 'This chat is still loading.' : 'Start a chat to see its tools here.'),
+        h('span', null, 'Meanwhile: pick a saved prompt, or organise your chats.'),
+        row(btn('Prompts', () => goTo('prompts'), 'sm'), btn('All chats', () => goTo('chats'), 'ghost sm'))));
+      return wrap;
+    }
+
+    // Lost messages come first: that's the one thing you'd want to know.
+    const here = await EPG.safety.missingHere();
+    if (here.missing.length) {
+      wrap.appendChild(h('div', { class: 'alert top-alert' },
+        h('b', null, `${here.missing.length} saved message${here.missing.length > 1 ? 's are' : ' is'} missing from this page`),
+        h('div', { class: 'small' }, 'Your saved copy still has them.'),
+        row(btn('Download saved copy', run(() => downloadCapture(cid)), 'sm'), btn('Open Recover', () => goTo('settings', 'recover'), 'ghost sm'))));
+    }
+
+    // One-click actions for the things people do most.
+    const last = answers[answers.length - 1];
+    const action = (icon, label, fn, disabled) => h('button', { type: 'button', class: 'qa', disabled: !!disabled, onclick: run(fn) },
+      svg(`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>`), h('span', null, label));
+    wrap.appendChild(h('div', { class: 'qa-grid', role: 'group', 'aria-label': 'Quick actions' },
+      action('<path d="M6 3h8l4 4v14H6z"/><path d="M9 12l1.5 5 1.5-4 1.5 4L15 12"/>', 'Copy answer for Word', async () => {
+        if (!last) throw new Error('There is no answer yet.');
+        await EPG.copyRich({ text: EPG.md.richText([last]), html: EPG.md.richHTML([last], 'word') });
+        EPG.toast('Copied with formatting. Paste into Word.', 'good');
+      }, !last),
+      action('<path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v3h16v-3"/>', 'Export chat', () => goTo('chat', 'export')),
+      action('<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>', 'Check sources', async () => {
+        if (!last) throw new Error('There is no answer yet.');
+        await goTo('chat', 'study');
+        const b = [...body.querySelectorAll('button')].find((x) => x.textContent === 'Check sources in answer');
+        if (b) b.click();
+      }, !last),
+      action('<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>', 'Make flashcards', async () => {
+        openFold('study');
+        await askChatGPT(EPG.study.TEXT.flashcards(10, ''));
+      }),
+      action('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17h.01"/>', 'Quiz me', () => askChatGPT(EPG.study.TEXT.quiz(5))),
+      action('<path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/>', 'New chat with context', async () => { await startNewChatWith(carryOverText()); })
+    ));
+
+    // Folder and tags for this chat, in one line.
+    const chats = await sectionsOf(renderChats);
+    const mine = chats.get('This chat');
+    if (mine) {
+      mine.querySelector('.cur-title') && mine.querySelector('.cur-title').remove();
+      mine.querySelector(':scope > h3').classList.add('dup');
+      mine.classList.add('compact');
+      wrap.appendChild(mine);
+    }
+
+    const study = await sectionsOf(renderStudy);
+    const exp = await sectionsOf(renderExport);
+    const tools = await sectionsOf(renderTools);
+    const qCount = msgs.filter((m) => m.role === 'user').length;
+    const words = msgs.reduce((n, m) => n + (dom.messageText(m).match(/\S+/g) || []).length, 0);
+    const highlights = cid ? ((await store.get('highlights'))[cid] || []) : [];
+    const notes = cid ? ((await store.get('notes'))[cid] || '') : '';
+
+    wrap.appendChild(fold('export', 'Export', 'Markdown, PDF, Word', [exp.get('Export this chat'), exp.get('Messages to include')]));
+    wrap.appendChild(fold('study', 'Study tools', state.refs ? 'Sources checked' : state.cards ? `${state.cards.length} cards` : 'Sources, flashcards, quiz',
+      [study.get('Work with'), study.get('Check sources'), study.get('Flashcards'), study.get('Practise and check'), study.get('Answer only from my notes'), study.get('Equations')]));
+    wrap.appendChild(fold('questions', 'Questions in this chat', `${qCount}`, [startsWith(tools, 'Jump to a question')], qCount > 3));
+    wrap.appendChild(fold('highlights', 'Highlights', highlights.length ? `${highlights.length}` : 'None yet', [startsWith(tools, 'Highlights')]));
+    if (cid) wrap.appendChild(fold('notes', 'My notes', notes.trim() ? 'Saved' : 'Empty', [tools.get('Notes')]));
+    wrap.appendChild(fold('long', 'Long chat', `${words.toLocaleString()} words${EPG.settings.speedMode ? ' · speed mode' : ''}`, [tools.get('Long chats'), tools.get('Continue in a new chat')], words > 20000));
+    return wrap;
+  }
+
+  // ----- All chats -----
+  async function renderChatsTab() {
+    const chats = await sectionsOf(renderChats);
+    const mine = chats.get('This chat');
+    if (mine) mine.remove();
+    const folders = chats.get('Folders');
+    const count = (await store.get('folders')).length;
+    const wrap = h('div');
+    wrap.appendChild(fold('folders', 'Folders', count ? `${count}` : 'None yet', [folders], true));
+    for (const el of chats.all()) if (el !== folders && el !== mine) wrap.appendChild(el);
+    return wrap;
+  }
+
+  // ----- Prompts -----
+  async function renderPromptsTab() {
+    if (state.editing) return renderPrompts();
+    const prompts = await sectionsOf(renderPrompts);
+    const rules = await sectionsOf(renderRules);
+    const ruleText = EPG.rules.currentText;
+    const nRules = ruleText ? ruleText.split('\n').filter((l) => l.trim()).length : 0;
+    const qx = EPG.queue;
+    const wrap = h('div');
+    wrap.appendChild(prompts.get('Saved prompts'));
+    wrap.appendChild(fold('rules', 'Rules ChatGPT always follows', nRules ? `On · ${nRules} rule${nRules > 1 ? 's' : ''}` : 'Off',
+      rules.all().filter((el) => { const t = el.querySelector(':scope > h3'); return !(t && t.textContent === 'Why'); })));
+    wrap.appendChild(fold('queue', 'Prompt queue', qx.running ? 'Running…' : qx.items.length ? `${qx.items.length} waiting` : 'Empty', [startsWith(prompts, 'Prompt queue')], qx.running || qx.items.length > 0));
+    wrap.appendChild(fold('library', 'Import, export & starter prompts', '', [prompts.get('Library')]));
+    return wrap;
+  }
+
+  // ----- Settings -----
+  async function renderSettingsTab() {
+    const tools = await sectionsOf(renderTools);
+    const usage = await EPG.usage.stats();
+    const ac = EPG.settings.autoClean || {};
+    const wrap = h('div');
+    const opts = tools.get('Settings');
+    if (opts) opts.querySelector(':scope > h3').classList.add('dup');
+    wrap.appendChild(fold('options', 'Options', '', [opts], true));
+    wrap.appendChild(fold('recover', 'Recover lost work', 'Drafts, sent prompts, saved chats', [tools.get('Recover')]));
+    wrap.appendChild(fold('usage', 'Usage', `${usage.today} today · ${usage.week} this week`, [tools.get('Usage')]));
+    wrap.appendChild(fold('cleanup', 'Automatic clean-up', ac.action && ac.action !== 'off' ? `${ac.action === 'delete' ? 'Deleting' : 'Archiving'} after ${ac.days || 90} days` : 'Off', [tools.get('Automatic clean-up')]));
+    wrap.appendChild(fold('bookmarks', 'Bookmarks in all chats', '', [tools.get('Bookmarks')]));
+    return wrap;
+  }
 
   // =====================================================================
   // CHATS TAB
@@ -326,7 +484,7 @@
     wrap.appendChild(section('Folders', fl,
       row(btn('New folder', run(() => newFolder(null))),
         btn('Auto-sort', run(() => autoSort(chats, folders, meta, titles)), 'ghost')),
-      hint('Drag chats onto a folder to move them. Auto-sort files unfiled chats into folders whose keywords (⚑) appear in the chat title.')
+      hint('Drag chats onto a folder to move them.')
     ));
 
     // Chat list
@@ -595,9 +753,9 @@
           h('div', { class: 'pbody' }, snippet(p.body.replace(/^\s*---\s*$/gm, '→'), 150)),
           h('div', { class: 'pactions' },
             p.chain ? btn('Run chain', run(() => usePrompt(p, true)), 'sm') : btn('Use', run(() => usePrompt(p, false)), 'sm'),
-            p.chain ? null : btn('Use & send', run(() => usePrompt(p, true)), 'sm ghost'),
-            p.chain ? null : btn('Queue', run(() => usePrompt(p, 'queue')), 'sm ghost'),
+            p.chain ? null : btn('Send', run(() => usePrompt(p, true)), 'sm ghost'),
             h('span', { class: 'spacer' }),
+            p.chain ? null : h('button', { type: 'button', class: 'link muted-link', title: 'Add to the prompt queue', onclick: run(() => usePrompt(p, 'queue')) }, 'Queue'),
             h('button', { type: 'button', class: 'link', onclick: () => { state.editing = { ...p }; render(); } }, 'Edit'),
             h('button', {
               type: 'button', class: 'link danger', onclick: run(async () => {
@@ -619,7 +777,7 @@
       h('div', { class: 'cats' },
         [['', 'All'], ...cats.map((c) => [c, c])].map(([v, l]) =>
           h('button', { type: 'button', class: `cat ${state.promptCat === v ? 'on' : ''}`, onclick: () => { state.promptCat = v; render(); } }, l))),
-      hint('Tip: type // in ChatGPT\'s message box, or press Alt+Shift+P, to pick a prompt without opening this panel. Write {{name}} in a prompt to be asked for it when you use it.'),
+      hint('Tip: type // in ChatGPT to pick a prompt. {{topic}} in a prompt is a blank you fill in.'),
       listEl
     ));
     wrap.appendChild(section('Library',
@@ -659,7 +817,7 @@
       qx.items.length ? h('ol', { class: 'qlist' }, qx.items.map((it) => h('li', null,
         h('span', { class: 'qtext' }, snippet(it.text, 90)),
         qx.running && it === qx.items[0] ? null : h('button', { type: 'button', class: 'link danger', title: 'Remove', onclick: () => qx.remove(it.id) }, '✕')))) : null,
-      hint('Each prompt is sent when ChatGPT finishes the previous answer. Your pinned rules still apply.')
+      hint('Each one sends when the previous answer is done.')
     );
   }
 
@@ -895,7 +1053,7 @@
     const answers = dom.messages().filter((m) => m.role === 'assistant');
 
     wrap.appendChild(section('Answer only from my notes',
-      toggle('Notes-only mode', 'notesOnly', 'Adds an instruction to every message so ChatGPT answers only from files and notes you shared in the chat, and says so when the answer is not there.'),
+      toggle('Notes-only mode', 'notesOnly', 'ChatGPT answers only from files and notes you shared.'),
     ));
 
     const picker = answers.length
@@ -946,7 +1104,7 @@
     wrap.appendChild(section('Practise and check',
       row(h('span', { class: 'lbl' }, 'Questions'), qn, btn('Quiz me', run(() => askChatGPT(EPG.study.TEXT.quiz(Math.max(3, Math.min(30, +qn.value || 5))))))),
       row(btn('Ask ChatGPT to double-check its answer', run(() => askChatGPT(EPG.study.TEXT.verify)), 'ghost')),
-      hint('Double-check makes ChatGPT list each claim with a confidence level and what you should verify.')
+      null
     ));
 
     // Sources
@@ -973,14 +1131,14 @@
         drawRefs();
         await EPG.study.checkReferences(refs, (res, i) => { state.refs[i - 1] = res; drawRefs(); });
       }))),
-      hint('Looks up each reference and DOI in Crossref, the main register of academic papers. "Not found" does not always mean fake — books and websites are often missing — but check those first.'),
+      hint('Looks up each reference in Crossref, the register of academic papers. Books and websites may show as "Not found".'),
       refsEl
     ));
     drawRefs();
 
     // Equations
     wrap.appendChild(section('Equations',
-      toggle('Equation copy buttons', 'mathToolbar', 'Hover over any equation to copy it for Word (as a real, editable equation) or as LaTeX.'),
+      toggle('Equation copy buttons', 'mathToolbar', 'Hover an equation to copy it.'),
       row(btn('Copy all equations as LaTeX', run(async () => {
         const m = studyMessage();
         if (!m) throw new Error('There is no answer in this chat yet.');
@@ -1120,7 +1278,7 @@
     const keep = h('input', { class: 'inp num', type: 'number', min: 2, max: 500, value: EPG.settings.collapseKeep || 20, 'aria-label': 'Messages to keep visible' });
     wrap.appendChild(section('Long chats',
       h('div', { class: 'muted small' }, `${msgs.length} messages · about ${words.toLocaleString()} words${words > 20000 ? ' — this chat is long, answers may get worse. Consider continuing in a new chat.' : ''}`),
-      toggle('Speed mode', 'speedMode', 'Lets the browser skip drawing messages you are not looking at. Makes long chats scroll and type faster.', (on) => document.documentElement.classList.toggle('epg-speed', on)),
+      toggle('Speed mode', 'speedMode', 'Makes long chats scroll and type faster.', (on) => document.documentElement.classList.toggle('epg-speed', on)),
       row(h('span', { class: 'lbl' }, 'Show last'), keep,
         btn('Hide older', run(async () => { await EPG.saveSetting('collapseKeep', Math.max(2, +keep.value || 20)); const r = EPG.applyCollapse(); EPG.toast(`${r.hidden} older messages hidden.`, 'good'); }), 'sm'),
         btn('Show all', run(async () => { await EPG.saveSetting('collapseKeep', 0); EPG.applyCollapse(); }), 'ghost sm')),
@@ -1129,7 +1287,7 @@
 
     // Continue
     wrap.appendChild(section('Continue in a new chat',
-      hint('Start fresh without losing context. The new chat opens with your context in the message box — nothing is sent until you press Enter.'),
+      hint('Opens a new chat with this one\'s context in the message box. Nothing is sent until you press Enter.'),
       row(btn('Quick carry-over', run(async () => {
         if (!msgs.length) throw new Error('This chat is empty.');
         await startNewChatWith(carryOverText());
@@ -1140,7 +1298,7 @@
           if (!last) throw new Error('There is no answer to carry over yet.');
           await startNewChatWith(`Here is a handoff brief from a previous chat ("${dom.chatTitle()}"). Read it and wait for my next instruction.\n\n${EPG.md.messageMarkdown(last)}`);
         }), 'ghost sm')),
-      hint('Quick carry-over sends your questions and the latest answers. The two-step option asks ChatGPT for a proper summary first, which keeps more detail.')
+      null
     ));
 
     // Notes
@@ -1193,7 +1351,7 @@
         : null,
       row(h('span', { class: 'lbl' }, 'Warn at'), cap, h('span', { class: 'muted small' }, 'messages / week'),
         btn('Save', run(async () => { await EPG.saveSetting('weeklyCap', Math.max(0, parseInt(cap.value, 10) || 0)); EPG.toast('Saved.', 'good'); }), 'ghost sm')),
-      hint('Counted in this browser from messages you send here. Check your plan for its real limits.')
+      hint('Counted in this browser only.')
     ));
 
     // Automatic clean-up
@@ -1225,23 +1383,23 @@
           await EPG.clean.run(action, ac.days);
           render();
         }), 'ghost sm')),
-      hint('Runs at most once a day when you open ChatGPT. Chats in a folder, with a tag or with a bookmark are never touched.')
+      hint('Runs once a day. Chats in a folder, tagged or bookmarked are never touched.')
     ));
 
     // Settings
     const fileIn = h('input', { type: 'file', accept: '.json,application/json', class: 'hidden', onchange: run(restoreBackup) });
     wrap.appendChild(section('Settings',
-      toggle('Enter adds a new line', 'enterNewline', 'Press Ctrl+Enter (⌘+Enter on Mac) to send, so you never send a half-written message.'),
-      toggle('// opens prompts', 'slashPrompts', 'Type // in the message box to pick a saved prompt.'),
-      toggle('Copy bar on answers', 'msgBar', 'Hover over an answer to copy it for Word or Google Docs with formatting intact.'),
-      toggle('↑/↓ recalls past prompts', 'arrowHistory', 'In an empty message box, press ↑ to bring back what you sent before.'),
-      toggle('Show timestamps', 'timestamps', 'Shows when each message was sent.', () => EPG.marks.stamp()),
-      toggle('Highlight bar', 'highlightBar', 'Select text in a message to highlight it in a colour.'),
-      toggle('Right-click prompts send straight away', 'ctxSendNow', 'Select text on any website, right-click → 100xChatGPT → pick a prompt. Off: it waits in the message box for you.'),
+      toggle('Enter adds a new line', 'enterNewline', 'Ctrl+Enter (⌘+Enter) sends.'),
+      toggle('// opens prompts', 'slashPrompts', 'Type // in the message box.'),
+      toggle('Copy bar on answers', 'msgBar', 'Hover an answer to copy it for Word or Docs.'),
+      toggle('↑ brings back past prompts', 'arrowHistory', 'In an empty message box.'),
+      toggle('Show timestamps', 'timestamps', null, () => EPG.marks.stamp()),
+      toggle('Highlight bar', 'highlightBar', 'Select text to highlight it.'),
+      toggle('Send right-click prompts straight away', 'ctxSendNow', 'Otherwise they wait in the message box.'),
       row(h('span', { class: 'lbl' }, 'Chat width'),
         h('select', { class: 'inp', 'aria-label': 'Chat width', onchange: run((e) => EPG.saveSetting('chatWidth', e.target.value)) },
           [['default', 'Default'], ['wide', 'Wide'], ['full', 'Full width']].map(([v, l]) => h('option', { value: v, selected: (EPG.settings.chatWidth || 'default') === v }, l)))),
-      toggle('Show the launcher button', 'showLauncher', 'You can always open the panel with Alt+Shift+G or the toolbar icon.', () => applyLauncher()),
+      toggle('Show the side button', 'showLauncher', 'Alt+Shift+G always opens the panel.', () => applyLauncher()),
       row(btn('Back up my data', run(async () => {
         const all = await store.getAll();
         delete all.pendingCompose;
@@ -1257,7 +1415,7 @@
         render();
       }), 'ghost sm danger')),
       fileIn,
-      hint('Folders, tags, prompts, notes and bookmarks are stored only in this browser. Back up before switching computers.')
+      hint('Everything is stored in this browser only. Back up before switching computers.')
     ));
     return wrap;
   }
@@ -1488,7 +1646,7 @@
     for (const c of EPG.marks.COLORS) {
       bar.appendChild(h('button', {
         type: 'button', class: 'sw', title: `Highlight ${c}`, 'aria-label': `Highlight ${c}`, style: { background: SWATCH[c] }, onmousedown: keep,
-        onclick: run(async () => { const i = info; hide(); if (await EPG.marks.add(c, '', i)) EPG.toast('Highlighted. Find it under Tools → Highlights.', 'good'); })
+        onclick: run(async () => { const i = info; hide(); if (await EPG.marks.add(c, '', i)) EPG.toast('Highlighted. Find it under This chat → Highlights.', 'good'); })
       }));
     }
     bar.appendChild(h('button', {
@@ -1562,11 +1720,34 @@
   .icon-btn{border:0;background:transparent;width:30px;height:30px;border-radius:8px;font-size:15px;color:var(--muted)}
   .icon-btn:hover{background:var(--bg2);color:var(--text)}
   .tabs{display:flex;gap:2px;padding:6px 10px 0;border-bottom:1px solid var(--border)}
-  .tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:12.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tabs button{flex:1;border:0;background:none;padding:7px 2px 8px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
   .tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
   .tabs button:hover{color:var(--text)}
   .body{flex:1;overflow-y:auto;padding:4px 0 24px;overscroll-behavior:contain}
   .sec{padding:12px 16px;border-bottom:1px solid var(--border)}
+  .sec h3.dup{display:none}
+  .sec.compact{padding-top:4px;padding-bottom:8px}
+  .fold{border-bottom:1px solid var(--border)}
+  .fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 16px;user-select:none}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary:hover{background:var(--bg2)}
+  .fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .fold-t{font-weight:600;font-size:13px}
+  .fold-s{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+  .fold-c{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-left:4px}
+  .fold-s+.fold-c{margin-left:4px}
+  .fold-t+.fold-c{margin-left:auto}
+  .fold[open]>summary .fold-c{transform:rotate(45deg)}
+  .fold-b>.sec{border-bottom:0;padding-top:4px}
+  .fold-b>.sec+.sec{border-top:1px dashed var(--border);padding-top:10px}
+  .qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border)}
+  .qa{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--bg);border-radius:12px;padding:10px;text-align:left;font-weight:600;font-size:12.5px;line-height:1.25;color:var(--text);min-height:44px}
+  .qa:hover{background:var(--bg2);border-color:var(--accent)}
+  .qa:disabled{opacity:.45;cursor:default}
+  .qa .ico{color:var(--accent-ink);flex:none}
+  .empty{display:flex;flex-direction:column;gap:6px;padding:24px 16px;color:var(--muted)}
+  .empty b{color:var(--text);font-size:14px}
+  .top-alert{margin:12px 16px 0}
   .sec h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
   .row{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}
   .row > .inp{flex:1;min-width:0}
@@ -1589,6 +1770,7 @@
   .btn.danger:hover{background:var(--bad-soft)}
   .link{border:0;background:none;color:var(--accent-ink);padding:0 4px;font-size:12px}
   .link.danger{color:var(--bad)}
+  .link.muted-link{color:var(--muted)}
   .hint{margin:6px 0 0;color:var(--muted);font-size:12px}
   .muted{color:var(--muted)}.small{font-size:12px}
   .spacer{flex:1}

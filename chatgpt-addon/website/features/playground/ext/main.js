@@ -59,8 +59,8 @@
         EPG.panel.applyLauncher();
         EPG.marks.stamp();
       }
-      if (ch.highlights) { EPG.marks.apply(); EPG.panel.refreshIfIdle(['tools']); }
-      if (ch.folders || ch.chatMeta) EPG.panel.refreshIfIdle(['chats']);
+      if (ch.highlights) { EPG.marks.apply(); EPG.panel.refreshIfIdle(['chat']); }
+      if (ch.folders || ch.chatMeta) EPG.panel.refreshIfIdle(['chats', 'chat']);
       if (ch.rules || ch.folders || ch.chatMeta) EPG.rules.refresh();
       if (ch.prompts) EPG.panel.refreshIfIdle(['prompts']);
     });
@@ -79,7 +79,7 @@
       if (EPG.settings.collapseKeep) EPG.applyCollapse();
       EPG.marks.apply();
       EPG.marks.stamp();
-      if (!dom.isGenerating()) EPG.panel.refreshIfIdle(['tools']);
+      if (!dom.isGenerating()) EPG.panel.refreshIfIdle(['chat']);
     }, 900);
     new MutationObserver((muts) => {
       for (const m of muts) {

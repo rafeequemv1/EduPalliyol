@@ -56,7 +56,14 @@ const API_CHATS = [
   await page.goto('https://chatgpt.com/c/aaa-111');
   await page.waitForSelector('#epg-host', { state: 'attached' });
   const S = (sel) => page.locator(`#epg-host >> ${sel}`);
-  const tab = async (name) => { await S(`.tabs button[data-tab="${name}"]`).click(); await page.waitForTimeout(300); };
+  // Opens a panel tab and unfolds every section in it. Old tab names map to where their content lives now.
+  const LEG = { export: 'chat', study: 'chat', rules: 'prompts', tools: 'chat' };
+  const tab = async (name) => {
+    await S(`.tabs button[data-tab="${LEG[name] || name}"]`).click();
+    await page.waitForTimeout(300);
+    await S('details.fold:not([open]) > summary').evaluateAll((els) => els.forEach((e) => e.click()));
+    await page.waitForTimeout(250);
+  };
   const sent = () => page.evaluate(() => window.sent.slice());
   const composer = () => page.locator('#prompt-textarea').innerText();
   await S('.launcher').click();
@@ -148,6 +155,7 @@ const API_CHATS = [
   ok(await S('.hl').count() === 1, 'highlights: remove');
 
   // ---- 6. chat width
+  await tab('settings');
   await S('select[aria-label="Chat width"]').selectOption('wide');
   await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.documentElement.classList.contains('epg-w-wide')), 'chat width: wide applied');
@@ -192,7 +200,7 @@ const API_CHATS = [
   // ---- 9. automatic clean-up (Science folder chat is protected)
   await S('.citem:has-text("Newton") .ctitle').dragTo(S('.frow:has-text("Science")'));
   await page.waitForTimeout(500);
-  await tab('tools');
+  await tab('settings');
   await S('select[aria-label="Automatic clean-up action"]').selectOption('archive');
   await page.waitForTimeout(400);
   await S('select[aria-label="Clean-up age"]').selectOption('180');

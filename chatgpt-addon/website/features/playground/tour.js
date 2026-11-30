@@ -214,8 +214,9 @@
     return h;
   }
 
-  function openPanel(tab) {
+  function openPanel(tab, folds) {
     if (tab) P.tab = tab;
+    (folds || []).forEach(function (f) { P.folds[f] = true; });
     if (!EPG.panel.isOpen) EPG.panel.toggleOpen(true);
     else EPG.panel.render();
   }
@@ -241,10 +242,7 @@
         { say: 'The answer is gone from the page. Open the companion.', target: function () { return S('.launcher'); },
           done: function () { return EPG.panel.isOpen; },
           act: function (h) { return h.click(function () { return S('.launcher'); }); } },
-        { say: 'Open the Tools tab.', target: function () { return S('.tabs button[data-tab="tools"]'); },
-          done: function () { return P.tab === 'tools'; },
-          act: function (h) { return h.click(function () { return S('.tabs button[data-tab="tools"]'); }); } },
-        { say: 'Your saved copy kept the half-written answer. Download it.', target: function () { return btn('Download saved copy'); },
+        { say: 'It noticed straight away. Your saved copy kept the half-written answer — download it.', target: function () { return btn('Download saved copy'); },
           done: function (s) { return cards > s.cards; },
           act: function (h) { return h.click(function () { return btn('Download saved copy'); }); } }
       ]
@@ -347,7 +345,7 @@
 
     queue: {
       intro: 'Prompt queue & chains',
-      start: function () { openPanel('prompts'); },
+      start: function () { openPanel('prompts', ['queue']); },
       steps: [
         { say: 'Type a few prompts, one per line.', target: function () { var s = sec('Prompt queue'); return s && s.querySelector('textarea'); },
           done: function () { var s = sec('Prompt queue'); return s && s.querySelector('textarea').value.split('\n').filter(function (l) { return l.trim(); }).length >= 2; },
@@ -414,7 +412,7 @@
 
     longchats: {
       intro: 'Long chats',
-      start: function () { openPanel('tools'); },
+      start: function () { openPanel('chat', ['questions', 'long']); },
       steps: [
         { say: 'Jump straight to any question in a long chat.', target: function () { return SA('.nav-q')[2]; },
           done: function () { return !!Q('.epg-flash'); },
@@ -433,11 +431,14 @@
 
     tools: {
       intro: 'Everyday tools',
-      start: function () { openPanel('tools'); },
+      start: function () { openPanel('chat', ['questions']); },
       steps: [
         { say: 'Star a question to bookmark it.', target: function () { return SA('.star')[0]; },
-          done: function () { return !!S('.bm-item'); },
+          done: function () { return /★/.test((SA('.star')[0] || {}).textContent || ''); },
           act: function (h) { return h.click(function () { return SA('.star')[0]; }); } },
+        { say: 'Open Settings.', target: function () { return S('.tabs button[data-tab="settings"]'); },
+          done: function () { return P.tab === 'settings'; },
+          act: function (h) { return h.click(function () { return S('.tabs button[data-tab="settings"]'); }); } },
         { say: 'Turn on “Enter adds a new line”.', target: function () { return tog('Enter adds a new line'); },
           done: function () { return EPG.settings.enterNewline; },
           act: function (h) { return h.click(function () { return tog('Enter adds a new line'); }); } },

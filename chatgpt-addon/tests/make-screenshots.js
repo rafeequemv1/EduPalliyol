@@ -44,6 +44,14 @@ const CHATS = [
   await page.waitForSelector('#epg-host', { state: 'attached' });
   const S = (sel) => page.locator(`#epg-host >> ${sel}`);
   const tab = async (t) => { await S(`.tabs button[data-tab="${t}"]`).click(); await page.waitForTimeout(350); };
+  // Open one tab with just one of its sections unfolded, scrolled into view.
+  const fold = async (t, id) => {
+    await tab(t);
+    await S('details.fold').evaluateAll((els, want) => els.forEach((d) => { d.open = d.dataset.fold === want; }), id);
+    await page.waitForTimeout(250);
+    await S(`details[data-fold="${id}"]`).evaluate((d) => d.scrollIntoView({ block: 'start' }));
+    await page.waitForTimeout(200);
+  };
   const shot = async (name, clip) => { await page.screenshot({ path: path.join(RAW, `${name}.png`), clip }); console.log('saved', name); };
   const RIGHT = { x: 760, y: 0, width: 680, height: 720 }; // the panel plus a little of the chat
 
@@ -76,10 +84,12 @@ const CHATS = [
 
   // HERO: Chats tab with folders, tags and all chats loaded
   await S('.launcher').click();
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(500);
+  await shot('hero'); // opens on "This chat": quick actions first
+
+  await tab('chats');
   await S('button:has-text("Load all chats")').click();
   await page.waitForTimeout(700);
-  await shot('hero');
 
   // CHATS: bulk select old chats with the date filter
   await S('select[aria-label="Filter by date"]').selectOption('old180');
@@ -93,20 +103,17 @@ const CHATS = [
   await S('select[aria-label="Filter by date"]').selectOption('');
 
   // RULES
-  await tab('rules');
-  await S('.body').evaluate((b) => { b.scrollTop = 120; });
-  await page.waitForTimeout(200);
+  await fold('prompts', 'rules');
   await shot('show-rules', RIGHT);
 
   // RECOVER: hide a message so the "not on the page" warning shows
   await page.evaluate(() => document.querySelector('[data-message-id="u3"]').closest('article').setAttribute('data-gone', '1'));
   await page.evaluate(() => document.querySelectorAll('[data-gone]').forEach((a) => a.remove()));
-  await tab('tools');
-  await page.waitForTimeout(400);
+  await fold('settings', 'recover');
   await shot('show-recover', RIGHT);
 
   // STUDY: source check + flashcards
-  await tab('study');
+  await fold('chat', 'study');
   await S('.sec:has(h3:has-text("Work with")) select').selectOption({ index: 2 });
   await page.waitForTimeout(300);
   await S('button:has-text("Check sources in answer")').click();
@@ -114,12 +121,12 @@ const CHATS = [
     const r = document.getElementById('epg-host').shadowRoot;
     return r.querySelectorAll('.ref').length >= 3 && !r.querySelector('.badge.pending');
   }, null, { timeout: 45000 }).catch(() => console.log('  (source check did not finish — Crossref unreachable?)'));
-  await S('.sec:has(h3:has-text("Check sources"))').evaluate((el) => { el.closest('.body').scrollTop = el.offsetTop - 8; });
+  await S('.sec:has(h3:has-text("Check sources"))').evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await page.waitForTimeout(300);
   await shot('show-study', RIGHT);
 
   // EXPORT
-  await tab('export');
+  await fold('chat', 'export');
   await shot('show-export', RIGHT);
 
   // COPY FOR WORD / DOCS: close the panel and hover an answer
