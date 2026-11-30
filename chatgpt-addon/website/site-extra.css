@@ -1,0 +1,44 @@
+/* Small additions on top of the shared NotebookTools-style theme. */
+
+/* Problem → fix chips in the hero */
+.pain-strip { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px auto 0; max-width: 860px; }
+.pain-strip span { background: #fff; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 13px; padding: 5px 12px; }
+.pain-strip span b { color: var(--ink); font-weight: 600; }
+
+/* "Users said" quotes above each showcase row */
+.show-quote { border-left: 3px solid var(--accent-soft); color: var(--subtle); font-size: 14px; font-style: italic; margin: 0 0 12px; padding: 2px 0 2px 12px; }
+
+/* Install steps */
+.step-cards { counter-reset: epgstep; display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 28px auto 0; max-width: var(--max); padding: 0 24px; }
+.step-cards li { padding-left: 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px; font-size: 14px; padding: 18px 18px 16px; position: relative; }
+.step-cards li::before { align-items: center; background: var(--accent); border-radius: 50%; color: #fff; content: counter(epgstep); counter-increment: epgstep; display: flex; font-size: 13px; font-weight: 700; height: 26px; justify-content: center; margin-bottom: 10px; width: 26px; }
+.step-cards strong { display: block; margin-bottom: 4px; }
+.step-cards code { background: var(--bg-soft); border-radius: 6px; font-size: 12.5px; padding: 1px 6px; }
+.install-note { color: var(--subtle); font-size: 13px; margin: 14px auto 0; max-width: var(--max); padding: 0 24px; text-align: center; }
+@media (max-width: 860px) { .step-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .step-cards { grid-template-columns: 1fr; } }
+
+/* Promise card in the pricing section */
+.plan.is-promise .plan-features li::before { color: var(--google-green); }
+
+/* Features page: detail panels */
+.fx-shot { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-md); margin: 6px 0 22px; overflow: hidden; }
+.fx-shot img { display: block; height: auto; width: 100%; }
+.fx-cols { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; margin-bottom: 18px; }
+.fx-box { background: var(--bg-soft); border-radius: 14px; padding: 16px 18px; }
+.fx-box h2 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+.fx-box ul, .fx-box ol { margin: 0; padding-left: 20px; }
+.fx-box li { font-size: 14.5px; margin: 4px 0; }
+.fx-why { border: 1px solid var(--line); border-radius: 14px; color: var(--muted); font-size: 14.5px; margin-bottom: 18px; padding: 14px 18px; }
+.fx-why strong { color: var(--ink); }
+.md-next { align-items: center; background: none; border: 0; color: var(--accent); cursor: pointer; display: inline-flex; font: inherit; font-weight: 600; gap: 6px; padding: 0; }
+@media (max-width: 720px) { .fx-cols { grid-template-columns: 1fr; } }
+
+/* Privacy page */
+.legal { margin: 0 auto; max-width: 760px; padding: 110px 24px 80px; }
+.legal h1 { font-family: var(--font-display); font-size: clamp(36px, 4.6vw, 52px); font-weight: 400; line-height: 1.05; margin-bottom: 10px; }
+.legal h2 { font-size: 20px; margin: 30px 0 8px; }
+.legal p, .legal li { color: var(--muted); }
+.legal ul { padding-left: 20px; }
+.legal table { border-collapse: collapse; font-size: 14px; margin: 10px 0; width: 100%; }
+.legal th, .legal td { border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; text-align: left; vertical-align: top; }

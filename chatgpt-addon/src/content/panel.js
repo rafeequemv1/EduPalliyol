@@ -132,6 +132,7 @@
 
   // ---------- render ----------
   let rendering = false;
+  let lastTab = null;
   async function render() {
     if (!state.open || rendering) return;
     rendering = true;
@@ -140,7 +141,9 @@
       for (const b of tabsEl.children) b.setAttribute('aria-selected', String(b.dataset.tab === state.tab));
       const fn = { chats: renderChats, prompts: renderPrompts, rules: renderRules, study: renderStudy, export: renderExport, tools: renderTools }[state.tab];
       const content = await fn();
-      const scroll = body.scrollTop;
+      // Keep the scroll position when refreshing a tab, start at the top on a new tab.
+      const scroll = lastTab === state.tab ? body.scrollTop : 0;
+      lastTab = state.tab;
       put(body, content);
       body.scrollTop = scroll;
     } catch (e) {

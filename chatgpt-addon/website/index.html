@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EduPalliyol Companion: Free Chrome Extension That Fixes ChatGPT's Biggest Annoyances</title>
+    <meta name="description" content="Free Chrome extension for ChatGPT: never lose a prompt or answer, pin rules ChatGPT won't forget, copy answers into Word and Google Docs with formatting, bulk-clean chats, and check sources. No pop-ups, no tracking.">
+    <meta name="keywords" content="ChatGPT extension, ChatGPT folders, bulk delete ChatGPT chats, ChatGPT export, copy ChatGPT to Word, ChatGPT custom instructions, ChatGPT network error, ChatGPT for students">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="EduPalliyol Companion">
+    <meta property="og:title" content="EduPalliyol Companion: the ChatGPT fixes users keep asking for">
+    <meta property="og:description" content="Never lose a prompt or answer, pin rules ChatGPT won't forget, copy into Word and Docs with formatting, and clean up hundreds of chats. Free, no tracking.">
+    <meta property="og:image" content="/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#faf9f7">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Google+Sans+Text:wght@400;500;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/home-flow.css">
+    <link rel="stylesheet" href="/site-extra.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "EduPalliyol Companion for ChatGPT",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Chrome extension for ChatGPT: draft autosave and local chat copies, pinned rules, copy to Word and Google Docs, folders and bulk actions, source checking, flashcards and a prompt library.",
+      "featureList": ["Draft autosave and recovery", "Local copies of chats", "Pinned rules", "Copy for Word and Google Docs", "Folders, tags and bulk archive/delete", "Export to Markdown, PDF, Word", "Source check against Crossref", "Flashcards to Anki and Quizlet", "Prompt library", "Long-chat speed mode"]
+    }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/" aria-label="EduPalliyol Companion home">
+          <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+          <span class="logo-text">EduPalliyol Companion</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="/features">Features</a>
+          <div class="nav-menu">
+            <button type="button" class="nav-menu-btn" aria-expanded="false" aria-haspopup="true">Who it's for<svg class="nav-menu-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-menu-panel">
+              <a class="nav-menu-item" href="/features#study"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg></span><span class="nav-menu-text"><strong>Students</strong><small>Source checks, flashcards, notes-only answers</small></span></a>
+              <a class="nav-menu-item" href="/features#prompts"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M8 20h8M12 15.5V20"/></svg></span><span class="nav-menu-text"><strong>Teachers</strong><small>Lesson-plan and worksheet prompts, clean Word copies</small></span></a>
+              <a class="nav-menu-item" href="/features#recover"><span class="nav-menu-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/></svg></span><span class="nav-menu-text"><strong>Everyday users</strong><small>Never lose work, rules that stick, tidy history</small></span></a>
+            </div>
+          </div>
+          <a href="/#pricing">Pricing</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/privacy">Privacy</a>
+          <div class="site-nav-actions">
+            <a class="button button-primary" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <a class="button button-primary button-sm header-cta" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <p class="hero-kicker"><img src="/assets/logo-mark-32.png" alt="" width="20" height="20">The free companion for ChatGPT</p>
+            <h1>The ChatGPT fixes <span class="grad">users keep asking for</span></h1>
+            <p class="lead">Never lose a prompt or an answer again. Pin rules ChatGPT won't forget, paste answers into Word and Google Docs with the formatting intact, and clean up hundreds of chats in seconds. One free Chrome extension.</p>
+            <div class="hero-actions">
+              <a class="button button-primary button-lg" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+              <a class="button button-ghost button-lg" href="/features">See every feature</a>
+            </div>
+            <a class="hero-try" href="/features#recover"><span class="hero-try-badge">New</span><span class="hero-try-text">"Network error" ate your answer? Get it back</span><span class="hero-try-arrow" aria-hidden="true">→</span></a>
+            <p class="hero-fine">Free · No account · No pop-ups · No tracking</p>
+          </div>
+          <figure class="hero-shot">
+            <img src="/assets/hero-1440.webp" srcset="/assets/hero-1440.webp 1440w, /assets/hero.webp 2880w" sizes="(max-width: 960px) 94vw, 1100px" width="2880" height="1800" alt="A ChatGPT conversation in Chrome with the EduPalliyol Companion panel open: chats sorted into folders such as Science, Physics, Languages and Teaching, tags on each chat, a Rules on indicator, and tabs for Prompts, Rules, Study, Export and Tools." fetchpriority="high">
+          </figure>
+          <div class="hero-works">
+            <span class="hero-works-label">Fixes</span>
+            <ul>
+              <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z" fill="#1e8e3e"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lost prompts</li>
+              <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#0b57d0"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>Forgotten instructions</li>
+              <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="#2b579a"/><path d="M8 11l1.5 6 2.5-5 2.5 5 1.5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg></span>Broken copy-paste</li>
+              <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="#fbbc04"/></svg></span>Chat clutter</li>
+              <li><span class="works-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#ea4335" stroke-width="2.2"/><path d="m16.5 16.5 4 4" stroke="#ea4335" stroke-width="2.2" stroke-linecap="round"/></svg></span>Made-up sources</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="flow" id="how-it-works-map" aria-labelledby="flow-title">
+        <div class="flow-head">
+          <p class="eyebrow">How it fits together</p>
+          <h2 id="flow-title">Protects what goes in, cleans up what comes out</h2>
+          <p>The companion sits beside ChatGPT. It keeps your prompts, chats and instructions safe, and turns answers into files and formats you can actually use.</p>
+        </div>
+        <div class="flow-map">
+          <div class="flow-col flow-in">
+            <p class="flow-col-label">Keeps safe</p>
+            <a class="flow-card" href="/features#recover"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z" fill="#1e8e3e"/></svg></span><span class="flow-name">Drafts and sent prompts<small>Saved as you type, restored after a reload</small></span></span><span class="flow-panel fp-chat"><i></i><i></i></span></a>
+            <a class="flow-card" href="/features#recover"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#34a853"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="flow-name">Saved chat copies<small>Even answers that fail halfway</small></span></span><span class="flow-panel "><i style="width:85%"></i><i style="width:60%"></i><i style="width:75%"></i></span></a>
+            <a class="flow-card" href="/features#rules"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0b57d0"/><path d="M7 9h10M7 13h10M7 17h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="flow-name">Pinned rules<small>Instructions that don't drift</small></span></span><span class="flow-panel fp-page"><i></i><i></i><i></i></span></a>
+            <a class="flow-card" href="/features#study"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#ea4335" stroke-width="2.2"/><path d="m16.5 16.5 4 4" stroke="#ea4335" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="flow-name">Source checks<small>Every reference looked up</small></span></span><span class="flow-panel "><i style="width:70%"></i><i style="width:90%"></i><i style="width:55%"></i></span></a>
+            <a class="flow-card" href="/features#chats"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="#fbbc04"/></svg></span><span class="flow-name">Folders and tags<small>Your whole history, sorted</small></span></span><span class="flow-panel fp-squares"><b></b><b></b><b></b></span></a>
+          </div>
+          <div class="flow-hub">
+            <div class="flow-hub-card">
+              <span class="flow-hub-logo"><img src="/assets/logo-mark.png" alt="" width="36" height="36"></span>
+              <h3>EduPalliyol Companion</h3>
+              <p class="flow-hub-sub">beside ChatGPT</p>
+              <ul class="flow-chips"><li>Recover</li><li>Rules</li><li>Folders</li><li>Prompts</li><li>Study</li><li>Export</li></ul>
+            </div>
+            <p class="flow-hub-note">Works in the ChatGPT you already use</p>
+          </div>
+          <div class="flow-col flow-out">
+            <p class="flow-col-label">Takes out</p>
+            <a class="flow-card" href="/features#copy"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="#2b579a"/><path d="M8 11l1.5 6 2.5-5 2.5 5 1.5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg></span><span class="flow-name">Word and Google Docs<small>Tables, headings and equations intact</small></span></span><span class="flow-panel fp-page"><i></i><i></i><i></i></span></a>
+            <a class="flow-card" href="/features#export"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="#ea4335"/><text x="12" y="17" font-size="5.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">PDF</text></svg></span><span class="flow-name">PDF, Markdown, JSON<small>Whole chats or chosen messages</small></span></span><span class="flow-panel "><i style="width:85%"></i><i style="width:65%"></i><i style="width:75%"></i></span></a>
+            <a class="flow-card" href="/features#study"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2.5" fill="#34a853"/><rect x="8" y="3" width="13" height="15" rx="2.5" fill="#81c995" stroke="#fff" stroke-width="1.2"/></svg></span><span class="flow-name">Flashcards<small>Anki, Quizlet and CSV</small></span></span><span class="flow-panel fp-cards"><b></b><b></b><b></b></span></a>
+            <a class="flow-card" href="/features#longchats"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="#a142f4"/><path d="M8 12h8M13 8.5 16.5 12 13 15.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="flow-name">A fresh chat, with context<small>Carry a long chat over in one click</small></span></span><span class="flow-panel fp-slide"><i></i><i></i></span></a>
+            <a class="flow-card" href="/features#chats"><span class="flow-card-top"><span class="flow-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#5f6368"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="flow-name">Bulk clean-up<small>Archive or delete hundreds at once</small></span></span><span class="flow-panel "><i style="width:40%"></i><i style="width:90%"></i><i style="width:65%"></i></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase" id="features">
+        <div class="section-head center">
+          <p class="eyebrow">What you can do</p>
+          <h2>Built from what ChatGPT users actually complain about</h2>
+        </div>
+        <div class="show-rows">
+          <div class="show-row">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z" fill="#1e8e3e"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <h3>Never lose your work</h3>
+              <p class="show-quote">The complaint: a long answer dies with "network error", or a chat won't load, and the work is gone.</p>
+              <p>Whatever you type is saved as you type. Every chat you open is saved in your browser while answers stream, so a failed answer, a vanished message or an outage can't take it with them. Resend any recent prompt in one click.</p>
+              <a class="show-link" href="/features#recover">See Recover <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-recover.webp" width="1360" height="1440" loading="lazy" alt="Recover section: a warning that one saved message is no longer on the page with a Download saved copy button, an unsent message ready to insert, recently sent prompts and saved copies of chats"></figure>
+          </div>
+          <div class="show-row is-reverse">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0b57d0"/><path d="M7 9h10M7 13h10M7 17h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <h3>Rules that stick</h3>
+              <p class="show-quote">The complaint: ChatGPT follows your instructions for a few replies, then slides back to its old habits.</p>
+              <p>Pin rules for every chat, a folder or one chat — "British English", "no emojis", "cite sources". They're added to your messages automatically, a "Rules on" badge shows they're working, and one click checks the last answer against them.</p>
+              <a class="show-link" href="/features#rules">See pinned rules <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-rules.webp" width="1360" height="1440" loading="lazy" alt="Rules tab with rules for every chat, rules for this chat, how often to add them, and a preview of the rules that go with the next message"></figure>
+          </div>
+          <div class="show-row">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="#2b579a"/><path d="M8 11l1.5 6 2.5-5 2.5 5 1.5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg></span>
+              <h3>Copy into Word and Docs, properly</h3>
+              <p class="show-quote">The complaint: pasting an answer into Word or Google Docs loses the bold, and tables arrive as a mess of symbols.</p>
+              <p>Hover any answer for Copy for Word or Copy for Docs. Headings, bold, tables and code come across as they look. Equations become real, editable equations in Word.</p>
+              <a class="show-link" href="/features#copy">See Copy for Word &amp; Docs <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-copy.webp" width="1880" height="1280" loading="lazy" alt="A ChatGPT answer with a chemical equation and a table, and a small bar at its corner with Copy for Word, Copy for Docs and Markdown"></figure>
+          </div>
+          <div class="show-row is-reverse">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="#fbbc04"/></svg></span>
+              <h3>Clean up hundreds of chats</h3>
+              <p class="show-quote">The complaint: no way to select many chats and delete or archive them — only one at a time, or everything.</p>
+              <p>Folders with subfolders, tags and search across your whole history. Filter "older than 6 months", select all, then archive, delete, move or export them in one go.</p>
+              <a class="show-link" href="/features#chats">See folders &amp; bulk actions <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-chats.webp" width="1360" height="1440" loading="lazy" alt="Chats tab filtered to chats older than 6 months, with three selected and a bar to move, tag, export, archive or delete them"></figure>
+          </div>
+          <div class="show-row">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#ea4335" stroke-width="2.2"/><path d="m16.5 16.5 4 4" stroke="#ea4335" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+              <h3>Catch made-up sources</h3>
+              <p class="show-quote">The complaint: ChatGPT invents references that look real — and students hand them in.</p>
+              <p>One click looks up every reference and DOI in Crossref, the main register of academic papers, and flags ones that don't exist or point to a different paper. Plus notes-only answers, quizzes and flashcards for Anki and Quizlet.</p>
+              <a class="show-link" href="/features#study">See study tools <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-study.webp" width="1360" height="1440" loading="lazy" alt="Check sources results: two references marked Found with matching DOIs, and one marked Not found because no matching publication exists"></figure>
+          </div>
+          <div class="show-row is-reverse">
+            <div class="show-copy">
+              <span class="show-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 13 6-8h-2l-6 8z" fill="#a142f4"/></svg></span>
+              <h3>Your best prompts, one keystroke away</h3>
+              <p class="show-quote">The complaint: retyping the same long prompts every day.</p>
+              <p>Type // in the message box to pick a saved prompt. Fill-in blanks like {{topic}} ask you for the details. Starts with 13 prompts for students and teachers, including explanations in Malayalam.</p>
+              <a class="show-link" href="/features#prompts">See the prompt library <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="show-shot"><img src="/assets/show-prompts.webp" width="2360" height="1800" loading="lazy" alt="Prompt picker open over a chat after typing two slashes, listing prompts such as Explain simply, Explain in Malayalam, Chapter to notes and Make flashcards"></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" id="how-it-works">
+        <h2 class="more-title">And a lot more</h2>
+        <ul class="more-grid">
+          <li><a href="/features#export"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="currentColor"/></svg></span>Export to PDF, Word, Markdown</a></li>
+          <li><a href="/features#copy"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zm3 4h10l-5 10z" fill="currentColor"/></svg></span>Equation copy</a></li>
+          <li><a href="/features#longchats"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>Speed mode for long chats</a></li>
+          <li><a href="/features#longchats"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v2H4zm0 6h11v2H4zm0 6h7v2H4zm12-2 5 3-5 3z" fill="currentColor"/></svg></span>Jump to any question</a></li>
+          <li><a href="/features#longchats"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zm5 14h8v2H8z" fill="currentColor"/></svg></span>Continue in a new chat</a></li>
+          <li><a href="/features#tools"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="currentColor"/></svg></span>Bookmarks and notes</a></li>
+          <li><a href="/features#tools"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16v2H4zm1-3h3V9H5zm5 0h3V4h-3zm5 0h3v-5h-3z" fill="currentColor"/></svg></span>Usage counter</a></li>
+          <li><a href="/features#tools"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zm2 2v2h2V9zm4 0v2h2V9zm4 0v2h2V9zm-8 4v2h10v-2z" fill="currentColor"/></svg></span>Enter for a new line</a></li>
+          <li><a href="/features#study"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 13v2h2v-2zm1-9a4 4 0 0 0-4 4h2a2 2 0 1 1 3 1.7c-1.2.7-2 1.5-2 3.3h2c0-1 .4-1.3 1.2-1.8A4 4 0 0 0 12 6z" fill="currentColor"/></svg></span>Quiz me</a></li>
+          <li><a href="/features#study"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4H5zm0 6h9v10H5zm11 0h3v10h-3z" fill="currentColor"/></svg></span>Notes-only answers</a></li>
+          <li><a href="/features#chats"><span class="more-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg></span>Auto-sort into folders</a></li>
+        </ul>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <div class="section-head center">
+          <p class="eyebrow">Pricing</p>
+          <h2>Free. No catch.</h2>
+          <p class="section-lead">Every feature is free. No account, no trial, no upgrade pop-ups — the things people complain about in other ChatGPT extensions.</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <p class="plan-name">Free</p>
+            <p class="plan-price">$0 <span>forever</span></p>
+            <p class="plan-desc">Everything the companion does.</p>
+            <a class="button button-primary button-lg" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome</a>
+            <ul class="plan-features">
+              <li>Draft autosave, sent-prompt history and saved chat copies</li>
+              <li>Pinned rules for every chat, folder or single chat</li>
+              <li>Copy for Word and Google Docs, export to PDF, Word, Markdown</li>
+              <li>Folders, tags, select all, date filters, bulk archive and delete</li>
+              <li>Source checks, notes-only mode, flashcards and quizzes</li>
+              <li>Prompt library, speed mode, carry-over, usage counter</li>
+            </ul>
+          </article>
+          <article class="plan is-pro is-promise">
+            <span class="plan-badge">Our promise</span>
+            <p class="plan-name">What we'll never do</p>
+            <p class="plan-price">0 <span>surprises</span></p>
+            <p class="plan-desc">Written down, so you can hold us to it.</p>
+            <a class="button button-ghost button-lg" href="/privacy">Read the privacy policy</a>
+            <ul class="plan-features">
+              <li>No upgrade pop-ups or nag screens</li>
+              <li>No collecting your email or ChatGPT account details</li>
+              <li>No analytics or tracking inside the extension</li>
+              <li>No servers: your folders, rules and saved chats stay on your computer</li>
+              <li>Never blocks a message — if anything fails, it still sends as you wrote it</li>
+              <li>Never adds anything inside ChatGPT's own page</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="section-head center">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is EduPalliyol Companion?</summary>
+            <div class="faq-answer"><p>A free Chrome extension that adds a side panel to ChatGPT. It saves your drafts and chats so nothing gets lost, pins instructions ChatGPT tends to forget, copies answers into Word and Google Docs with formatting, organises your chats into folders with bulk actions, and adds study tools such as source checks and flashcards.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is it really free?</summary>
+            <div class="faq-answer"><p>Yes. Every feature is free and there is no account to create. There are no upgrade pop-ups and no "Pro" features hidden behind a paywall.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does it read or upload my chats?</summary>
+            <div class="faq-answer"><p>It reads your chats only in your own browser, to save copies and export them. Nothing is sent to us — there is no server. The only outside service it ever contacts is Crossref (and doi.org), and only when you click "Check sources", sending just the reference text. See the <a href="/privacy">privacy policy</a>.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How does "never lose your work" actually work?</summary>
+            <div class="faq-answer"><p>The message box is saved every time you pause typing, so after a refresh or crash a "Restore" button brings it back. Each chat you open is copied into your browser's storage as you read it, including answers while they are still being written. If messages later disappear from the page, the panel tells you and lets you download the saved copy.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How do pinned rules work?</summary>
+            <div class="faq-answer"><p>You write rules once — for every chat, for a folder or for one chat. The extension adds them to the end of your messages (every message, every few messages, or only the first), so ChatGPT sees them fresh instead of forgetting them in long chats. They are visible in your message, because ChatGPT has no hidden place to put them.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can it delete my chats?</summary>
+            <div class="faq-answer"><p>Only when you ask it to. Bulk archive and delete use ChatGPT's own web requests with your existing login, always after a confirmation. Archived chats can be restored from ChatGPT's settings; deleted chats cannot.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does it work with Edge, Brave or on my phone?</summary>
+            <div class="faq-answer"><p>It works in Chrome, Edge, Brave and other Chromium browsers on a computer. Phone browsers can't run Chrome extensions.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is this made by OpenAI?</summary>
+            <div class="faq-answer"><p>No. EduPalliyol Companion is an independent extension and is not affiliated with or endorsed by OpenAI.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="install" id="install">
+        <div class="section-head center">
+          <p class="eyebrow">Install</p>
+          <h2>Up and running in a minute</h2>
+          <p class="section-lead">Coming soon to the Chrome Web Store. Until then, install it straight from the files.</p>
+        </div>
+        <ol class="step-cards">
+          <li><strong>Get the files</strong>Download the <code>chatgpt-addon</code> folder and unzip it.</li>
+          <li><strong>Open extensions</strong>Go to <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+          <li><strong>Load it</strong>Click <b>Load unpacked</b> and choose the <code>chatgpt-addon</code> folder.</li>
+          <li><strong>Open ChatGPT</strong>Click the blue tab on the right edge, or press <code>Alt+Shift+G</code>.</li>
+        </ol>
+        <p class="install-note">Works in Chrome, Edge and Brave on a computer.</p>
+        <div class="cta-band" style="margin-top:40px">
+          <div class="cta-copy">
+            <p class="eyebrow">Get started</p>
+            <h2>Stop losing work in ChatGPT</h2>
+            <p>Install the companion, open ChatGPT, and your drafts, chats and rules are protected from the first message.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-light button-lg" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <a class="button button-outline-light button-lg" href="/features">See every feature</a>
+            <p class="cta-note">Requires Chrome or Edge on a computer · <a href="/privacy">Privacy</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo" href="/" aria-label="EduPalliyol Companion home">
+              <img class="logo-img logo-mark-header" src="/assets/logo-mark-32.png" alt="" width="32" height="32">
+              <span class="logo-text">EduPalliyol Companion</span>
+            </a>
+            <p>The free Chrome extension that fixes ChatGPT's biggest annoyances: lost work, forgotten instructions, broken copy-paste and chat clutter.</p>
+            <a class="header-chrome footer-chrome" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg><span>Add to Chrome</span></a>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="/features">All features</a>
+            <a href="/features#recover">Never lose your work</a>
+            <a href="/features#rules">Pinned rules</a>
+            <a href="/features#copy">Copy for Word &amp; Docs</a>
+            <a href="/features#chats">Folders &amp; bulk actions</a>
+          </nav>
+          <nav class="footer-col" aria-label="For">
+            <h2>Made for</h2>
+            <a href="/features#study">Students</a>
+            <a href="/features#prompts">Teachers</a>
+            <a href="/features#recover">Everyday users</a>
+          </nav>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
+            <a href="/#faq">FAQ</a>
+            <a href="/#install">Install</a>
+            <a href="/privacy">Privacy policy</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 EduPalliyol</p>
+          <p>An independent extension for ChatGPT. Not affiliated with OpenAI.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/site.js" defer></script>
+  </body>
+</html>

@@ -75,6 +75,8 @@ src/content/panel.js       the side panel UI (shadow DOM)
 src/content/main.js        start-up, navigation and new-message handling
 tests/e2e.js               end-to-end test with a mock ChatGPT page
 STORE_LISTING.md           draft Chrome Web Store listing and privacy answers
+website/                   landing page, features page and privacy policy (see website/README.md)
+tests/make-screenshots.js  regenerates the website screenshots from the real extension
 ```
 
 ## Testing
