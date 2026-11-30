@@ -37,7 +37,7 @@
     ['tools', 'Tools']
   ];
 
-  const LOGO = `<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10a37f"/><path d="M8 11.5 16 7l8 4.5-8 4.5-8-4.5Z" fill="#fff"/><path d="M11 14.2v4.6c0 1.6 2.3 3.2 5 3.2s5-1.6 5-3.2v-4.6l-5 2.8-5-2.8Z" fill="#fff" opacity=".85"/><path d="M24 11.5v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  const LOGO = `<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#10a37f"/><text x="16" y="20.6" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-weight="900" font-size="11.5" letter-spacing="-0.6" fill="#fff">100x</text></svg>`;
   const svg = (s) => { const span = h('span', { class: 'ico' }); span.innerHTML = s; return span; };
 
   // ---------- small UI helpers ----------
@@ -74,14 +74,14 @@
       root.addEventListener(ev, (e) => e.stopPropagation());
     }
 
-    launcher = h('button', { class: 'launcher', type: 'button', title: 'EduPalliyol Companion (Alt+Shift+G)', 'aria-label': 'Open EduPalliyol Companion', onclick: () => toggleOpen() }, svg(LOGO));
+    launcher = h('button', { class: 'launcher', type: 'button', title: '100x for ChatGPT (Alt+Shift+G)', 'aria-label': 'Open 100x for ChatGPT', onclick: () => toggleOpen() }, svg(LOGO));
     subtitle = h('div', { class: 'sub' });
     tabsEl = h('nav', { class: 'tabs', role: 'tablist' });
     body = h('div', { class: 'body' });
-    panel = h('aside', { class: 'panel', 'aria-label': 'EduPalliyol Companion' },
+    panel = h('aside', { class: 'panel', 'aria-label': '100x for ChatGPT' },
       h('header', { class: 'top' },
         svg(LOGO),
-        h('div', { class: 'brand' }, h('div', { class: 'name' }, 'EduPalliyol Companion'), subtitle),
+        h('div', { class: 'brand' }, h('div', { class: 'name' }, '100x for ChatGPT'), subtitle),
         rulesPill = h('button', { class: 'pill hidden', type: 'button', title: 'Pinned rules are added to your messages', onclick: () => { state.tab = 'rules'; render(); } }, 'Rules on'),
         h('button', { class: 'icon-btn', type: 'button', title: 'Refresh', 'aria-label': 'Refresh', onclick: () => render() }, '↻'),
         h('button', { class: 'icon-btn', type: 'button', title: 'Close (Alt+Shift+G)', 'aria-label': 'Close', onclick: () => toggleOpen(false) }, '✕')
@@ -110,7 +110,7 @@
   function showRulesState() {
     const on = !!EPG.rules.currentText;
     launcher.classList.toggle('has-rules', on);
-    launcher.title = on ? 'EduPalliyol Companion — pinned rules are on (Alt+Shift+G)' : 'EduPalliyol Companion (Alt+Shift+G)';
+    launcher.title = on ? '100x for ChatGPT — pinned rules are on (Alt+Shift+G)' : '100x for ChatGPT (Alt+Shift+G)';
     rulesPill.classList.toggle('hidden', !on);
   }
 
@@ -1083,7 +1083,7 @@
         delete all.pendingCompose;
         delete all.capIndex;
         for (const k of Object.keys(all)) if (k.startsWith('cap:')) delete all[k]; // saved chat copies: download them under Recover
-        EPG.download(`edupalliyol-chatgpt-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(all, null, 2), 'application/json');
+        EPG.download(`100x-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(all, null, 2), 'application/json');
       }), 'ghost sm'), btn('Restore', () => fileIn.click(), 'ghost sm'),
       btn('Reset', run(async () => {
         if (!confirm('Delete all folders, tags, prompts, rules, notes, bookmarks, drafts, saved chat copies and settings kept by this extension? Your ChatGPT chats themselves are not touched.')) return;

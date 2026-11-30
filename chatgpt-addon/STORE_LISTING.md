@@ -1,7 +1,7 @@
 # Chrome Web Store listing (draft)
 
 ## Name
-EduPalliyol Companion for ChatGPT
+100x for ChatGPT
 
 ## Short description (max 132 characters)
 Never lose a prompt or answer, pin rules ChatGPT won't forget, bulk-clean chats, and copy answers into Word or Docs.
@@ -10,7 +10,7 @@ Never lose a prompt or answer, pin rules ChatGPT won't forget, bulk-clean chats,
 
 ChatGPT is brilliant, but daily use comes with small disasters: a long answer dies with "network error",
 your instructions are forgotten ten messages later, and pasting into Word turns tables into a mess.
-EduPalliyol Companion fixes the things ChatGPT users complain about most, in one free side panel.
+100x for ChatGPT fixes the things ChatGPT users complain about most, in one free side panel.
 
 NEVER LOSE YOUR WORK
 • Everything you type is saved as you type. Refresh, crash or error, your prompt comes back with one click.

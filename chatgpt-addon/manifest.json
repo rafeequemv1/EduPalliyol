@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "EduPalliyol Companion for ChatGPT",
-  "short_name": "Palliyol GPT",
+  "name": "100x for ChatGPT",
+  "short_name": "100x",
   "version": "0.2.0",
   "description": "Never lose a prompt or answer, pin rules ChatGPT won't forget, bulk-clean chats, copy into Word/Docs, and study tools.",
   "permissions": ["storage", "unlimitedStorage"],
@@ -13,7 +13,7 @@
   ],
   "background": { "service_worker": "src/background.js" },
   "action": {
-    "default_title": "EduPalliyol Companion",
+    "default_title": "100x for ChatGPT",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
   },
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },

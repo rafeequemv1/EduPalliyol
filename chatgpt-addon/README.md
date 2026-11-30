@@ -1,4 +1,4 @@
-# EduPalliyol Companion for ChatGPT
+# 100x for ChatGPT
 
 A Chrome extension that adds a side panel to ChatGPT (chatgpt.com) to fix the most common complaints from
 ChatGPT users, with extra tools for students and teachers.

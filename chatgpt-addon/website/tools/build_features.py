@@ -160,8 +160,8 @@ cards = ''.join(f'''            <button type="button" class="md-overview-card" d
 ''' for f in F)
 panels = ''.join(panel(f, F[i + 1] if i + 1 < len(F) else None) for i, f in enumerate(F))
 
-page = head('Features — EduPalliyol Companion for ChatGPT',
-            'Every feature of EduPalliyol Companion: draft autosave and saved chat copies, pinned rules, Copy for Word and Docs, folders and bulk actions, source checks, flashcards, prompts, export and long-chat tools.',
+page = head('Features — 100x for ChatGPT',
+            'Every feature of 100x for ChatGPT: draft autosave and saved chat copies, pinned rules, Copy for Word and Docs, folders and bulk actions, source checks, flashcards, prompts, export and long-chat tools.',
             '    <link rel="stylesheet" href="/features/features.css">\n    <link rel="stylesheet" href="/features/play.css">\n', ' class="feature-page feature-master"') + HEADER + f'''    <main class="md-main">
       <nav class="feature-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
@@ -192,7 +192,7 @@ page = head('Features — EduPalliyol Companion for ChatGPT',
         <div class="md-detail" id="features-detail" role="region" aria-live="polite">
         <article class="md-panel is-active" data-panel="overview" data-title="Overview" id="panel-overview">
           <div class="md-panel-intro">
-            <p class="eyebrow">EduPalliyol Companion</p>
+            <p class="eyebrow">100x for ChatGPT</p>
             <h1>See every feature</h1>
             <p class="lead">Each feature answers a complaint ChatGPT users raise again and again. Pick one on the left, or a card below: watch it work, then try it yourself. The demos run the real extension.</p>
             <div class="feature-hero-cta">
@@ -214,11 +214,11 @@ page = head('Features — EduPalliyol Companion for ChatGPT',
 '''
 open(os.path.join(ROOT, 'features', 'index.html'), 'w', encoding='utf-8').write(page)
 
-privacy = head('Privacy policy — EduPalliyol Companion for ChatGPT',
-               'How EduPalliyol Companion handles your data: everything stays in your browser, no servers, no tracking.', '') + HEADER + '''    <main class="legal">
+privacy = head('Privacy policy — 100x for ChatGPT',
+               'How 100x for ChatGPT handles your data: everything stays in your browser, no servers, no tracking.', '') + HEADER + '''    <main class="legal">
       <p class="eyebrow">Privacy</p>
       <h1>Privacy policy</h1>
-      <p>Last updated 30 November 2026. This policy covers the EduPalliyol Companion for ChatGPT browser extension and this website.</p>
+      <p>Last updated 30 November 2026. This policy covers the 100x for ChatGPT browser extension and this website.</p>
 
       <h2>The short version</h2>
       <ul>
@@ -260,8 +260,8 @@ privacy = head('Privacy policy — EduPalliyol Companion for ChatGPT',
       <p>The extension is a tool for people already using ChatGPT, and follows ChatGPT's own age requirements. It collects no personal information from anyone.</p>
 
       <h2>Changes and contact</h2>
-      <p>If this policy changes, the date above will change too. Questions: contact EduPalliyol.</p>
-      <p>EduPalliyol Companion is an independent extension and is not affiliated with or endorsed by OpenAI.</p>
+      <p>If this policy changes, the date above will change too. Questions: contact EduPalliyol, the makers of 100x.</p>
+      <p>100x for ChatGPT is an independent extension and is not affiliated with or endorsed by OpenAI.</p>
     </main>
 
 ''' + FOOTER + '''    <script src="/site.js" defer></script>
