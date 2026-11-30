@@ -345,6 +345,57 @@
       ]
     },
 
+    queue: {
+      intro: 'Prompt queue & chains',
+      start: function () { openPanel('prompts'); },
+      steps: [
+        { say: 'Type a few prompts, one per line.', target: function () { var s = sec('Prompt queue'); return s && s.querySelector('textarea'); },
+          done: function () { var s = sec('Prompt queue'); return s && s.querySelector('textarea').value.split('\n').filter(function (l) { return l.trim(); }).length >= 2; },
+          act: function (h) { return h.type(function () { return sec('Prompt queue').querySelector('textarea'); }, 'Why are leaves green?\nGive me 3 sources I can cite\nMake 3 flashcards on this', 30); } },
+        { say: 'Add them to the queue.', target: function () { return btn('Add to queue'); },
+          done: function () { return EPG.queue.items.length >= 2; },
+          act: function (h) { return h.click(function () { return btn('Add to queue'); }); } },
+        { say: 'Press Start — each prompt sends when the last answer is finished.', target: function () { return SA('button').filter(function (b) { return /^Start/.test(b.textContent.trim()) && b.offsetParent; })[0]; },
+          done: function () { return !EPG.queue.running && EPG.queue.sent >= 2 && !EPG.dom.isGenerating(); }, wait: 60000,
+          act: function (h) { return h.click(function () { return SA('button').filter(function (b) { return /^Start/.test(b.textContent.trim()); })[0]; }); } },
+        { say: 'Chains work the same way: one saved prompt, several steps, one click.', target: function () { return SA('.pcard').filter(function (c) { return /Essay builder/.test(c.textContent); })[0]; }, info: true }
+      ]
+    },
+
+    highlights: {
+      intro: 'Highlights & search',
+      steps: [
+        { say: 'Select some text in the answer.', target: function () { return Q('[data-message-author-role="assistant"] .markdown p'); },
+          done: function () { return !!S('.selbar:not(.hidden)'); },
+          act: async function (h) {
+            var p = Q('[data-message-author-role="assistant"] .markdown p');
+            await h.move(p);
+            var r = document.createRange();
+            r.setStart(p.firstChild, 0);
+            r.setEnd(p.querySelector('strong').firstChild, p.querySelector('strong').textContent.length);
+            var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+            p.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+            await h.wait(300);
+          } },
+        { say: 'Pick a colour.', target: function () { return SA('.selbar .sw')[0]; },
+          done: function () { var x = CSS.highlights && (CSS.highlights.get('epg-yellow') || CSS.highlights.get('epg-green') || CSS.highlights.get('epg-blue') || CSS.highlights.get('epg-pink')); return ['yellow', 'green', 'blue', 'pink'].some(function (c) { var g = CSS.highlights.get('epg-' + c); return g && g.size > 0; }); },
+          act: function (h) { return h.click(function () { return SA('.selbar .sw')[0]; }); } },
+        { say: 'Now search inside your chats: open the companion.', target: function () { return S('.launcher'); },
+          done: function () { return EPG.panel.isOpen; },
+          act: function (h) { return h.click(function () { return S('.launcher'); }); } },
+        { say: 'Tick “Search inside messages”.', target: function () { var l = SA('.check').filter(function (c) { return /Search inside messages/.test(c.textContent); })[0]; return l; },
+          setup: function () { P.tab = 'chats'; EPG.panel.render(); },
+          done: function () { return !!P.deep; },
+          act: function (h) { return h.click(function () { return SA('.check').filter(function (c) { return /Search inside messages/.test(c.textContent); })[0].querySelector('input'); }); } },
+        { say: 'Type a word from any answer — try “chlorophyll”.', target: function () { return S('input[type="search"]'); },
+          done: function () { return SA('.hit').length > 0; }, wait: 10000,
+          act: function (h) { return h.type(function () { return S('input[type="search"]'); }, 'chlorophyll', 70); } },
+        { say: 'Click a result to jump straight to that message.', target: function () { return SA('.hit')[0]; },
+          done: function () { return !!Q('.epg-flash'); },
+          act: function (h) { return h.click(function () { return SA('.hit')[0]; }); } }
+      ]
+    },
+
     export: {
       intro: 'Export',
       start: function () { openPanel('export'); },

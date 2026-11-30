@@ -104,6 +104,7 @@
     EPG.on('toast', showToast);
     EPG.on('palette', () => openPalette());
     EPG.on('rules-changed', showRulesState);
+    EPG.on('queue', () => { if (state.open && state.tab === 'prompts' && !typing()) render(); });
   }
 
   // A dot on the launcher and a pill in the header while pinned rules are active.
@@ -203,7 +204,9 @@
   function folderTree(folders) {
     const out = [];
     const rec = (pid, depth, guard) => {
-      for (const f of folders.filter((x) => (x.parentId || null) === pid)) {
+      const level = folders.filter((x) => (x.parentId || null) === pid);
+      level.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)); // pinned folders first
+      for (const f of level) {
         if (guard.has(f.id)) continue;
         out.push({ f, depth });
         rec(f.id, depth + 1, new Set([...guard, f.id]));
@@ -222,6 +225,9 @@
     }
     return set;
   }
+
+  const FOLDER_COLORS = ['#10a37f', '#2f6fde', '#8b5cf6', '#e0457b', '#e8833a', '#d4a514', '#0e9fb8', '#6b7280'];
+  const folderColor = (f) => (f && f.color) || '#8f8f8f';
 
   const parseTags = (s) => [...new Set(s.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean))];
 
@@ -281,28 +287,46 @@
       if (f) counts[f] = (counts[f] || 0) + 1;
       else unfiled++;
     }
-    const fRow = (id, name, count, depth, actions) =>
-      h('div', { class: `frow ${state.folder === id ? 'on' : ''}`, style: { paddingLeft: `${8 + depth * 14}px` } },
+    // Drop chats onto a folder (or "Unfiled") to move them.
+    const dropTarget = (el, id) => {
+      if (id === 'all') return el;
+      el.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('text/epg-chats')) { e.preventDefault(); el.classList.add('drop'); } });
+      el.addEventListener('dragleave', () => el.classList.remove('drop'));
+      el.addEventListener('drop', run(async (e) => {
+        e.preventDefault();
+        el.classList.remove('drop');
+        const ids = JSON.parse(e.dataTransfer.getData('text/epg-chats') || '[]');
+        if (!ids.length) return;
+        await assign(ids, { folderId: id || null }, titles);
+        EPG.toast(`Moved ${ids.length} chat${ids.length > 1 ? 's' : ''} to ${id ? (folders.find((f) => f.id === id) || {}).name : 'Unfiled'}.`, 'good');
+      }));
+      return el;
+    };
+    const fRow = (id, name, count, depth, actions, f) =>
+      dropTarget(h('div', { class: `frow ${state.folder === id ? 'on' : ''}`, 'data-folder': id, style: { paddingLeft: `${8 + depth * 14}px` } },
         h('button', { type: 'button', class: 'fname', onclick: () => { state.folder = id; state.selected.clear(); render(); } },
-          h('span', { class: 'fico' }, id === 'all' ? '◎' : id === '' ? '○' : '▸'), name, h('span', { class: 'count' }, count)),
+          f ? h('span', { class: 'fdot', style: { background: folderColor(f) } }) : h('span', { class: 'fico' }, id === 'all' ? '◎' : '○'),
+          name, f && f.pinned ? h('span', { class: 'fpin', title: 'Pinned' }, '📌') : null, h('span', { class: 'count' }, count)),
         actions || null
-      );
+      ), id);
     const fl = h('div', { class: 'flist' },
       fRow('all', 'All chats', chats.length, 0),
       fRow('', 'Unfiled', unfiled, 0),
       folderTree(folders).map(({ f, depth }) =>
         fRow(f.id, f.name, counts[f.id] || 0, depth, h('span', { class: 'factions' },
+          h('button', { type: 'button', title: f.pinned ? 'Unpin' : 'Pin to top', onclick: run(() => updateFolder(f.id, { pinned: !f.pinned })) }, f.pinned ? '⊘' : '📌'),
+          h('button', { type: 'button', title: 'Change colour', onclick: run(() => updateFolder(f.id, { color: FOLDER_COLORS[(FOLDER_COLORS.indexOf(f.color) + 1) % FOLDER_COLORS.length] })) }, '●'),
           h('button', { type: 'button', title: 'New subfolder', onclick: run(() => newFolder(f.id)) }, '+'),
           h('button', { type: 'button', title: 'Rename', onclick: run(() => renameFolder(f)) }, '✎'),
           h('button', { type: 'button', title: 'Auto-sort keywords', onclick: run(() => editKeywords(f)) }, '⚑'),
           h('button', { type: 'button', title: 'Delete folder', onclick: run(() => deleteFolder(f)) }, '🗑')
-        ))
+        ), f)
       )
     );
     wrap.appendChild(section('Folders', fl,
       row(btn('New folder', run(() => newFolder(null))),
         btn('Auto-sort', run(() => autoSort(chats, folders, meta, titles)), 'ghost')),
-      hint('Auto-sort files unfiled chats into folders whose keywords (⚑) appear in the chat title.')
+      hint('Drag chats onto a folder to move them. Auto-sort files unfiled chats into folders whose keywords (⚑) appear in the chat title.')
     ));
 
     // Chat list
@@ -343,7 +367,14 @@
         ...shown.map((c) => {
           const m = meta[c.id] || {};
           const f = folderOf(c.id);
-          return h('div', { class: `citem ${c.id === cid ? 'cur' : ''}` },
+          const item = h('div', {
+            class: `citem ${c.id === cid ? 'cur' : ''}`, draggable: 'true',
+            ondragstart: (e) => {
+              const ids = state.selected.has(c.id) ? [...state.selected] : [c.id];
+              e.dataTransfer.setData('text/epg-chats', JSON.stringify(ids));
+              e.dataTransfer.effectAllowed = 'move';
+            }
+          },
             h('input', {
               type: 'checkbox', checked: state.selected.has(c.id), 'aria-label': `Select ${c.title}`,
               onchange: (e) => { e.target.checked ? state.selected.add(c.id) : state.selected.delete(c.id); drawBulk(); drawHeadOnly(); }
@@ -351,10 +382,11 @@
             h('div', { class: 'cmain' },
               h('button', { type: 'button', class: 'ctitle', title: c.title, onclick: () => dom.openChat(c.id) }, c.title),
               (f || (m.tags && m.tags.length)) ? h('div', { class: 'chips' },
-                f ? h('span', { class: 'chip f' }, fName(f)) : null,
+                f ? h('span', { class: 'chip f', style: { color: folderColor(folders.find((x) => x.id === f)), background: folderColor(folders.find((x) => x.id === f)) + '1f' } }, fName(f)) : null,
                 (m.tags || []).map((t) => h('span', { class: 'chip' }, '#' + t))) : null
             )
           );
+          return item;
         }),
         !vis.length ? hint(chats.length ? 'No chats match.' : 'No chats yet. Click "Load all chats" to fetch your full history.') : null
       );
@@ -391,10 +423,34 @@
       );
     };
 
+    // Search inside messages: uses the saved copies of chats kept in this browser.
+    const runDeep = EPG.debounce(async () => {
+      const q = state.q.trim();
+      if (!state.deep) return;
+      if (q.length < 2) { put(listEl, hint('Type at least 2 letters to search inside your saved chats.')); return; }
+      const hits = await EPG.safety.search(q, 80);
+      if (state.q.trim() !== q || !state.deep) return;
+      put(listEl,
+        h('div', { class: 'chead' }, h('span', null, `${hits.length}${hits.length === 80 ? '+' : ''} match${hits.length === 1 ? '' : 'es'} in your saved chats`)),
+        hits.map((x) => h('button', {
+          type: 'button', class: 'hit', onclick: () => {
+            if (x.chatId === dom.chatId()) dom.scrollToMessage(x.msgId);
+            else { sessionStorage.setItem('epg-scroll', JSON.stringify({ chatId: x.chatId, msgId: x.msgId })); dom.openChat(x.chatId); }
+          }
+        },
+          h('span', { class: 'hit-t' }, h('span', { class: `role ${x.role}` }, x.role === 'user' ? 'You' : 'GPT'), ' ', x.title),
+          h('span', { class: 'hit-s' }, x.before, h('mark', null, x.match), x.after))),
+        !hits.length ? hint('No matches. Search covers chats you have opened in this browser since installing.') : null
+      );
+    }, 250);
     const search = h('input', {
-      class: 'inp', type: 'search', placeholder: 'Search titles and tags', value: state.q,
-      oninput: (e) => { state.q = e.target.value; drawList(); }
+      class: 'inp', type: 'search', placeholder: state.deep ? 'Search inside messages' : 'Search titles and tags', value: state.q,
+      oninput: (e) => { state.q = e.target.value; state.deep ? runDeep() : drawList(); }
     });
+    const deepToggle = h('label', { class: 'check' }, h('input', {
+      type: 'checkbox', checked: !!state.deep,
+      onchange: (e) => { state.deep = e.target.checked; render(); }
+    }), ' Search inside messages');
     const tagSel = h('select', { class: 'inp', onchange: (e) => { state.tag = e.target.value; drawList(); } },
       h('option', { value: '' }, 'All tags'),
       allTags.map((t) => h('option', { value: t, selected: state.tag === t }, '#' + t)));
@@ -416,20 +472,26 @@
 
     wrap.appendChild(section('Chats',
       row(search),
+      deepToggle,
       row(tagSel, dateSel),
       row(loadBtn, statusEl),
       state.date && !state.apiChats ? hint('Dates come from your ChatGPT account — click "Load all chats" to filter by date.') : null,
       listEl
     ));
     wrap.appendChild(bulkEl);
-    drawList();
+    if (state.deep) runDeep(); else drawList();
     return wrap;
+  }
+
+  async function updateFolder(id, patch) {
+    await store.update('folders', (fs) => fs.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+    render();
   }
 
   async function newFolder(parentId) {
     const name = prompt(parentId ? 'Subfolder name:' : 'Folder name:');
     if (!name || !name.trim()) return;
-    await store.update('folders', (fs) => [...fs, { id: EPG.uid(), name: name.trim().slice(0, 60), parentId: parentId || null, keywords: [] }]);
+    await store.update('folders', (fs) => [...fs, { id: EPG.uid(), name: name.trim().slice(0, 60), parentId: parentId || null, keywords: [], color: FOLDER_COLORS[fs.length % FOLDER_COLORS.length] }]);
     render();
   }
   async function renameFolder(f) {
@@ -528,11 +590,13 @@
         (!q || (p.title + ' ' + p.body + ' ' + (p.category || '')).toLowerCase().includes(q)));
       put(listEl, 
         ...vis.map((p) => h('div', { class: 'pcard' },
-          h('div', { class: 'ptop' }, h('b', null, p.title), h('span', { class: 'chip' }, p.category || 'Other')),
-          h('div', { class: 'pbody' }, snippet(p.body, 150)),
+          h('div', { class: 'ptop' }, h('b', null, p.title),
+            p.chain ? h('span', { class: 'chip f' }, `Chain · ${EPG.prompts.steps(p.body).length} steps`) : h('span', { class: 'chip' }, p.category || 'Other')),
+          h('div', { class: 'pbody' }, snippet(p.body.replace(/^\s*---\s*$/gm, '→'), 150)),
           h('div', { class: 'pactions' },
-            btn('Use', run(() => usePrompt(p, false)), 'sm'),
-            btn('Use & send', run(() => usePrompt(p, true)), 'sm ghost'),
+            p.chain ? btn('Run chain', run(() => usePrompt(p, true)), 'sm') : btn('Use', run(() => usePrompt(p, false)), 'sm'),
+            p.chain ? null : btn('Use & send', run(() => usePrompt(p, true)), 'sm ghost'),
+            p.chain ? null : btn('Queue', run(() => usePrompt(p, 'queue')), 'sm ghost'),
             h('span', { class: 'spacer' }),
             h('button', { type: 'button', class: 'link', onclick: () => { state.editing = { ...p }; render(); } }, 'Edit'),
             h('button', {
@@ -548,7 +612,8 @@
       );
     };
     const fileIn = h('input', { type: 'file', accept: '.json,application/json', class: 'hidden', onchange: run(importPrompts) });
-    wrap.appendChild(section(null,
+    wrap.appendChild(renderQueue());
+    wrap.appendChild(section('Saved prompts',
       row(h('input', { class: 'inp', type: 'search', placeholder: 'Search prompts', value: state.promptQ, oninput: (e) => { state.promptQ = e.target.value; draw(); } }),
         btn('+ New', () => { state.editing = { id: null, title: '', category: '', body: '' }; render(); })),
       h('div', { class: 'cats' },
@@ -573,6 +638,31 @@
     return wrap;
   }
 
+  // Prompt queue: send prompts one after another, each when the last answer is done.
+  function renderQueue() {
+    const qx = EPG.queue;
+    const qIn = h('textarea', { class: 'inp ta', rows: 3, placeholder: 'Prompts to send one after another — one per line, or separate longer ones with a blank line or ---' });
+    return section(`Prompt queue${qx.items.length ? ` (${qx.items.length})` : ''}`,
+      qIn,
+      row(
+        btn('Add to queue', run(() => {
+          const items = qx.split(qIn.value);
+          if (!items.length) throw new Error('Type at least one prompt.');
+          qx.add(items);
+          qIn.value = '';
+        }), 'sm ghost'),
+        qx.running ? btn('Pause', () => qx.pause(), 'sm')
+          : btn(qx.items.length ? `Start (${qx.items.length})` : 'Start', run(() => { if (!qx.items.length) throw new Error('The queue is empty.'); return qx.start(); }), 'sm'),
+        qx.items.length || qx.status ? btn('Clear', () => qx.clear(), 'ghost sm danger') : null
+      ),
+      qx.status ? h('div', { class: `qstatus ${qx.running ? 'on' : ''}` }, qx.status) : null,
+      qx.items.length ? h('ol', { class: 'qlist' }, qx.items.map((it) => h('li', null,
+        h('span', { class: 'qtext' }, snippet(it.text, 90)),
+        qx.running && it === qx.items[0] ? null : h('button', { type: 'button', class: 'link danger', title: 'Remove', onclick: () => qx.remove(it.id) }, '✕')))) : null,
+      hint('Each prompt is sent when ChatGPT finishes the previous answer. Your pinned rules still apply.')
+    );
+  }
+
   async function importPrompts(e) {
     const f = e.target.files[0];
     if (!f) return;
@@ -591,15 +681,21 @@
     const cat = h('input', { class: 'inp', placeholder: 'Category (e.g. Revise)', value: p.category });
     const bodyIn = h('textarea', { class: 'inp ta', rows: 10, placeholder: 'Write the prompt. Use {{topic}} for parts you fill in each time.' });
     bodyIn.value = p.body;
+    const chainBox = h('input', { type: 'checkbox', checked: !!p.chain });
     return section(p.id ? 'Edit prompt' : 'New prompt',
       h('label', { class: 'lbl-block' }, 'Title', title),
       h('label', { class: 'lbl-block' }, 'Category', cat),
       h('label', { class: 'lbl-block' }, 'Prompt', bodyIn),
       hint('Variables: {{topic}} asks you for a topic when you use the prompt. {{class:9}} also gives a default value.'),
+      h('label', { class: 'check' }, chainBox, ' Chain: send each part as its own message, one after another. Separate the parts with a line containing only ---'),
       row(
         btn('Save', run(async () => {
           if (!title.value.trim() || !bodyIn.value.trim()) throw new Error('Add a title and the prompt text.');
           const np = { id: p.id || EPG.uid(), title: title.value.trim().slice(0, 80), category: cat.value.trim().slice(0, 30) || 'Other', body: bodyIn.value };
+          if (chainBox.checked) {
+            if (EPG.prompts.steps(np.body).length < 2) throw new Error('A chain needs at least two parts separated by a line with only ---');
+            np.chain = true;
+          }
           await store.update('prompts', (ps) => (p.id ? ps.map((x) => (x.id === p.id ? np : x)) : [np, ...ps]));
           state.editing = null;
           render();
@@ -609,10 +705,25 @@
     );
   }
 
+  // send: false (insert), true (insert and send) or 'queue'. Chains always run.
   async function usePrompt(p, send) {
+    const done = async (text, doSend) => {
+      if (p.chain) {
+        const steps = EPG.prompts.steps(text);
+        EPG.queue.add(steps);
+        EPG.toast(`Running a ${steps.length}-step chain — each step sends when the last answer is done.`, 'good');
+        return EPG.queue.start();
+      }
+      if (send === 'queue') {
+        EPG.queue.add(text);
+        EPG.toast('Added to the prompt queue.', 'good');
+        return;
+      }
+      await insertText(text, doSend);
+    };
     const vars = EPG.prompts.vars(p.body);
-    if (vars.length) return openVarForm(p, vars, send);
-    await insertText(p.body, send);
+    if (vars.length) return openVarForm(p, vars, send, done);
+    await done(p.body, send === true);
   }
 
   async function insertText(text, send) {
@@ -626,7 +737,7 @@
     put(modal);
   }
 
-  function openVarForm(p, vars, send) {
+  function openVarForm(p, vars, send, onFill) {
     const long = /^(text|answer|question|notes|passage|code)$/i;
     const inputs = vars.map((v) => {
       const el = long.test(v.name) ? h('textarea', { class: 'inp ta', rows: 4 }) : h('input', { class: 'inp' });
@@ -638,12 +749,14 @@
       const values = {};
       for (const lab of inputs) { const el = lab.querySelector('[data-name]'); values[el.dataset.name] = el.value; }
       closeModal();
-      await insertText(EPG.prompts.fill(p.body, values), doSend);
+      await onFill(EPG.prompts.fill(p.body, values), doSend);
     });
+    const mainLabel = p.chain ? 'Run chain' : send === 'queue' ? 'Add to queue' : null;
     const box = h('div', { class: 'mbox', role: 'dialog', 'aria-label': p.title },
       h('h3', null, p.title),
       ...inputs,
-      row(btn('Insert', () => go(false)), btn('Insert & send', () => go(true), send ? '' : 'ghost'), btn('Cancel', closeModal, 'ghost'))
+      mainLabel ? row(btn(mainLabel, () => go(true)), btn('Cancel', closeModal, 'ghost'))
+        : row(btn('Insert', () => go(false)), btn('Insert & send', () => go(true), send ? '' : 'ghost'), btn('Cancel', closeModal, 'ghost'))
     );
     box.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
@@ -985,7 +1098,7 @@
   async function renderTools() {
     const cid = dom.chatId();
     const msgs = dom.messages();
-    const [bookmarks, notes, usage] = await Promise.all([store.get('bookmarks'), store.get('notes'), EPG.usage.stats()]);
+    const [bookmarks, notes, usage, highlights] = await Promise.all([store.get('bookmarks'), store.get('notes'), EPG.usage.stats(), store.get('highlights')]);
     const marked = new Set(((cid && bookmarks[cid]) || { items: [] }).items.map((x) => x.id));
     const wrap = h('div');
 
@@ -1039,6 +1152,18 @@
       wrap.appendChild(section('Notes', ta));
     }
 
+    // Highlights
+    const hl = (cid && highlights[cid]) || [];
+    wrap.appendChild(section(`Highlights${hl.length ? ` (${hl.length})` : ''}`,
+      !EPG.marks.supported ? hint('Your browser does not support highlights (needs Chrome or Edge 105+).')
+        : hl.length ? h('div', { class: 'hl-list' }, hl.map((x) => h('div', { class: 'hl' },
+          h('span', { class: 'hl-sw', style: { background: SWATCH[x.color] } }),
+          h('button', { type: 'button', class: 'hl-t', title: 'Jump to it', onclick: () => dom.scrollToMessage(x.msgId) },
+            snippet(x.text, 120), x.note ? h('small', null, '📝 ' + x.note) : null),
+          h('button', { type: 'button', class: 'link danger', title: 'Remove highlight', onclick: run(() => EPG.marks.remove(cid, x.id)) }, '✕'))))
+          : hint('Select any text in a message to highlight it in a colour, with an optional note.')
+    ));
+
     // Bookmarks
     const bm = Object.entries(bookmarks);
     wrap.appendChild(section('Bookmarks',
@@ -1071,12 +1196,51 @@
       hint('Counted in this browser from messages you send here. Check your plan for its real limits.')
     ));
 
+    // Automatic clean-up
+    const ac = { action: 'off', days: 90, ...(EPG.settings.autoClean || {}) };
+    const saveAc = async (patch) => { await EPG.saveSetting('autoClean', { ...ac, ...patch }); render(); };
+    const verbOf = (a) => (a === 'delete' ? 'deleted' : 'archived');
+    wrap.appendChild(section('Automatic clean-up',
+      row(h('span', { class: 'lbl' }, 'Old chats'),
+        h('select', {
+          class: 'inp', 'aria-label': 'Automatic clean-up action', onchange: run(async (e) => {
+            const v = e.target.value;
+            if (v === 'delete' && !confirm('Automatically DELETE old chats? Deleted chats cannot be recovered. (Archiving is safer.)')) { e.target.value = ac.action; return; }
+            await saveAc({ action: v });
+          })
+        }, [['off', 'Leave them'], ['archive', 'Archive automatically'], ['delete', 'Delete automatically']].map(([v, l]) => h('option', { value: v, selected: ac.action === v }, l)))),
+      row(h('span', { class: 'lbl' }, 'Older than'),
+        h('select', { class: 'inp', 'aria-label': 'Clean-up age', onchange: run((e) => saveAc({ days: +e.target.value })) },
+          [[30, '1 month'], [90, '3 months'], [180, '6 months'], [365, '1 year']].map(([v, l]) => h('option', { value: v, selected: ac.days === v }, l)))),
+      row(
+        btn('Preview', run(async () => {
+          const n = (await EPG.clean.candidates(ac.days)).length;
+          EPG.toast(`${n} chat${n === 1 ? '' : 's'} older than ${ac.days} days would be ${verbOf(ac.action === 'off' ? 'archive' : ac.action)}.`, 'good');
+        }), 'ghost sm'),
+        btn('Run now', run(async () => {
+          const action = ac.action === 'off' ? 'archive' : ac.action;
+          const n = (await EPG.clean.candidates(ac.days)).length;
+          if (!n) return EPG.toast('Nothing to clean up.', 'good');
+          if (!confirm(`${action === 'delete' ? 'Delete' : 'Archive'} ${n} chat${n === 1 ? '' : 's'} older than ${ac.days} days?`)) return;
+          await EPG.clean.run(action, ac.days);
+          render();
+        }), 'ghost sm')),
+      hint('Runs at most once a day when you open ChatGPT. Chats in a folder, with a tag or with a bookmark are never touched.')
+    ));
+
     // Settings
     const fileIn = h('input', { type: 'file', accept: '.json,application/json', class: 'hidden', onchange: run(restoreBackup) });
     wrap.appendChild(section('Settings',
       toggle('Enter adds a new line', 'enterNewline', 'Press Ctrl+Enter (⌘+Enter on Mac) to send, so you never send a half-written message.'),
       toggle('// opens prompts', 'slashPrompts', 'Type // in the message box to pick a saved prompt.'),
       toggle('Copy bar on answers', 'msgBar', 'Hover over an answer to copy it for Word or Google Docs with formatting intact.'),
+      toggle('↑/↓ recalls past prompts', 'arrowHistory', 'In an empty message box, press ↑ to bring back what you sent before.'),
+      toggle('Show timestamps', 'timestamps', 'Shows when each message was sent.', () => EPG.marks.stamp()),
+      toggle('Highlight bar', 'highlightBar', 'Select text in a message to highlight it in a colour.'),
+      toggle('Right-click prompts send straight away', 'ctxSendNow', 'Select text on any website, right-click → 100xChatGPT → pick a prompt. Off: it waits in the message box for you.'),
+      row(h('span', { class: 'lbl' }, 'Chat width'),
+        h('select', { class: 'inp', 'aria-label': 'Chat width', onchange: run((e) => EPG.saveSetting('chatWidth', e.target.value)) },
+          [['default', 'Default'], ['wide', 'Wide'], ['full', 'Full width']].map(([v, l]) => h('option', { value: v, selected: (EPG.settings.chatWidth || 'default') === v }, l)))),
       toggle('Show the launcher button', 'showLauncher', 'You can always open the panel with Alt+Shift+G or the toolbar icon.', () => applyLauncher()),
       row(btn('Back up my data', run(async () => {
         const all = await store.getAll();
@@ -1311,6 +1475,46 @@
       ]
     });
     root.append(mathbar, msgbar);
+    setupSelectionBar();
+  }
+
+  // Select text in a message → a small bar with highlight colours and a note.
+  const SWATCH = { yellow: '#facc15', green: '#10b981', blue: '#3b82f6', pink: '#ec4899' };
+  function setupSelectionBar() {
+    const bar = h('div', { class: 'hbar selbar hidden', role: 'toolbar', 'aria-label': 'Highlight' });
+    let info = null;
+    const hide = () => { bar.classList.add('hidden'); info = null; };
+    const keep = (e) => e.preventDefault(); // don't lose the text selection
+    for (const c of EPG.marks.COLORS) {
+      bar.appendChild(h('button', {
+        type: 'button', class: 'sw', title: `Highlight ${c}`, 'aria-label': `Highlight ${c}`, style: { background: SWATCH[c] }, onmousedown: keep,
+        onclick: run(async () => { const i = info; hide(); if (await EPG.marks.add(c, '', i)) EPG.toast('Highlighted. Find it under Tools → Highlights.', 'good'); })
+      }));
+    }
+    bar.appendChild(h('button', {
+      type: 'button', onmousedown: keep, onclick: run(async () => {
+        const i = info;
+        hide();
+        const note = prompt('Note for this highlight:');
+        if (note === null) return;
+        if (await EPG.marks.add('yellow', note, i)) EPG.toast('Highlight and note saved.', 'good');
+      })
+    }, '+ Note'));
+    root.append(bar);
+    document.addEventListener('mouseup', (e) => {
+      if (e.target === host || !EPG.settings.highlightBar || !EPG.marks.supported) return;
+      setTimeout(() => {
+        info = EPG.marks.selectionInfo();
+        if (!info || !dom.chatId()) return hide();
+        bar.classList.remove('hidden');
+        const r = info.rect;
+        const right = state.open ? panel.getBoundingClientRect().left : window.innerWidth;
+        bar.style.top = `${Math.max(4, r.top - 40)}px`;
+        bar.style.left = `${Math.max(8, Math.min(right - bar.offsetWidth - 8, r.left + r.width / 2 - bar.offsetWidth / 2))}px`;
+      }, 10);
+    }, true);
+    document.addEventListener('mousedown', (e) => { if (e.target !== host) hide(); }, true);
+    window.addEventListener('scroll', hide, true);
   }
 
   // =====================================================================
@@ -1404,6 +1608,15 @@
   .frow.on{background:var(--primary-soft)}
   .fname{flex:1;display:flex;gap:6px;align-items:center;border:0;background:none;padding:7px 8px 7px 0;text-align:left;min-width:0}
   .fico{color:var(--muted);width:12px;text-align:center}
+  .fdot{width:10px;height:10px;border-radius:3px;flex:none}
+  .fpin{font-size:10px}
+  .frow.drop{background:var(--accent-soft);outline:2px dashed var(--accent);outline-offset:-2px}
+  .citem[draggable="true"]{cursor:grab}
+  .hit{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 4px;border-bottom:1px solid var(--border)}
+  .hit:hover{background:var(--bg2)}
+  .hit-t{display:block;font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hit-s{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .hit mark{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
   .count{margin-left:auto;color:var(--muted);font-size:12px;padding-right:4px}
   .factions{display:none;padding-right:4px}
   .frow:hover .factions,.frow:focus-within .factions{display:flex}
@@ -1434,7 +1647,13 @@
   .pcard{border:1px solid var(--border);border-radius:10px;padding:10px}
   .ptop{display:flex;justify-content:space-between;gap:8px;align-items:center}
   .pbody{color:var(--muted);font-size:12px;margin:4px 0 8px;white-space:pre-wrap}
-  .pactions{display:flex;gap:6px;align-items:center}
+  .pactions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .qstatus{font-size:12px;color:var(--muted);margin:4px 0}
+  .qstatus.on{color:var(--accent-ink);font-weight:600}
+  .qlist{margin:6px 0 0;padding-left:20px;font-size:12px}
+  .qlist li{padding:2px 0}
+  .qlist li > *{vertical-align:middle}
+  .qtext{display:inline-block;max-width:calc(100% - 24px)}
   .tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px}
   .tbl td,.tbl th{border:1px solid var(--border);padding:4px 6px;text-align:left;vertical-align:top}
   .tbl th{background:var(--bg2);font-weight:600}
@@ -1485,6 +1704,15 @@
   .hbar button{border:0;background:none;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:600;color:var(--accent-ink);white-space:nowrap}
   .hbar button:hover{background:var(--accent-soft)}
   .msgbar{opacity:.92}
+  .selbar{gap:5px;padding:5px 6px;align-items:center}
+  .selbar .sw{width:20px;height:20px;border-radius:50%;padding:0;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--border)}
+  .selbar .sw:hover{transform:scale(1.12)}
+  .hl-list{display:flex;flex-direction:column;gap:6px}
+  .hl{display:flex;gap:8px;align-items:flex-start}
+  .hl-sw{width:10px;height:10px;border-radius:3px;flex:none;margin-top:4px}
+  .hl-t{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;color:var(--text);font-size:12px}
+  .hl-t:hover{color:var(--accent-ink)}
+  .hl-t small{display:block;color:var(--muted);margin-top:2px}
   .toasts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483004;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(440px,calc(100vw - 32px))}
   .toast{background:#1c2233;color:#fff;padding:9px 14px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;transition:opacity .3s,transform .3s;text-align:center;pointer-events:auto;display:flex;gap:12px;align-items:center}
   .toast-act{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:7px;padding:3px 10px;font-weight:700;font-size:12px;flex:none}

@@ -72,6 +72,8 @@
           <option value="chats">Folders & bulk actions</option>
           <option value="study">Study tools</option>
           <option value="prompts">Prompt library</option>
+          <option value="queue">Prompt queue & chains</option>
+          <option value="highlights">Highlights & search</option>
           <option value="export">Export</option>
           <option value="longchats">Long chats</option>
           <option value="tools">Everyday tools</option>
@@ -111,6 +113,14 @@
           <a class="md-nav-item" href="/features#prompts" data-feature="prompts">
             <span class="md-nav-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10M7 12h7M7 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15.5l4 2.5v-9l-4 2.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
             <span class="md-nav-text"><span class="md-nav-title">Prompt library</span><span class="md-nav-desc">Type // for saved prompts.</span></span>
+          </a>
+          <a class="md-nav-item" href="/features#queue" data-feature="queue">
+            <span class="md-nav-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15l4 3-4 3z" fill="currentColor"/></svg></span>
+            <span class="md-nav-text"><span class="md-nav-title">Prompt queue & chains</span><span class="md-nav-desc">Line up prompts; run multi-step chains.</span></span>
+          </a>
+          <a class="md-nav-item" href="/features#highlights" data-feature="highlights">
+            <span class="md-nav-icon md-icon-highlights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m14.5 4.5 4 4L10 17H6v-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="md-nav-text"><span class="md-nav-title">Highlights & search</span><span class="md-nav-desc">Colour highlights, notes, search inside chats.</span></span>
           </a>
           <a class="md-nav-item" href="/features#export" data-feature="export">
             <span class="md-nav-icon md-icon-chatexport"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -165,6 +175,14 @@
               <span class="md-overview-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10M7 12h7M7 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15.5l4 2.5v-9l-4 2.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
               <span class="md-overview-body"><strong>Prompt library</strong><span>Save prompts with fill-in blanks and pick them by typing // in the message box. Comes with 13 prompts for students and teachers.</span></span>
             </button>
+            <button type="button" class="md-overview-card" data-feature="queue">
+              <span class="md-overview-icon md-icon-prompts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15l4 3-4 3z" fill="currentColor"/></svg></span>
+              <span class="md-overview-body"><strong>Prompt queue & chains</strong><span>Add a list of prompts and each one is sent when ChatGPT finishes the last answer. Save multi-step prompts as chains and run them in one click.</span></span>
+            </button>
+            <button type="button" class="md-overview-card" data-feature="highlights">
+              <span class="md-overview-icon md-icon-highlights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m14.5 4.5 4 4L10 17H6v-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span class="md-overview-body"><strong>Highlights & search</strong><span>Select text in any answer to highlight it in a colour, with a note. Search inside every chat you have opened, not just the titles.</span></span>
+            </button>
             <button type="button" class="md-overview-card" data-feature="export">
               <span class="md-overview-icon md-icon-chatexport"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
               <span class="md-overview-body"><strong>Export</strong><span>Download any chat as Markdown, PDF, Word, text or JSON — the whole conversation, only the answers, or the messages you pick.</span></span>
@@ -175,7 +193,7 @@
             </button>
             <button type="button" class="md-overview-card" data-feature="tools">
               <span class="md-overview-icon md-icon-drive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M6 16V9M11 16V4M16 16v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-              <span class="md-overview-body"><strong>Everyday tools</strong><span>Bookmark important questions, keep private notes for each chat, see how close you are to your limits, and stop sending half-written messages.</span></span>
+              <span class="md-overview-body"><strong>Everyday tools</strong><span>Recall past prompts with ↑, see when messages were sent, widen the chat, clean up old chats automatically, and send text from any website to ChatGPT.</span></span>
             </button>
           </div>
         </article>
@@ -239,7 +257,7 @@
           <p class="fx-why"><strong>The problem.</strong> Bulk delete is among the most requested ChatGPT features: we found more than ten separate threads asking for it on OpenAI's own forum, all asking for the same thing — search, select many, delete or archive.</p>
           <section class="feature-demo-section md-demo"><div class="pg" data-scene="chats" data-poster="/assets/show-chats.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-chats.webp" width="1360" height="1440" loading="lazy" alt="Chats filtered to older than 6 months, three selected, with a bulk action bar"></figure></noscript>
           <div class="fx-cols">
-            <div class="fx-box"><h2>What it does</h2><ul><li>Folders with subfolders, tags and search</li><li><b>Load all chats</b> fetches your full history, not just the sidebar</li><li>Filter by date: last 7 or 30 days, or older than 1, 3, 6 or 12 months</li><li>Select all matching chats, then move, tag, export, archive or delete</li><li>Auto-sort files chats into folders by keywords in their titles</li></ul></div>
+            <div class="fx-box"><h2>What it does</h2><ul><li>Folders with subfolders, colours and pinning, plus tags and search</li><li>Drag chats (or a whole selection) onto a folder to move them</li><li><b>Load all chats</b> fetches your full history, not just the sidebar</li><li>Filter by date: last 7 or 30 days, or older than 1, 3, 6 or 12 months</li><li>Select all matching chats, then move, tag, export, archive or delete</li><li>Auto-sort files chats into folders by keywords in their titles</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Chats</b></li><li>Create folders and click <b>Load all chats</b></li><li>Search or filter, tick chats (or <b>Select all</b>), pick an action</li></ol></div>
           </div>
           <div class="feature-hero-cta">
@@ -275,6 +293,40 @@
           <div class="fx-cols">
             <div class="fx-box"><h2>What it does</h2><ul><li>Type // or press Alt+Shift+P to open the picker</li><li>Fill-in blanks such as {{topic}} or {{class:9}} with defaults</li><li>Starter prompts: explain simply, explain in Malayalam, chapter to notes, model exam answer, lesson plan, worksheet and more</li><li>Categories, search, import and export</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Type <code>//</code> in ChatGPT's message box</li><li>Search and press Enter</li><li>Fill in the blanks and insert</li></ol></div>
+          </div>
+          <div class="feature-hero-cta">
+            <a class="button button-primary button-lg" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <button type="button" class="md-next" data-feature="queue">Next: Prompt queue & chains <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="md-panel" data-panel="queue" data-title="Prompt queue &amp; chains" id="panel-queue">
+          <div class="md-panel-intro">
+            <p class="eyebrow">Prompt queue & chains</p>
+            <h1>Line up prompts and let them run</h1>
+            <p class="lead">Add a list of prompts and each one is sent when ChatGPT finishes the last answer. Save multi-step prompts as chains and run them in one click.</p>
+          </div>
+          <p class="fx-why"><strong>The problem.</strong> Asking ChatGPT a series of questions means waiting for each answer before typing the next. Multi-step work — outline, draft, check — is the same routine every time.</p>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="queue" data-poster="/assets/show-prompts.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-prompts.webp" width="2360" height="1800" loading="lazy" alt="The prompt picker open over a chat"></figure></noscript>
+          <div class="fx-cols">
+            <div class="fx-box"><h2>What it does</h2><ul><li>A queue: type several prompts, one per line, and press Start</li><li>Each prompt sends only when the previous answer is complete</li><li>Chains: a saved prompt with steps separated by <code>---</code>, run in one click</li><li>Fill-in blanks are asked once for the whole chain</li><li>Your pinned rules still apply to every queued message</li><li>Starts with an "Essay builder" chain: outline → introduction → paragraphs → conclusion</li></ul></div>
+            <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Prompts</b></li><li>Type prompts into <b>Prompt queue</b> and click <b>Start</b></li><li>Or click <b>Run chain</b> on a chain prompt</li></ol></div>
+          </div>
+          <div class="feature-hero-cta">
+            <a class="button button-primary button-lg" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
+            <button type="button" class="md-next" data-feature="highlights">Next: Highlights & search <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="md-panel" data-panel="highlights" data-title="Highlights &amp; search" id="panel-highlights">
+          <div class="md-panel-intro">
+            <p class="eyebrow">Highlights & search</p>
+            <h1>Highlight what matters, and find it again</h1>
+            <p class="lead">Select text in any answer to highlight it in a colour, with a note. Search inside every chat you have opened, not just the titles.</p>
+          </div>
+          <p class="fx-why"><strong>The problem.</strong> ChatGPT's search only gets you to a chat, not to the answer you remember. There is no way to mark the parts of an answer that matter.</p>
+          <section class="feature-demo-section md-demo"><div class="pg" data-scene="highlights" data-poster="/assets/show-chats.webp"></div></section><noscript><figure class="fx-shot"><img src="/assets/show-chats.webp" width="1360" height="1440" loading="lazy" alt="Chats tab with search and filters"></figure></noscript>
+          <div class="fx-cols">
+            <div class="fx-box"><h2>What it does</h2><ul><li>Four highlight colours, plus notes on any highlight</li><li>Highlights come back every time you open the chat</li><li>All of a chat's highlights listed under Tools, one click to jump</li><li><b>Search inside messages</b> across your saved chat copies</li><li>Click a result to open the chat at that exact message</li></ul></div>
+            <div class="fx-box"><h2>How to use it</h2><ol><li>Select text in a message and pick a colour</li><li>Open the panel → <b>Chats</b> → tick <b>Search inside messages</b></li><li>Type a word and click a result</li></ol></div>
           </div>
           <div class="feature-hero-cta">
             <a class="button button-primary button-lg" data-store href="/#install"><svg class="chrome-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.53 5.5H12a5.5 5.5 0 0 0-4.76 2.75L3.47 4.5A11 11 0 0 1 12 1Z" fill="#EA4335"/><path d="M21.53 6.5A11 11 0 0 1 12 23l4.76-8.25A5.5 5.5 0 0 0 16.76 9.25 5.5 5.5 0 0 0 12 6.5h9.53Z" fill="#FBBC04"/><path d="M12 23A11 11 0 0 1 3.47 4.5l4.77 8.25A5.5 5.5 0 0 0 16.76 14.75L12 23Z" fill="#34A853"/><circle cx="12" cy="12" r="4.4" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Add to Chrome — free</a>
@@ -319,12 +371,12 @@
           <div class="md-panel-intro">
             <p class="eyebrow">Everyday tools</p>
             <h1>The small things that add up</h1>
-            <p class="lead">Bookmark important questions, keep private notes for each chat, see how close you are to your limits, and stop sending half-written messages.</p>
+            <p class="lead">Recall past prompts with ↑, see when messages were sent, widen the chat, clean up old chats automatically, and send text from any website to ChatGPT.</p>
           </div>
-          <p class="fx-why"><strong>The problem.</strong> Users hit message limits without warning, lose track of key moments in long chats, and accidentally send messages by pressing Enter.</p>
+          <p class="fx-why"><strong>The problem.</strong> Retyping a prompt you just sent, cramped answers, a sidebar full of chats from last year, and copy-pasting from other websites all add friction every day.</p>
           <section class="feature-demo-section md-demo"><div class="pg" data-scene="tools" data-poster="/assets/show-recover.webp"></div></section>
           <div class="fx-cols">
-            <div class="fx-box"><h2>What it does</h2><ul><li>Bookmarks across all chats</li><li>Private notes for each chat</li><li>A usage counter per model (last 3 hours, today, 7 days) with a warning at your own limit</li><li>Optional: Enter adds a new line, Ctrl/⌘+Enter sends</li><li>Back up and restore your folders, rules and prompts</li></ul></div>
+            <div class="fx-box"><h2>What it does</h2><ul><li><b>↑ / ↓</b> in an empty message box brings back prompts you sent before</li><li><b>Timestamps</b> on every message</li><li><b>Chat width</b>: default, wide or full</li><li><b>Automatic clean-up</b>: archive or delete chats older than a month, 3 months, 6 months or a year — chats in folders, tagged or bookmarked are never touched</li><li><b>Right-click prompts</b>: select text on any website → right-click → 100xChatGPT</li><li>Bookmarks, private notes per chat, a usage counter with a weekly warning, and Enter-for-new-line</li></ul></div>
             <div class="fx-box"><h2>How to use it</h2><ol><li>Open the panel → <b>Tools</b></li><li>Star a question to bookmark it</li><li>Set your limit under <b>Usage</b>, and the Enter key under <b>Settings</b></li></ol></div>
           </div>
           <div class="feature-hero-cta">

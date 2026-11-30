@@ -45,6 +45,8 @@
   }
 
   function beforeSend(text) {
+    hist.i = -1;
+    hist.shown = null;
     EPG.usage.record();
     EPG.safety.markSent(text);
   }
@@ -116,6 +118,28 @@
     }
   }, true);
 
+  // ↑/↓ in an empty message box cycles through the prompts you sent before.
+  const hist = { i: -1, shown: null };
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  document.addEventListener('keydown', (e) => {
+    if (!EPG.settings.arrowHistory || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || !inComposer(e.target)) return;
+    const text = dom.composerText();
+    const browsing = hist.i >= 0 && norm(text) === norm(hist.shown);
+    if (!browsing && (text.trim() || e.key === 'ArrowDown')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    EPG.store.get('sentPrompts').then((list) => {
+      if (!list.length) return;
+      let i = hist.i + (e.key === 'ArrowUp' ? 1 : -1);
+      if (i >= list.length) i = list.length - 1;
+      EPG.injecting = true;
+      if (i < 0) { hist.i = -1; hist.shown = null; dom.setComposer(''); }
+      else { hist.i = i; hist.shown = list[i].text; dom.setComposer(list[i].text); }
+      setTimeout(() => { EPG.injecting = false; }, 50);
+    });
+  }, true);
+
   // Save drafts as you type.
   document.addEventListener('input', (e) => {
     if (inComposer(e.target)) EPG.safety.onInput();
@@ -148,7 +172,12 @@
     await EPG.store.set('pendingCompose', null);
     await EPG.sleep(300);
     dom.setComposer(p.text);
-    EPG.toast('Your previous chat is in the message box. Review it, then press Enter.', 'good');
+    if (p.send) {
+      await EPG.sleep(300);
+      await dom.send();
+      return;
+    }
+    EPG.toast(p.from === 'menu' ? 'Your selection is in the message box. Press Enter to send.' : 'Your previous chat is in the message box. Review it, then press Enter.', 'good');
   }
 
   EPG.composer = { fillPending, transform };

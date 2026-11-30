@@ -18,6 +18,12 @@
       msgBar: true,          // "Copy for Word / Docs" when hovering an answer
       captureOn: true,       // keep a local copy of chats as you read them
       rulesEvery: 1,         // add pinned rules to every Nth message (0 = first message only)
+      arrowHistory: true,    // ↑/↓ in an empty message box cycles through past prompts
+      timestamps: true,      // show when each message was sent
+      highlightBar: true,    // colour bar when selecting text in a message
+      chatWidth: 'default',  // 'default' | 'wide' | 'full'
+      autoClean: { action: 'off', days: 90 }, // archive/delete old chats automatically
+      ctxSendNow: false,     // right-click prompts send straight away
       showLauncher: true
     },
     rules: { global: { text: '', on: true }, folders: {}, chats: {} },
@@ -27,7 +33,9 @@
     usage: [],          // [{t, m}] one entry per message sent
     bookmarks: {},      // {chatId: {title, items: [{id, text}]}}
     notes: {},          // {chatId: text}
-    pendingCompose: null // {text, t} text to put in the next new chat
+    pendingCompose: null, // {text, t, send} text to put in the next new chat
+    highlights: {},     // {chatId: [{id, msgId, text, color, note, t, title}]}
+    autoCleanLast: 0
   };
   EPG.DEFAULTS = DEFAULTS;
 

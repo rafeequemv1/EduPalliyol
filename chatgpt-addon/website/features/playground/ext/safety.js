@@ -116,7 +116,7 @@
       const byId = new Map(cap.items.map((x) => [x.id, x]));
       for (const u of updates) {
         if (byId.has(u.id)) Object.assign(byId.get(u.id), u);
-        else { cap.items.push(u); byId.set(u.id, u); }
+        else { u.t0 = now; cap.items.push(u); byId.set(u.id, u); } // t0: when first seen
       }
       cap.items = cap.items.slice(-MAX_MSGS);
       await store.set(capKey(cid), cap);
@@ -170,12 +170,36 @@
     known.clear();
   }
 
+  // Full-text search across the saved copies, newest chats first.
+  async function search(query, limit) {
+    const q = query.toLowerCase();
+    const ix = await store.get('capIndex');
+    const hits = [];
+    for (const id of Object.keys(ix).sort((a, b) => ix[b].t - ix[a].t)) {
+      const cap = await loadCapture(id);
+      if (!cap) continue;
+      for (const it of cap.items) {
+        // Plain text for matching and snippets: drop Markdown symbols.
+        const md = (it.md || '').replace(/\$\$?|[*_`#>|]+|\[([^\]]*)\]\([^)]*\)/g, (m, link) => link || ' ').replace(/\s+/g, ' ');
+        const i = md.toLowerCase().indexOf(q);
+        if (i < 0) continue;
+        const a = Math.max(0, i - 60);
+        hits.push({
+          chatId: id, title: cap.title, msgId: it.id, role: it.role,
+          before: (a > 0 ? '…' : '') + md.slice(a, i), match: md.slice(i, i + q.length), after: md.slice(i + q.length, i + q.length + 90) + '…'
+        });
+        if (hits.length >= (limit || 50)) return hits;
+      }
+    }
+    return hits;
+  }
+
   function start() {
     setInterval(captureTick, 2500);
   }
 
   EPG.safety = {
     onInput, markSent, offerDraft, flush,
-    captureTick, loadCapture, captureToMarkdown, missingHere, deleteCapture, clearCaptures, start
+    captureTick, loadCapture, search, captureToMarkdown, missingHere, deleteCapture, clearCaptures, start
   };
 })();

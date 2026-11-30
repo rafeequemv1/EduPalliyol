@@ -30,3 +30,26 @@ html.epg-speed article[data-testid^="conversation-turn"] {
 @media print {
   #epg-host { display: none !important; }
 }
+
+/* Highlights (CSS Custom Highlight API: nothing is added to the page) */
+::highlight(epg-yellow) { background-color: rgba(250, 204, 21, 0.45); }
+::highlight(epg-green) { background-color: rgba(16, 185, 129, 0.32); }
+::highlight(epg-blue) { background-color: rgba(59, 130, 246, 0.3); }
+::highlight(epg-pink) { background-color: rgba(236, 72, 153, 0.3); }
+
+/* Timestamps: a data attribute on each message, shown by CSS */
+html.epg-times [data-epg-time] { position: relative; }
+html.epg-times [data-epg-time]::before {
+  color: #8f8f8f; content: attr(data-epg-time); font-size: 11px; font-weight: 400; line-height: 1;
+  pointer-events: none; position: absolute; top: -13px; white-space: nowrap;
+}
+html.epg-times [data-message-author-role="user"][data-epg-time]::before { right: 6px; }
+html.epg-times [data-message-author-role="assistant"][data-epg-time]::before { left: 0; }
+
+/* Chat width */
+html.epg-w-wide { --thread-content-max-width: 60rem !important; }
+html.epg-w-full { --thread-content-max-width: calc(100% - 3rem) !important; }
+html.epg-w-wide main [class*="max-w-3xl"], html.epg-w-wide main [class*="max-w-[48rem]"], html.epg-w-wide main [class*="max-w-(--thread-content-max-width)"],
+html.epg-w-wide main [class*="max-w-[var(--thread-content-max-width)]"] { max-width: 60rem !important; }
+html.epg-w-full main [class*="max-w-3xl"], html.epg-w-full main [class*="max-w-[48rem]"], html.epg-w-full main [class*="max-w-(--thread-content-max-width)"],
+html.epg-w-full main [class*="max-w-[var(--thread-content-max-width)]"] { max-width: calc(100% - 3rem) !important; }

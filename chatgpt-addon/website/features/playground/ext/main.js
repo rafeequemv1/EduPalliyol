@@ -35,20 +35,31 @@
     scrollPending();
     EPG.rules.refresh();
     setTimeout(() => EPG.safety.offerDraft(), 1500);
-    setTimeout(() => { EPG.applyCollapse(); EPG.panel.refreshIfIdle(); }, 800);
+    setTimeout(() => { EPG.applyCollapse(); EPG.panel.refreshIfIdle(); EPG.marks.apply(); EPG.marks.stamp(); }, 800);
+  }
+
+  function applyWidth() {
+    const w = EPG.settings.chatWidth || 'default';
+    const html = document.documentElement;
+    html.classList.toggle('epg-w-wide', w === 'wide');
+    html.classList.toggle('epg-w-full', w === 'full');
   }
 
   async function init() {
     await EPG.loadSettings();
     EPG.panel.mount();
     document.documentElement.classList.toggle('epg-speed', !!EPG.settings.speedMode);
+    applyWidth();
 
     EPG.store.onChange((ch) => {
       if (ch.settings) {
         EPG.settings = { ...EPG.DEFAULTS.settings, ...(ch.settings.newValue || {}) };
         document.documentElement.classList.toggle('epg-speed', !!EPG.settings.speedMode);
+        applyWidth();
         EPG.panel.applyLauncher();
+        EPG.marks.stamp();
       }
+      if (ch.highlights) { EPG.marks.apply(); EPG.panel.refreshIfIdle(['tools']); }
       if (ch.folders || ch.chatMeta) EPG.panel.refreshIfIdle(['chats']);
       if (ch.rules || ch.folders || ch.chatMeta) EPG.rules.refresh();
       if (ch.prompts) EPG.panel.refreshIfIdle(['prompts']);
@@ -66,6 +77,8 @@
     // New messages: keep "show last N" applied and the navigator fresh.
     const onMutate = EPG.debounce(() => {
       if (EPG.settings.collapseKeep) EPG.applyCollapse();
+      EPG.marks.apply();
+      EPG.marks.stamp();
       if (!dom.isGenerating()) EPG.panel.refreshIfIdle(['tools']);
     }, 900);
     new MutationObserver((muts) => {
@@ -83,6 +96,7 @@
     });
 
     EPG.safety.start();
+    EPG.clean.maybeRun();
     onRoute();
   }
 

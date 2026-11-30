@@ -20,7 +20,15 @@ bookmarks, drafts, saved chat copies) stays in your browser.
 | Long prompts and answers lost to "network error", refreshes or vanished messages | **Never lose your work**: the message box autosaves as you type (restore after a reload), recent sent messages can be resent, and every chat you open is saved locally while answers stream. It warns when saved messages are no longer on the page | Tools → Recover |
 | ChatGPT forgets your instructions in long chats | **Pinned rules** for every chat, a folder or one chat, added to your messages automatically (every message, every Nth, or first only), with a "Rules on" indicator and a "check last answer against rules" button | Rules tab |
 | Pasting into Word / Google Docs breaks bold, tables and equations | Hover any answer → **Copy for Word** or **Copy for Docs** with formatting intact (equations editable in Word, LaTeX in Docs); also for whole chats | Any answer, Export tab |
-| Hundreds of chats in one long list | Folders with subfolders, tags, search, keyword auto-sort | Chats tab |
+| Hundreds of chats in one long list | Folders with subfolders, colours and pinning; drag chats onto folders; tags; keyword auto-sort | Chats tab |
+| Search only finds chat titles | **Search inside messages** across the saved copies of your chats; click a result to jump to that message | Chats tab |
+| Waiting to type the next question | **Prompt queue**: line up prompts, each sends when the last answer finishes. **Chains**: saved multi-step prompts (steps separated by `---`) run in one click | Prompts tab |
+| Retyping what you just sent | **↑ / ↓** in an empty message box cycles through your past prompts | Message box |
+| No way to mark important parts | **Highlights** in four colours with notes, drawn with the CSS Highlight API (nothing added to ChatGPT's page), listed in Tools | Select text |
+| Not knowing when something was said | **Timestamps** on every message, from ChatGPT's own data | Every chat |
+| Cramped answers | **Chat width**: default, wide or full | Tools → Settings |
+| A sidebar full of old chats | **Automatic clean-up**: archive or delete chats older than 1, 3, 6 or 12 months, at most once a day; chats in a folder, tagged or bookmarked are never touched | Tools |
+| Copy-pasting from other websites | **Right-click prompts**: select text anywhere → right-click → 100xChatGPT → a built-in or saved prompt | Any website |
 | No bulk actions | Select many chats (or **select all** search results, filter **by date** such as "older than 6 months") → move, tag, export, archive or delete | Chats tab |
 | Sidebar only shows recent chats | **Load all chats** fetches your whole history | Chats tab |
 | Exporting is all-or-nothing by email | Export one chat (or chosen messages) to Markdown, PDF, Word, text or JSON; export many chats into one file | Export tab, Chats tab |
@@ -70,10 +78,14 @@ src/content/study.js       flashcard parsing/export, source checking, study prom
 src/content/rules.js       pinned rules (global, folder, chat)
 src/content/safety.js      draft autosave, sent-message history, local chat copies
 src/content/usage.js       message counter
-src/content/composer.js    Enter behaviour, adding notes-only text and rules on send, // trigger, carry-over
+src/content/composer.js    Enter behaviour, ↑/↓ history, adding notes-only text and rules on send, // trigger, carry-over
+src/content/queue.js       prompt queue and chains
+src/content/marks.js       highlights (CSS Highlight API) and timestamps
+src/content/clean.js       automatic clean-up of old chats
 src/content/panel.js       the side panel UI (shadow DOM)
 src/content/main.js        start-up, navigation and new-message handling
 tests/e2e.js               end-to-end test with a mock ChatGPT page
+tests/e2e-more.js          tests for the queue, chains, history, search, highlights, timestamps, folders, width, clean-up, right-click
 STORE_LISTING.md           draft Chrome Web Store listing and privacy answers
 website/                   landing page, features page and privacy policy (see website/README.md)
 tests/make-screenshots.js  regenerates the website screenshots from the real extension

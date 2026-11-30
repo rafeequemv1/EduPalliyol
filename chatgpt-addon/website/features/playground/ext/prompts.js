@@ -26,6 +26,8 @@
       'Make a day-by-day study plan for {{subject}}. My exam is in {{days}} days and I can study {{hours}} hours a day. Include revision days and short practice tests. Show it as a table.'),
     P('Find real sources', 'Research',
       'List 5 reliable sources about {{topic}} that really exist. For each give author, year, title, where it was published and a DOI or URL. If you are not sure a source exists, say so instead of guessing.'),
+    Object.assign(P('Essay builder', 'Write',
+      'Give me a clear outline for an essay on {{topic}} for Class {{class}}: introduction, three main points and a conclusion.\n---\nNow write the introduction, in about 80 words.\n---\nWrite the three main paragraphs, one for each point, with an example in each.\n---\nWrite a short conclusion, then list 3 things I should check before submitting.'), { chain: true }),
     P('Lesson plan', 'Teach',
       'Create a {{minutes}}-minute lesson plan on {{topic}} for Class {{class}}. Include learning objectives, a starter activity, main teaching, a group activity, a quick check for understanding and homework.'),
     P('Worksheet', 'Teach',
@@ -55,6 +57,10 @@
         if (!seen.has(name)) { seen.add(name); out.push({ name, def: (m[2] || '').trim() }); }
       }
       return out;
+    },
+    // Parts of a chain: separated by lines containing only ---
+    steps(body) {
+      return body.split(/^\s*---\s*$/m).map((x) => x.trim()).filter(Boolean);
     },
     fill(body, values) {
       return body.replace(VAR_RE, (_, name) => values[name.trim()] ?? '');

@@ -2,35 +2,59 @@
   "manifest_version": 3,
   "name": "100xChatGPT",
   "short_name": "100xChatGPT",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Never lose a prompt or answer, pin rules ChatGPT won't forget, bulk-clean chats, copy into Word/Docs, and study tools.",
-  "permissions": ["storage", "unlimitedStorage"],
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "contextMenus"
+  ],
   "host_permissions": [
     "https://chatgpt.com/*",
     "https://chat.openai.com/*",
     "https://api.crossref.org/*",
     "https://doi.org/*"
   ],
-  "background": { "service_worker": "src/background.js" },
+  "background": {
+    "service_worker": "src/background.js"
+  },
   "action": {
     "default_title": "100xChatGPT",
-    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
   },
-  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "commands": {
     "toggle-panel": {
-      "suggested_key": { "default": "Alt+Shift+G" },
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
       "description": "Open or close the companion panel"
     },
     "prompt-palette": {
-      "suggested_key": { "default": "Alt+Shift+P" },
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
       "description": "Open the prompt library"
     }
   },
   "content_scripts": [
     {
-      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
-      "css": ["src/content/page.css"],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "css": [
+        "src/content/page.css"
+      ],
       "js": [
         "src/content/core.js",
         "src/content/dom.js",
@@ -41,6 +65,9 @@
         "src/content/rules.js",
         "src/content/safety.js",
         "src/content/usage.js",
+        "src/content/queue.js",
+        "src/content/marks.js",
+        "src/content/clean.js",
         "src/content/composer.js",
         "src/content/panel.js",
         "src/content/main.js"

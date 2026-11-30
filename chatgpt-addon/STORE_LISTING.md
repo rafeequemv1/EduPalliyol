@@ -28,9 +28,22 @@ COPY THAT WORKS
 • Equations paste into Word as real, editable equations.
 • Export chats to Markdown, PDF, Word, text or JSON, whole or just the messages you pick.
 
+WORK FASTER
+• Prompt queue: line up questions and each one sends when the last answer is done.
+• Chains: save multi-step prompts (outline → draft → check) and run them in one click.
+• Press ↑ in the message box to bring back what you sent before.
+• Right-click any text on any website and send it to ChatGPT with a saved prompt.
+
+FIND AND MARK WHAT MATTERS
+• Highlight answers in four colours, with notes.
+• Search inside every chat you have opened, and jump straight to the message.
+• Timestamps on every message, and a wider chat column if you like.
+
 CLEAN UP HUNDREDS OF CHATS
 • Folders, subfolders, tags and search across your whole history.
 • Select all results, filter by date ("older than 6 months"), then archive, delete, move or export in one go.
+• Folder colours, pinned folders, and drag-and-drop.
+• Automatic clean-up: archive old chats on a schedule. Chats in folders, tagged or bookmarked are never touched.
 
 FOR STUDENTS AND TEACHERS
 • Check sources: every reference and DOI is looked up in Crossref, and made-up ones are flagged.
@@ -55,5 +68,5 @@ Not affiliated with or endorsed by OpenAI.
 - Remote calls: chatgpt.com (your existing session, the same requests the site makes) for listing, archiving,
   deleting and exporting chats; api.crossref.org and doi.org receive only reference text or DOIs when you click
   "Check sources".
-- Permissions: `storage` and `unlimitedStorage` (local saving), host access to chatgpt.com, chat.openai.com,
+- Permissions: `storage` and `unlimitedStorage` (local saving), `contextMenus` (the right-click prompts), host access to chatgpt.com, chat.openai.com,
   api.crossref.org and doi.org.

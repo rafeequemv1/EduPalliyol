@@ -42,10 +42,12 @@ ICONS = {
   'export': '<path d="M12 3v12m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   'longchats': '<path d="M13 2 4 14h7l-1 8 9-12h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   'tools': '<path d="M4 19h16M6 16V9M11 16V4M16 16v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  'queue': '<path d="M4 6h11M4 12h11M4 18h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 15l4 3-4 3z" fill="currentColor"/>',
+  'highlights': '<path d="M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m14.5 4.5 4 4L10 17H6v-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 }
 ICON_CLASS = {'overview': 'md-icon-overview', 'recover': 'md-icon-manage', 'rules': 'md-icon-prompts', 'copy': 'md-icon-chatexport',
               'chats': 'md-icon-hub', 'study': 'md-icon-studio', 'prompts': 'md-icon-prompts', 'export': 'md-icon-chatexport',
-              'longchats': 'md-icon-ribbon', 'tools': 'md-icon-drive'}
+              'longchats': 'md-icon-ribbon', 'tools': 'md-icon-drive', 'queue': 'md-icon-prompts', 'highlights': 'md-icon-highlights'}
 def icon(k): return f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">{ICONS[k]}</svg>'
 
 F = [
@@ -75,7 +77,7 @@ F = [
        lead='Sort your whole history into folders and tags, then archive, delete, move or export many chats at once.',
        why='Bulk delete is among the most requested ChatGPT features: we found more than ten separate threads asking for it on OpenAI\'s own forum, all asking for the same thing — search, select many, delete or archive.',
        shots=[('show-chats.webp', 1360, 1440, 'Chats filtered to older than 6 months, three selected, with a bulk action bar')],
-       does=['Folders with subfolders, tags and search', '<b>Load all chats</b> fetches your full history, not just the sidebar', 'Filter by date: last 7 or 30 days, or older than 1, 3, 6 or 12 months', 'Select all matching chats, then move, tag, export, archive or delete', 'Auto-sort files chats into folders by keywords in their titles'],
+       does=['Folders with subfolders, colours and pinning, plus tags and search', 'Drag chats (or a whole selection) onto a folder to move them', '<b>Load all chats</b> fetches your full history, not just the sidebar', 'Filter by date: last 7 or 30 days, or older than 1, 3, 6 or 12 months', 'Select all matching chats, then move, tag, export, archive or delete', 'Auto-sort files chats into folders by keywords in their titles'],
        how=['Open the panel → <b>Chats</b>', 'Create folders and click <b>Load all chats</b>', 'Search or filter, tick chats (or <b>Select all</b>), pick an action']),
   dict(id='study', name='Study tools', short='Source checks, notes-only, flashcards, quizzes.',
        h1='Study with ChatGPT, without the made-up facts',
@@ -91,6 +93,20 @@ F = [
        shots=[('show-prompts.webp', 2360, 1800, 'The prompt picker open after typing two slashes')],
        does=['Type // or press Alt+Shift+P to open the picker', 'Fill-in blanks such as {{topic}} or {{class:9}} with defaults', 'Starter prompts: explain simply, explain in Malayalam, chapter to notes, model exam answer, lesson plan, worksheet and more', 'Categories, search, import and export'],
        how=['Type <code>//</code> in ChatGPT\'s message box', 'Search and press Enter', 'Fill in the blanks and insert']),
+  dict(id='queue', name='Prompt queue & chains', short='Line up prompts; run multi-step chains.',
+       h1='Line up prompts and let them run',
+       lead='Add a list of prompts and each one is sent when ChatGPT finishes the last answer. Save multi-step prompts as chains and run them in one click.',
+       why='Asking ChatGPT a series of questions means waiting for each answer before typing the next. Multi-step work — outline, draft, check — is the same routine every time.',
+       shots=[('show-prompts.webp', 2360, 1800, 'The prompt picker open over a chat')],
+       does=['A queue: type several prompts, one per line, and press Start', 'Each prompt sends only when the previous answer is complete', 'Chains: a saved prompt with steps separated by <code>---</code>, run in one click', 'Fill-in blanks are asked once for the whole chain', 'Your pinned rules still apply to every queued message', 'Starts with an "Essay builder" chain: outline → introduction → paragraphs → conclusion'],
+       how=['Open the panel → <b>Prompts</b>', 'Type prompts into <b>Prompt queue</b> and click <b>Start</b>', 'Or click <b>Run chain</b> on a chain prompt']),
+  dict(id='highlights', name='Highlights & search', short='Colour highlights, notes, search inside chats.',
+       h1='Highlight what matters, and find it again',
+       lead='Select text in any answer to highlight it in a colour, with a note. Search inside every chat you have opened, not just the titles.',
+       why='ChatGPT\'s search only gets you to a chat, not to the answer you remember. There is no way to mark the parts of an answer that matter.',
+       shots=[('show-chats.webp', 1360, 1440, 'Chats tab with search and filters')],
+       does=['Four highlight colours, plus notes on any highlight', 'Highlights come back every time you open the chat', 'All of a chat\'s highlights listed under Tools, one click to jump', '<b>Search inside messages</b> across your saved chat copies', 'Click a result to open the chat at that exact message'],
+       how=['Select text in a message and pick a colour', 'Open the panel → <b>Chats</b> → tick <b>Search inside messages</b>', 'Type a word and click a result']),
   dict(id='export', name='Export', short='Markdown, PDF, Word, text, JSON.',
        h1='Export a chat, or just the parts you need',
        lead='Download any chat as Markdown, PDF, Word, text or JSON — the whole conversation, only the answers, or the messages you pick.',
@@ -107,10 +123,10 @@ F = [
        how=['Open the panel → <b>Tools</b>', 'Turn on <b>Speed mode</b>, or click a question to jump', 'Use <b>Quick carry-over</b> to start fresh']),
   dict(id='tools', name='Everyday tools', short='Bookmarks, notes, usage, Enter key.',
        h1='The small things that add up',
-       lead='Bookmark important questions, keep private notes for each chat, see how close you are to your limits, and stop sending half-written messages.',
-       why='Users hit message limits without warning, lose track of key moments in long chats, and accidentally send messages by pressing Enter.',
+       lead='Recall past prompts with ↑, see when messages were sent, widen the chat, clean up old chats automatically, and send text from any website to ChatGPT.',
+       why='Retyping a prompt you just sent, cramped answers, a sidebar full of chats from last year, and copy-pasting from other websites all add friction every day.',
        shots=[],
-       does=['Bookmarks across all chats', 'Private notes for each chat', 'A usage counter per model (last 3 hours, today, 7 days) with a warning at your own limit', 'Optional: Enter adds a new line, Ctrl/⌘+Enter sends', 'Back up and restore your folders, rules and prompts'],
+       does=['<b>↑ / ↓</b> in an empty message box brings back prompts you sent before', '<b>Timestamps</b> on every message', '<b>Chat width</b>: default, wide or full', '<b>Automatic clean-up</b>: archive or delete chats older than a month, 3 months, 6 months or a year — chats in folders, tagged or bookmarked are never touched', '<b>Right-click prompts</b>: select text on any website → right-click → 100xChatGPT', 'Bookmarks, private notes per chat, a usage counter with a weekly warning, and Enter-for-new-line'],
        how=['Open the panel → <b>Tools</b>', 'Star a question to bookmark it', 'Set your limit under <b>Usage</b>, and the Enter key under <b>Settings</b>']),
 ]
 
@@ -235,7 +251,7 @@ privacy = head('Privacy policy — 100xChatGPT',
         <tr><td>Pinned rules and saved prompts</td><td>To add them to your messages when you choose</td></tr>
         <tr><td>Unsent drafts and your last 50 sent prompts</td><td>So you can restore or resend them</td></tr>
         <tr><td>Copies of chats you open (up to 200)</td><td>So answers lost to errors or outages can be recovered. Can be turned off and deleted under Tools → Recover.</td></tr>
-        <tr><td>Notes, bookmarks, usage counts and settings</td><td>For those features</td></tr>
+        <tr><td>Notes, bookmarks, highlights, usage counts and settings</td><td>For those features</td></tr>
       </table>
       <p>Uninstalling the extension deletes all of it. You can also delete it any time under Tools → Settings → Reset.</p>
 
@@ -249,6 +265,7 @@ privacy = head('Privacy policy — 100xChatGPT',
       <h2>Permissions</h2>
       <ul>
         <li><strong>Storage and unlimited storage</strong> — to save the data above on your computer.</li>
+        <li><strong>Context menus</strong> — for the right-click prompts. Only the text you select and the page address go into the new ChatGPT message, and only when you click one.</li>
         <li><strong>Access to chatgpt.com and chat.openai.com</strong> — to show the panel and read the chat you are viewing.</li>
         <li><strong>Access to api.crossref.org and doi.org</strong> — for source checks.</li>
       </ul>
