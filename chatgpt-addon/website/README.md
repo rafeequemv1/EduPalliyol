@@ -18,6 +18,7 @@ Plain static HTML, no build step. Hosted on Vercel, `vercel.json` turns on clean
 | `site-extra.css` | The few styles the template doesn't have |
 | `theme-chatgpt.css` | ChatGPT-style colours, type and buttons (loaded last) |
 | `assets/` | Logo, favicon, OG image, product screenshots |
+| `features/demo.js`, `features/demo.css` | Animated demos on the features page (one scripted scene per feature) |
 | `tools/build_features.py` | Builds the features and privacy pages, copying the header and footer from `index.html` |
 
 ## Common changes
@@ -28,5 +29,9 @@ Plain static HTML, no build step. Hosted on Vercel, `vercel.json` turns on clean
 - **Edit features page text:** edit the `F` list in `tools/build_features.py`, then run
   `python3 chatgpt-addon/website/tools/build_features.py`.
 - **Change the header or footer:** edit `index.html`, then run the build script so the other pages match.
+- **Edit a demo:** each feature's scene is in the `SCENES` object in `features/demo.js`: a `setup` that draws the
+  starting screen, then `steps` of `[caption, async function (a) { … }]` using helpers such as `a.click`, `a.type`,
+  `a.stream`, `a.toast` and `a.overlay`. Demos only run while on screen, loop, restart when you switch features,
+  and wait for Play when the visitor prefers reduced motion. Screenshots remain as a fallback without JavaScript.
 - **Refresh screenshots:** run `node chatgpt-addon/tests/make-screenshots.js`. It drives the real extension on
   `tests/marketing-mock.html` and writes WebP files to `assets/`.
