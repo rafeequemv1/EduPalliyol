@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photosynthesis basics - ChatGPT</title>
+<style>
+  body{font-family:sans-serif;margin:0;display:flex}
+  nav{width:240px;background:#f4f4f4;height:100vh;overflow:auto;padding:8px}
+  nav a{display:block;padding:6px;color:#222;text-decoration:none}
+  main{flex:1;height:100vh;overflow:auto;padding:16px 300px 160px 16px}
+  article{margin:12px 0;padding:8px;border:1px solid #eee}
+  #composer{position:fixed;bottom:0;left:260px;right:0;padding:12px;background:#fff;border-top:1px solid #ddd;display:flex;gap:8px}
+  #prompt-textarea{flex:1;min-height:40px;border:1px solid #aaa;padding:8px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" data-testid="create-new-chat-button">New chat</a>
+  <a href="/c/aaa-111">Photosynthesis basics</a>
+  <a href="/c/bbb-222">Physics: Newton's laws</a>
+  <a href="/c/ccc-333">Malayalam essay help</a>
+</nav>
+<main id="thread">
+  <article data-testid="conversation-turn-1">
+    <div data-message-author-role="user" data-message-id="u1"><div class="whitespace-pre-wrap">Explain photosynthesis for class 9</div></div>
+  </article>
+  <article data-testid="conversation-turn-2">
+    <div data-message-author-role="assistant" data-message-id="a1"><div class="markdown">
+      <h2>Photosynthesis</h2>
+      <p>Plants make <strong>glucose</strong> using light. The equation is
+        <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>C</mi><msub><mi>O</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">6CO_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">6CO2</span></span>
+        plus water.</p>
+      <ul><li>Happens in <em>chloroplasts</em></li><li>Needs sunlight<ul><li>and chlorophyll</li></ul></li></ul>
+      <pre><div>python<button>Copy code</button></div><div><code class="language-python">print("hi")
+x = 1</code></div></pre>
+      <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Chlorophyll</td><td>Green pigment</td></tr><tr><td>Stomata</td><td>Leaf pores</td></tr></tbody></table>
+      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">E = h\nu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">E=hν</span></span></span>
+    </div></div>
+  </article>
+  <article data-testid="conversation-turn-3">
+    <div data-message-author-role="user" data-message-id="u2"><div class="whitespace-pre-wrap">Give sources</div></div>
+  </article>
+  <article data-testid="conversation-turn-4">
+    <div data-message-author-role="assistant" data-message-id="a2"><div class="markdown">
+      <ol>
+        <li>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. <em>Nature</em>, 521(7553), 436–444. https://doi.org/10.1038/nature14539</li>
+        <li>Smith, J. (2021). A completely made up study of quantum photosynthesis in purple teapots. <em>Journal of Imaginary Botany</em>, 12, 1–9.</li>
+        <li>Fake DOI paper (2020). https://doi.org/10.9999/definitely.not.real.12345</li>
+      </ol>
+    </div></div>
+  </article>
+</main>
+<div id="composer">
+  <div id="prompt-textarea" contenteditable="true"></div>
+  <button data-testid="send-button" aria-label="Send prompt" id="send">Send</button>
+</div>
+<script>
+  // Fake ChatGPT behaviour: Enter sends (Shift+Enter is a newline), Send button sends.
+  let n = 10;
+  const box = document.getElementById('prompt-textarea');
+  window.sent = [];
+  function send() {
+    const text = box.innerText.trim();
+    if (!text) return;
+    window.sent.push(text);
+    const t = document.getElementById('thread');
+    const u = document.createElement('article');
+    u.setAttribute('data-testid', 'conversation-turn-' + (++n));
+    u.innerHTML = '<div data-message-author-role="user" data-message-id="u' + n + '"><div class="whitespace-pre-wrap"></div></div>';
+    u.querySelector('.whitespace-pre-wrap').textContent = text;
+    t.appendChild(u);
+    const a = document.createElement('article');
+    a.setAttribute('data-testid', 'conversation-turn-' + (++n));
+    a.innerHTML = '<div data-message-author-role="assistant" data-message-id="a' + n + '"><div class="markdown"><p>Q: What do plants make?</p><p>A: Glucose</p><p>Q: Where does it happen?</p><p>A: In chloroplasts</p><p>Q: What gas is released?</p><p>A: Oxygen</p></div></div>';
+    t.appendChild(a);
+    box.innerHTML = '';
+  }
+  document.getElementById('send').addEventListener('click', send);
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  // SPA-style navigation for sidebar links
+  document.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); history.pushState({}, '', a.getAttribute('href')); }));
+</script>
+</body>
+</html>

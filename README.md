@@ -6,6 +6,11 @@ recommendations (after Class 10) and careers matched to their interest profile.
 
 It is a plain HTML/JS app with no build step, server or sign-up. Open `index.html` in any browser.
 
+## Also in this repo
+
+- `chatgpt-addon/`: **EduPalliyol Companion for ChatGPT**, a Chrome extension that adds folders, bulk actions, export,
+  a prompt library, flashcards, source checks and long-chat tools to ChatGPT. See `chatgpt-addon/README.md`.
+
 ## The tests
 
 Only published, research-validated instruments are used, with their official questions and scoring.

@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "EduPalliyol Companion for ChatGPT",
+  "short_name": "Palliyol GPT",
+  "version": "0.1.0",
+  "description": "Folders, tags, bulk actions, export, a prompt library, flashcards, source checks and long-chat tools for ChatGPT.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://api.crossref.org/*",
+    "https://doi.org/*"
+  ],
+  "background": { "service_worker": "src/background.js" },
+  "action": {
+    "default_title": "EduPalliyol Companion",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": { "default": "Alt+Shift+G" },
+      "description": "Open or close the companion panel"
+    },
+    "prompt-palette": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Open the prompt library"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "css": ["src/content/page.css"],
+      "js": [
+        "src/content/core.js",
+        "src/content/dom.js",
+        "src/content/markdown.js",
+        "src/content/api.js",
+        "src/content/prompts.js",
+        "src/content/study.js",
+        "src/content/usage.js",
+        "src/content/composer.js",
+        "src/content/panel.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

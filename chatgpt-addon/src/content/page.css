@@ -1,0 +1,32 @@
+/* Styles applied to ChatGPT's own page. Kept tiny on purpose. */
+
+/* Speed mode: the browser skips layout and painting for off-screen messages. */
+html.epg-speed article[data-testid^="conversation-turn"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* "Show only the last N messages" */
+[data-epg-hidden="1"] {
+  display: none !important;
+}
+
+/* Brief highlight after jumping to a message */
+.epg-flash {
+  outline: 2px solid #2f5bea !important;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+#epg-host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 2147483000;
+}
+
+@media print {
+  #epg-host { display: none !important; }
+}
