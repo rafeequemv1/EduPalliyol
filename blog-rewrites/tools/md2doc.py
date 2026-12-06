@@ -47,6 +47,9 @@ def convert(md):
         m = re.match(r'^(#{1,6})\s+(.*)', l)
         if m:
             doc.append({'type': 'heading', 'attrs': {'level': len(m.group(1))}, 'content': inline(m.group(2))}); i += 1; continue
+        m = re.match(r'^@\[(.*?)\]\((\S+?)\)\s*$', l)
+        if m:
+            doc.append({'type': 'embed', 'attrs': {'src': m.group(2), 'title': m.group(1) or None}}); i += 1; continue
         m = re.match(r'^!\[(.*?)\]\((\S+?)\)\s*$', l)
         if m:
             doc.append({'type': 'image', 'attrs': {'src': m.group(2), 'alt': m.group(1), 'title': None}}); i += 1; continue
@@ -69,7 +72,7 @@ def convert(md):
         if l.strip() == '---':
             doc.append({'type': 'horizontalRule'}); i += 1; continue
         buf = []
-        while i < len(lines) and lines[i].strip() and not re.match(r'^(#|\||- |\d+\. |!\[|---$)', lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r'^(#|\||- |\d+\. |!\[|@\[|---$)', lines[i]):
             buf.append(lines[i].strip()); i += 1
         doc.append(para(' '.join(buf)))
     return {'type': 'doc', 'content': doc}

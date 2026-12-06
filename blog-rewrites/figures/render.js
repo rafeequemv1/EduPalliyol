@@ -94,6 +94,38 @@ const figures = {
     ['Export references', 'Zotero or your reference manager'],
     ['Check the originals', 'Read before you cite'],
   ]),
+  'crystallization-method-choice': decision('Flowchart', 'Which crystallization method should you use?', 'Answer the questions in order: the first “yes” is your method.', [
+    ['Does solubility rise steeply with temperature?', 'e.g. most organic solids in ethanol or water', 'Cooling crystallization<small>Dissolve hot, cool slowly</small>'],
+    ['Is solubility flat with temperature, and the solvent easy to remove?', 'e.g. sodium chloride in water', 'Evaporative crystallization<small>Remove solvent until supersaturated</small>'],
+    ['Is there a miscible solvent the product won’t dissolve in?', 'e.g. water added to an API in ethanol', 'Antisolvent crystallization<small>Add it slowly; seed to avoid oiling out</small>'],
+    ['Is the product formed by a reaction in solution?', 'e.g. a salt precipitating as it forms', 'Reactive crystallization<small>Control mixing and addition rate</small>'],
+  ], 'Need single crystals for X-ray diffraction? Use slow evaporation, vapor diffusion or slow cooling'),
+  'ocean-of-papers-steps': steps('Step by step', 'Find and download papers with Ocean of Papers', 'Free, in your browser, with legal open-access PDFs.', [
+    ['Search', 'OpenAlex, PubMed and arXiv together'],
+    ['Filter', '“PDF only”, year range, most cited'],
+    ['Check', 'Read the abstract before you download'],
+    ['Select and export', 'Citations to Word in one click'],
+    ['Map it', '“View map” shows how papers connect'],
+  ]),
+  'electrophoresis-gel-choice': decision('Flowchart', 'Which electrophoresis gel should you use?', 'Start with your sample and the size you need to resolve.', [
+    ['Is it DNA or RNA longer than about 100 bp?', 'PCR products, restriction digests, plasmids, genomic DNA', 'Agarose gel<small>0.7–1% for 1–10 kb, 1.5–2% for 0.1–3 kb</small>'],
+    ['Is it small DNA or RNA (5–500 bp), or do you need single-base resolution?', 'Oligos, sequencing, SNP and microRNA work', 'Polyacrylamide gel (PAGE)<small>Denaturing (urea) for RNA and single strands</small>'],
+    ['Is it protein, sized by molecular weight?', 'Purity checks, western blots', 'SDS-PAGE<small>10–12% for most proteins; a gradient gel for wide ranges</small>'],
+    ['Must the protein stay folded or in its complex?', 'Enzyme activity, protein–protein complexes', 'Native PAGE'],
+  ], 'Hundreds of proteins in one sample? Use 2D PAGE: isoelectric focusing, then SDS-PAGE'),
+  'moldraw-tools-map': grid('Tool map', 'MolDraw’s free chemistry tools, by job', 'All in the browser, no account needed.', [
+    ['Draw and view', 'Structure editor · reaction drawer · 2D to 3D · Lewis structures · protein viewer', true],
+    ['Convert identifiers', 'SMILES ↔ MOL, SDF, PDB, PDBQT · InChI and InChIKey · IUPAC names · CAS and PubChem CID'],
+    ['Find a structure', 'Name to structure · formula to structure · CAS number to structure · XYZ / Gaussian to 2D'],
+    ['Formula and mass', 'Molecular weight · exact mass · mass spectrum predictor · grams to moles'],
+    ['Lab calculators', 'Molarity · dilution · solution prep · equation balancer · limiting reagent · yield · pH and pKa'],
+    ['Medicinal chemistry and teaching', 'Lipinski · druglikeness · LogP · TPSA · periodic table · TLC diagrams · course'],
+  ]),
+  'molview-vs-moldraw': grid('Quick pick', 'MolView or MolDraw?', 'Use each for what it does best; both run in the browser.', [
+    ['Look up a known molecule and explore it in 3D', 'MolView: search databases, 3D models, crystal structures and spectra'],
+    ['Draw structures and reactions for reports, papers and slides', 'MolDraw: Ketcher editor, reaction arrows, stereo labels, clean-up', true],
+    ['Export files for other software', 'MolDraw: MOL, SDF, SMILES, InChI, SVG, PNG and more', true],
+  ]),
 };
 
 (async () => {

@@ -19,6 +19,7 @@ def block(n):
     t, c = n['type'], n.get('content', [])
     if t == 'paragraph': return f'<p>{inline(c)}</p>'
     if t == 'heading': l = n['attrs']['level']; return f'<h{l}>{inline(c)}</h{l}>'
+    if t == 'embed': a = n['attrs']; return f'<div data-embed=""><iframe src="{html.escape(a["src"])}" title="{html.escape(a.get("title") or "Embedded content")}" width="640" height="360" allowfullscreen></iframe></div>'
     if t == 'image': a = n['attrs']; return f'<img src="{html.escape(a["src"])}" alt="{html.escape(a.get("alt") or "")}">'
     if t == 'horizontalRule': return '<hr>'
     if t in ('bulletList', 'orderedList'):
