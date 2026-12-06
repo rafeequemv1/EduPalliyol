@@ -1,0 +1,49 @@
+<ellipse cx="800" cy="715" rx="400" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- back cards -->
+<g stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round">
+  <rect x="600" y="220" width="400" height="440" rx="26" fill="#9cc3ee" transform="rotate(-11 800 440)"/>
+  <rect x="600" y="220" width="400" height="440" rx="26" fill="#ffd699" transform="rotate(8 800 440)"/>
+</g>
+<!-- lungs peeking on back-left card -->
+<g transform="rotate(-11 800 440)" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round">
+  <path d="M625 300 C 610 330, 610 380, 630 390 C 645 395, 650 360, 650 320 Z" fill="#dbe9fb"/>
+</g>
+<!-- stethoscope tube -->
+<path d="M990 560 C 1060 600, 1060 680, 1120 670" fill="none" stroke="#0b2c4b" stroke-width="18" stroke-linecap="round"/>
+<path d="M990 560 C 1060 600, 1060 680, 1120 670" fill="none" stroke="#3f74b5" stroke-width="8" stroke-linecap="round"/>
+<!-- front card -->
+<rect x="600" y="220" width="400" height="440" rx="26" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<g stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="600" y="220" width="400" height="440" rx="26" fill="#ffffff"/>
+  <rect x="632" y="252" width="336" height="300" rx="16" fill="#dbe9fb" stroke-width="4"/>
+  <line x1="640" y1="590" x2="840" y2="590" stroke-width="7" opacity="0.7"/>
+  <line x1="640" y1="620" x2="760" y2="620" stroke-width="7" opacity="0.3"/>
+</g>
+<!-- anatomical heart -->
+<g stroke-linecap="round" fill="none">
+  <path d="M790 360 V310 C 790 268, 870 268, 870 315 V340" stroke="#0b2c4b" stroke-width="34"/>
+  <path d="M790 360 V310 C 790 268, 870 268, 870 315 V340" stroke="#ffd699" stroke-width="20"/>
+  <path d="M760 370 C 740 340, 720 330, 700 340" stroke="#0b2c4b" stroke-width="30"/>
+  <path d="M760 370 C 740 340, 720 330, 700 340" stroke="#9cc3ee" stroke-width="16"/>
+</g>
+<path d="M760 340 C 715 350, 705 420, 740 460 C 772 495, 805 515, 830 505 C 875 485, 885 420, 865 370 C 850 335, 800 325, 760 340 Z" fill="#ff9d01" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M800 350 C 790 400, 800 450, 830 495" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<path d="M800 410 C 820 410, 840 420, 852 440" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<path d="M752 380 a20 20 0 0 1 18 -16" fill="none" stroke="#ffd699" stroke-width="7" stroke-linecap="round"/>
+<!-- stethoscope chestpiece -->
+<circle cx="1130" cy="668" r="38" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="1130" cy="668" r="18" fill="#ffffff" stroke="#0b2c4b" stroke-width="4"/>
+<!-- download badge -->
+<circle cx="990" cy="230" r="50" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<circle cx="990" cy="230" r="50" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M990 205 V252 M971 235 L990 254 L1009 235" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- pill -->
+<g transform="rotate(-35 500 620)" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round">
+  <path d="M500 595 H470 a25 25 0 0 0 0 50 H500 Z" fill="#ffffff"/>
+  <path d="M500 595 H530 a25 25 0 0 1 0 50 H500 Z" fill="#c41e24"/>
+</g>
+<!-- plus sparkles -->
+<path d="M455 300 h20 v-20 h16 v20 h20 v16 h-20 v20 h-16 v-20 h-20 z" fill="#ff9d01"/>
+<path d="M1140 420 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="560" cy="200" r="8" fill="#3f74b5"/>
+<circle cx="1180" cy="330" r="8" fill="#ff9d01"/>

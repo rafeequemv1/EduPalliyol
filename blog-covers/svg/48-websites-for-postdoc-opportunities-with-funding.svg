@@ -1,0 +1,59 @@
+<ellipse cx="790" cy="712" rx="400" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- flight path + plane -->
+<path d="M430 330 C 470 420, 540 470, 580 500" fill="none" stroke="#3f74b5" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 13"/>
+<g transform="translate(420 260) rotate(-20)">
+  <polygon points="0,30 80,0 40,60 30,42" fill="#ffffff" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+  <polyline points="80,0 30,42 30,64 42,50" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<!-- globe stand -->
+<path d="M535 450 A225 225 0 0 0 985 450" fill="none" stroke="#0b2c4b" stroke-width="10" stroke-linecap="round"/>
+<line x1="760" y1="675" x2="760" y2="700" stroke="#0b2c4b" stroke-width="12"/>
+<rect x="680" y="694" width="160" height="22" rx="11" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5"/>
+<!-- globe -->
+<circle cx="760" cy="450" r="200" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<circle cx="760" cy="450" r="200" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6"/>
+<g fill="#dbe9fb" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round">
+  <path d="M630 370 C 650 320, 720 315, 745 350 S 725 430, 690 445 S 610 420, 630 370 Z"/>
+  <path d="M790 320 C 830 295, 890 320, 900 365 S 865 420, 830 410 S 765 355, 790 320 Z"/>
+  <path d="M705 500 C 750 475, 800 495, 795 550 S 740 620, 715 590 S 685 520, 705 500 Z"/>
+  <path d="M855 465 C 900 455, 925 500, 900 535 S 845 540, 855 465 Z"/>
+</g>
+<ellipse cx="760" cy="450" rx="95" ry="200" fill="none" stroke="#0b2c4b" stroke-width="3" opacity="0.25"/>
+<line x1="560" y1="450" x2="960" y2="450" stroke="#0b2c4b" stroke-width="3" opacity="0.25"/>
+<!-- pins -->
+<g stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round">
+  <path d="M690 410 c -6 -14 -24 -28 -24 -46 a24 24 0 0 1 48 0 c0 18 -18 32 -24 46 Z" fill="#ff9d01"/>
+  <path d="M850 390 c -6 -14 -24 -28 -24 -46 a24 24 0 0 1 48 0 c0 18 -18 32 -24 46 Z" fill="#3f74b5"/>
+  <path d="M750 565 c -6 -14 -24 -28 -24 -46 a24 24 0 0 1 48 0 c0 18 -18 32 -24 46 Z" fill="#c41e24"/>
+</g>
+<circle cx="690" cy="364" r="8" fill="#ffffff"/><circle cx="850" cy="344" r="8" fill="#ffffff"/><circle cx="750" cy="519" r="8" fill="#ffffff"/>
+<!-- graduation cap on globe -->
+<path d="M700 262 V312 C 730 334, 790 334, 820 312 V262 Z" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="620,238 760,180 900,238 760,296" fill="#0b2c4b" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="760" cy="238" r="9" fill="#ff9d01"/>
+<polyline points="760,238 880,246 880,300" fill="none" stroke="#ff9d01" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M868 300 H892 L898 340 H862 Z" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round"/>
+<!-- fellowship certificate -->
+<rect x="990" y="200" width="200" height="150" rx="16" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="990" y="200" width="200" height="150" rx="16" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<line x1="1020" y1="240" x2="1160" y2="240" stroke="#3f74b5" stroke-width="9" stroke-linecap="round"/>
+<line x1="1020" y1="272" x2="1130" y2="272" stroke="#9cc3ee" stroke-width="9" stroke-linecap="round"/>
+<line x1="1020" y1="304" x2="1100" y2="304" stroke="#9cc3ee" stroke-width="9" stroke-linecap="round"/>
+<polygon points="1140,330 1130,380 1148,368 1160,384 1166,334" fill="#3f74b5" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1152" cy="318" r="28" fill="#ff9d01" stroke="#0b2c4b" stroke-width="5"/>
+<circle cx="1152" cy="318" r="14" fill="#ffd699"/>
+<!-- coin stack -->
+<g stroke="#0b2c4b" stroke-width="5">
+  <path d="M1030 620 V680 a55 16 0 0 0 110 0 V620" fill="#ffd699"/>
+  <path d="M1030 640 a55 16 0 0 0 110 0" fill="none" stroke-width="4"/>
+  <path d="M1030 660 a55 16 0 0 0 110 0" fill="none" stroke-width="4"/>
+  <ellipse cx="1085" cy="620" rx="55" ry="16" fill="#ff9d01"/>
+</g>
+<ellipse cx="1085" cy="620" rx="26" ry="7" fill="none" stroke="#ffd699" stroke-width="4"/>
+<g stroke="#0b2c4b" stroke-width="5">
+</g>
+<!-- sparkles -->
+<path d="M1000 500 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M590 180 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1220" cy="450" r="9" fill="#3f74b5"/>
+<circle cx="420" cy="620" r="9" fill="#ff9d01"/>

@@ -1,0 +1,63 @@
+<ellipse cx="800" cy="712" rx="410" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- seven tool tiles -->
+<g stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round">
+  <rect x="565" y="130" width="50" height="50" rx="14" fill="#dbe9fb"/>
+  <rect x="635" y="130" width="50" height="50" rx="14" fill="#9cc3ee"/>
+  <rect x="705" y="130" width="50" height="50" rx="14" fill="#dbe9fb"/>
+  <rect x="770" y="120" width="60" height="60" rx="16" fill="#ff9d01"/>
+  <rect x="845" y="130" width="50" height="50" rx="14" fill="#dbe9fb"/>
+  <rect x="915" y="130" width="50" height="50" rx="14" fill="#9cc3ee"/>
+  <rect x="985" y="130" width="50" height="50" rx="14" fill="#dbe9fb"/>
+</g>
+<g fill="none" stroke="#0b2c4b" stroke-width="3" stroke-linejoin="round">
+  <polygon points="590,143 601,149.5 601,162.5 590,169 579,162.5 579,149.5"/>
+  <polygon points="660,143 671,149.5 671,162.5 660,169 649,162.5 649,149.5"/>
+  <polygon points="730,143 741,149.5 741,162.5 730,169 719,162.5 719,149.5"/>
+  <polygon points="870,143 881,149.5 881,162.5 870,169 859,162.5 859,149.5"/>
+  <polygon points="940,143 951,149.5 951,162.5 940,169 929,162.5 929,149.5"/>
+  <polygon points="1010,143 1021,149.5 1021,162.5 1010,169 999,162.5 999,149.5"/>
+</g>
+<polygon points="800,134 815,142.5 815,159.5 800,168 785,159.5 785,142.5" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<!-- tablet -->
+<rect x="430" y="240" width="740" height="440" rx="40" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<g stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="430" y="240" width="740" height="440" rx="40" fill="#0b2c4b"/>
+  <rect x="462" y="272" width="676" height="376" rx="18" fill="#ffffff"/>
+  <rect x="482" y="292" width="64" height="336" rx="14" fill="#dbe9fb" stroke-width="4"/>
+</g>
+<!-- toolbar icons -->
+<g stroke="#0b2c4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <line x1="500" y1="340" x2="528" y2="318"/>
+  <line x1="500" y1="392" x2="524" y2="372"/><line x1="506" y1="398" x2="530" y2="378"/>
+  <polygon points="514,422 528,430 528,446 514,454 500,446 500,430"/>
+  <rect x="500" y="478" width="28" height="28" rx="6" fill="#ffd699"/>
+  <circle cx="514" cy="540" r="13"/>
+</g>
+<rect x="490" y="408" width="48" height="60" rx="10" fill="#3f74b5" opacity="0.25"/>
+<!-- molecule -->
+<g stroke="#0b2c4b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <polygon points="740,380 809.3,420 809.3,500 740,540 670.7,500 670.7,420"/>
+  <circle cx="740" cy="460" r="44" stroke-width="5"/>
+  <polyline points="809.3,420 880,380"/>
+  <line x1="740" y1="380" x2="740" y2="315"/>
+  <line x1="670.7" y1="500" x2="610" y2="535"/>
+</g>
+<line x1="880" y1="380" x2="950" y2="420" stroke="#ff9d01" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<g stroke="#0b2c4b" stroke-width="5">
+  <circle cx="740" cy="315" r="18" fill="#9cc3ee"/>
+  <circle cx="880" cy="380" r="11" fill="#0b2c4b"/>
+  <circle cx="610" cy="535" r="18" fill="#ff9d01"/>
+</g>
+<!-- stylus -->
+<g transform="translate(956 424) rotate(-40)" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="-18" y="44" width="36" height="270" rx="18" fill="#0b2c4b" opacity="0.12" stroke="none" transform="translate(9 9)"/>
+  <polygon points="0,0 16,46 -16,46" fill="#dbe9fb"/>
+  <rect x="-18" y="44" width="36" height="270" rx="18" fill="#ff9d01"/>
+  <rect x="-18" y="74" width="36" height="16" fill="#ffd699" stroke-width="4"/>
+  <circle cx="0" cy="0" r="5" fill="#0b2c4b" stroke="none"/>
+</g>
+<!-- sparkles -->
+<path d="M460 170 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M1120 190 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1220" cy="560" r="8" fill="#3f74b5"/>
+<circle cx="390" cy="600" r="8" fill="#c41e24"/>

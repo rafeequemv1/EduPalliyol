@@ -1,0 +1,44 @@
+<!-- ground shadow -->
+<ellipse cx="800" cy="720" rx="360" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- app window -->
+<rect x="470" y="190" width="660" height="480" rx="26" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="470" y="190" width="660" height="480" rx="26" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M473 246 V216 a23 23 0 0 1 23 -23 H1104 a23 23 0 0 1 23 23 V246 Z" fill="#dbe9fb"/>
+<line x1="470" y1="248" x2="1130" y2="248" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="505" cy="220" r="9" fill="#c41e24"/><circle cx="535" cy="220" r="9" fill="#ff9d01"/><circle cx="565" cy="220" r="9" fill="#9cc3ee"/>
+<!-- toolbar -->
+<path d="M473 248 H560 V667 H496 a23 23 0 0 1 -23 -23 Z" fill="#dbe9fb"/>
+<line x1="560" y1="248" x2="560" y2="670" stroke="#0b2c4b" stroke-width="5"/>
+<rect x="487" y="268" width="58" height="58" rx="12" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4"/>
+<line x1="500" y1="312" x2="532" y2="282" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round"/>
+<polygon points="516,350 536,362 536,386 516,398 496,386 496,362" fill="none" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="494,460 506,440 518,460 530,440 540,460" fill="none" stroke="#0b2c4b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(516 530) rotate(-35)"><rect x="-20" y="-11" width="40" height="22" rx="5" fill="#ffffff" stroke="#0b2c4b" stroke-width="4"/><rect x="-20" y="-11" width="16" height="22" rx="5" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="4"/></g>
+<!-- skeletal structure -->
+<polygon points="790.0,358.0 861.0,399.0 861.0,481.0 790.0,522.0 719.0,481.0 719.0,399.0" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="8" stroke-linejoin="round"/><line x1="797.7" y1="385.4" x2="833.5" y2="406.1" stroke="#0b2c4b" stroke-width="7" stroke-linecap="round"/><line x1="833.5" y1="473.9" x2="797.7" y2="494.6" stroke="#0b2c4b" stroke-width="7" stroke-linecap="round"/><line x1="738.9" y1="460.7" x2="738.9" y2="419.3" stroke="#0b2c4b" stroke-width="7" stroke-linecap="round"/>
+
+<g stroke="#0b2c4b" stroke-width="8" stroke-linecap="round">
+<line x1="861" y1="399" x2="932" y2="358"/>
+<line x1="932" y1="358" x2="1003" y2="399"/>
+<line x1="924" y1="350" x2="924" y2="290"/><line x1="940" y1="350" x2="940" y2="290"/>
+<line x1="790" y1="522" x2="790" y2="586"/>
+</g>
+<line x1="1003" y1="399" x2="1060" y2="366" stroke="#3f74b5" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 14"/>
+<circle cx="932" cy="276" r="22" fill="#ff9d01" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="790" cy="604" r="22" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="1003" cy="399" r="9" fill="#0b2c4b"/>
+<!-- selection handles -->
+<rect x="690" y="338" width="200" height="204" rx="6" fill="none" stroke="#9cc3ee" stroke-width="4" stroke-dasharray="10 10"/>
+<!-- pencil cursor -->
+<g transform="translate(1068 360) rotate(40)">
+<rect x="-14" y="-150" width="28" height="118" rx="6" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<rect x="-14" y="-150" width="28" height="118" rx="6" fill="#ffd699" stroke="#0b2c4b" stroke-width="6"/>
+<rect x="-14" y="-150" width="28" height="26" rx="6" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
+<polygon points="-14,-32 14,-32 0,0" fill="#ffffff" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="0" cy="-6" r="4" fill="#0b2c4b"/>
+</g>
+<!-- floating rings outside -->
+<polygon points="420,640 446,655 446,685 420,700 394,685 394,655" fill="#ffd699" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1190,180 1206,189 1206,207 1190,216 1174,207 1174,189" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1180 560 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<circle cx="420" cy="300" r="8" fill="#3f74b5"/>

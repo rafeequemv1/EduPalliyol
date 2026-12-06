@@ -1,0 +1,60 @@
+<defs>
+  <radialGradient id="gold-ball" cx="0.4" cy="0.38" r="0.7" fx="0.32" fy="0.28">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="0.18" stop-color="#ffd699"/>
+    <stop offset="0.6" stop-color="#ff9d01"/><stop offset="1" stop-color="#ff9d01"/>
+  </radialGradient>
+</defs>
+<!-- viewport floor -->
+<polygon points="420,760 1180,760 940,580 660,580" fill="#dbe9fb"/>
+<g stroke="#9cc3ee" stroke-width="3" stroke-linecap="round">
+<line x1="420" y1="760" x2="660" y2="580"/><line x1="547" y1="760" x2="707" y2="580"/><line x1="673" y1="760" x2="753" y2="580"/><line x1="800" y1="760" x2="800" y2="580"/><line x1="927" y1="760" x2="847" y2="580"/><line x1="1053" y1="760" x2="893" y2="580"/><line x1="1180" y1="760" x2="940" y2="580"/>
+<line x1="633" y1="600" x2="967" y2="600"/><line x1="593" y1="630" x2="1007" y2="630"/><line x1="540" y1="670" x2="1060" y2="670"/><line x1="473" y1="720" x2="1127" y2="720"/>
+</g>
+<line x1="800" y1="760" x2="800" y2="580" stroke="#3f74b5" stroke-width="4"/>
+<line x1="470" y1="690" x2="1130" y2="690" stroke="#c41e24" stroke-width="4" opacity="0.6"/>
+<!-- sphere shadow -->
+<ellipse cx="815" cy="612" rx="175" ry="28" fill="#0b2c4b" opacity="0.18"/>
+<!-- noodles from shader nodes -->
+<g fill="none" stroke-linecap="round">
+<path d="M570 240 C 640 240, 600 400, 660 410" stroke="#0b2c4b" stroke-width="12"/>
+<path d="M570 240 C 640 240, 600 400, 660 410" stroke="#ffd699" stroke-width="5"/>
+<path d="M600 470 C 630 470, 630 450, 660 450" stroke="#0b2c4b" stroke-width="12"/>
+<path d="M600 470 C 630 470, 630 450, 660 450" stroke="#9cc3ee" stroke-width="5"/>
+</g>
+<!-- gold sphere -->
+<circle cx="800" cy="440" r="168" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<circle cx="800" cy="440" r="168" fill="url(#gold-ball)"/>
+<path d="M940 350 A 168 168 0 0 1 690 568 A 190 190 0 0 0 940 350 Z" fill="#0b2c4b" opacity="0.16"/>
+<path d="M668 500 A 148 148 0 0 0 760 584" fill="none" stroke="#ffd699" stroke-width="10" stroke-linecap="round"/>
+<circle cx="800" cy="440" r="168" fill="none" stroke="#0b2c4b" stroke-width="6"/>
+<ellipse cx="738" cy="360" rx="44" ry="24" transform="rotate(-30 738 360)" fill="#ffffff" opacity="0.9"/>
+<circle cx="790" cy="330" r="8" fill="#ffffff" opacity="0.9"/>
+<!-- shader node cards -->
+<rect x="410" y="190" width="160" height="104" rx="16" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<rect x="410" y="190" width="160" height="104" rx="16" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M413 222 V206 a13 13 0 0 1 13 -13 H554 a13 13 0 0 1 13 13 V222 Z" fill="#ff9d01"/>
+<line x1="410" y1="224" x2="570" y2="224" stroke="#0b2c4b" stroke-width="4"/>
+<line x1="432" y1="250" x2="530" y2="250" stroke="#9cc3ee" stroke-width="8" stroke-linecap="round"/>
+<line x1="432" y1="272" x2="500" y2="272" stroke="#dbe9fb" stroke-width="8" stroke-linecap="round"/>
+<circle cx="570" cy="240" r="11" fill="#ffd699" stroke="#0b2c4b" stroke-width="4"/>
+<rect x="440" y="420" width="160" height="104" rx="16" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<rect x="440" y="420" width="160" height="104" rx="16" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M443 452 V436 a13 13 0 0 1 13 -13 H584 a13 13 0 0 1 13 13 V452 Z" fill="#3f74b5"/>
+<line x1="440" y1="454" x2="600" y2="454" stroke="#0b2c4b" stroke-width="4"/>
+<rect x="462" y="472" width="110" height="14" rx="7" fill="#dbe9fb"/>
+<rect x="462" y="472" width="78" height="14" rx="7" fill="#ff9d01"/>
+<circle cx="600" cy="470" r="11" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="4"/>
+<!-- axis gizmo -->
+<g stroke-linecap="round">
+<line x1="1110" y1="250" x2="1180" y2="272" stroke="#0b2c4b" stroke-width="6"/>
+<line x1="1110" y1="250" x2="1110" y2="170" stroke="#0b2c4b" stroke-width="6"/>
+<line x1="1110" y1="250" x2="1056" y2="282" stroke="#0b2c4b" stroke-width="6"/>
+</g>
+<circle cx="1110" cy="250" r="9" fill="#0b2c4b"/>
+<circle cx="1180" cy="272" r="15" fill="#c41e24" stroke="#0b2c4b" stroke-width="4"/>
+<circle cx="1110" cy="170" r="15" fill="#3f74b5" stroke="#0b2c4b" stroke-width="4"/>
+<circle cx="1056" cy="282" r="15" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4"/>
+<!-- sparkles -->
+<path d="M1010 380 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M1060 500 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#ffd699"/>
+<circle cx="680" cy="230" r="8" fill="#3f74b5"/>

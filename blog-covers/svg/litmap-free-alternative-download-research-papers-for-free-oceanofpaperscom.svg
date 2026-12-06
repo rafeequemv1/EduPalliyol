@@ -1,0 +1,45 @@
+<!-- ground shadow -->
+<ellipse cx="800" cy="770" rx="400" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- citation network -->
+<g stroke="#3f74b5" stroke-width="5" stroke-linecap="round">
+<line x1="450" y1="250" x2="535" y2="200"/><line x1="450" y1="250" x2="500" y2="330"/><line x1="535" y1="200" x2="590" y2="285"/><line x1="500" y1="330" x2="590" y2="285"/>
+</g>
+<g stroke="#0b2c4b" stroke-width="5">
+<circle cx="450" cy="250" r="18" fill="#9cc3ee"/><circle cx="535" cy="200" r="14" fill="#ffffff"/><circle cx="500" cy="330" r="14" fill="#ffd699"/><circle cx="590" cy="285" r="22" fill="#ff9d01"/>
+</g>
+<!-- download badge -->
+<circle cx="800" cy="215" r="66" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<circle cx="800" cy="215" r="66" fill="#ff9d01" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M800 175 V235 M774 212 L800 238 L826 212 M770 255 H830" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#ff9d01" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"><line x1="800" y1="295" x2="800" y2="335"/></g>
+<!-- back wave -->
+<path d="M400 600 q 50 -28 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 V720 a40 40 0 0 1 -40 40 H440 a40 40 0 0 1 -40 -40 Z" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<!-- paper boat -->
+<polygon points="610,540 990,540 920,630 680,630" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<polygon points="690,540 800,345 910,540" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<g stroke="#3f74b5" stroke-width="6" stroke-linecap="round">
+<line x1="776" y1="420" x2="824" y2="420"/><line x1="760" y1="450" x2="840" y2="450"/><line x1="744" y1="480" x2="856" y2="480"/><line x1="728" y1="510" x2="840" y2="510"/>
+</g>
+<polygon points="610,540 990,540 920,630 680,630" fill="#ffffff" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="610,540 690,540 680,630" fill="#ffd699" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="990,540 910,540 920,630" fill="#ffd699" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<!-- front wave -->
+<path d="M400 650 q 50 -28 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 V720 a40 40 0 0 1 -40 40 H440 a40 40 0 0 1 -40 -40 Z" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M470 700 q 25 -14 50 0 M1060 705 q 25 -14 50 0 M760 720 q 25 -14 50 0" fill="none" stroke="#dbe9fb" stroke-width="5" stroke-linecap="round"/>
+<!-- floating papers -->
+<g transform="translate(1120 470) rotate(12)">
+<path d="M-40 -55 H20 L40 -35 V55 H-40 Z" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<path d="M-40 -55 H20 L40 -35 V55 H-40 Z" fill="#ffffff" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M20 -55 V-35 H40" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#9cc3ee" stroke-width="6" stroke-linecap="round"><line x1="-22" y1="-20" x2="22" y2="-20"/><line x1="-22" y1="2" x2="22" y2="2"/><line x1="-22" y1="24" x2="8" y2="24"/></g>
+</g>
+<g transform="translate(470 500) rotate(-10) scale(0.85)">
+<path d="M-40 -55 H20 L40 -35 V55 H-40 Z" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<path d="M-40 -55 H20 L40 -35 V55 H-40 Z" fill="#ffd699" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M20 -55 V-35 H40" fill="#ffffff" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#ff9d01" stroke-width="6" stroke-linecap="round"><line x1="-22" y1="-20" x2="22" y2="-20"/><line x1="-22" y1="2" x2="22" y2="2"/><line x1="-22" y1="24" x2="8" y2="24"/></g>
+</g>
+<!-- sparkles -->
+<path d="M1040 230 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#3f74b5"/>
+<circle cx="1160" cy="320" r="9" fill="#ff9d01"/>
+<circle cx="960" cy="300" r="7" fill="#c41e24"/>

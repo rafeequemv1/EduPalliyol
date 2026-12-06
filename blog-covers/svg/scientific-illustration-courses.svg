@@ -1,0 +1,56 @@
+<ellipse cx="790" cy="705" rx="410" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- easel legs -->
+<g stroke="#0b2c4b" stroke-width="12" stroke-linecap="round">
+  <line x1="780" y1="140" x2="610" y2="695"/>
+  <line x1="780" y1="140" x2="950" y2="695"/>
+</g>
+<g stroke="#ff9d01" stroke-width="5" stroke-linecap="round">
+  <line x1="780" y1="148" x2="614" y2="690"/>
+  <line x1="780" y1="148" x2="946" y2="690"/>
+</g>
+<line x1="780" y1="560" x2="780" y2="690" stroke="#0b2c4b" stroke-width="10" stroke-linecap="round"/>
+<!-- canvas -->
+<rect x="570" y="180" width="420" height="380" rx="14" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="570" y="180" width="420" height="380" rx="14" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<rect x="540" y="556" width="480" height="24" rx="10" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
+<!-- cell illustration -->
+<ellipse cx="780" cy="370" rx="160" ry="140" fill="#dbe9fb" stroke="#3f74b5" stroke-width="7"/>
+<path d="M660 330 C 690 300, 700 360, 730 330 S 770 360, 790 320" fill="none" stroke="#9cc3ee" stroke-width="6" stroke-linecap="round"/>
+<path d="M690 440 C 720 420, 730 470, 760 445" fill="none" stroke="#9cc3ee" stroke-width="6" stroke-linecap="round"/>
+<circle cx="760" cy="360" r="52" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5"/>
+<circle cx="772" cy="350" r="16" fill="#ffd699"/>
+<g transform="rotate(-25 865 430)">
+  <rect x="820" y="410" width="90" height="42" rx="21" fill="#ff9d01" stroke="#0b2c4b" stroke-width="5"/>
+  <path d="M832 431 l10 -10 l10 20 l10 -20 l10 20 l10 -20 l10 10" fill="none" stroke="#ffd699" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g fill="#0b2c4b"><circle cx="680" cy="400" r="5"/><circle cx="845" cy="300" r="5"/><circle cx="870" cy="350" r="5"/><circle cx="720" cy="470" r="5"/><circle cx="810" cy="470" r="5"/></g>
+<!-- palette -->
+<path d="M400 620 C 400 560, 480 540, 540 560 C 590 575, 580 610, 550 615 C 525 620, 525 650, 555 660 C 580 668, 560 700, 500 700 C 440 700, 400 670, 400 620 Z" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<path d="M400 620 C 400 560, 480 540, 540 560 C 590 575, 580 610, 550 615 C 525 620, 525 650, 555 660 C 580 668, 560 700, 500 700 C 440 700, 400 670, 400 620 Z" fill="#ffd699" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<g stroke="#0b2c4b" stroke-width="4">
+  <circle cx="438" cy="612" r="15" fill="#ff9d01"/>
+  <circle cx="478" cy="585" r="15" fill="#3f74b5"/>
+  <circle cx="522" cy="582" r="13" fill="#9cc3ee"/>
+  <circle cx="450" cy="660" r="15" fill="#c41e24"/>
+  <circle cx="500" cy="675" r="12" fill="#ffffff"/>
+</g>
+<!-- brush jar -->
+<g stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="1080" y1="590" x2="1050" y2="450" stroke-width="10"/>
+  <path d="M1050 450 l-6 -40 q8 -12 16 -2 l2 40 Z" fill="#ff9d01" stroke-width="4"/>
+  <line x1="1110" y1="590" x2="1140" y2="440" stroke-width="10"/>
+  <polygon points="1140,440 1132,410 1154,412" fill="#ffd699" stroke-width="4"/>
+  <line x1="1095" y1="590" x2="1100" y2="470" stroke-width="10" stroke="#3f74b5"/>
+</g>
+<path d="M1050 560 H1150 L1140 690 H1060 Z" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<path d="M1050 560 H1150 L1140 690 H1060 Z" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<line x1="1058" y1="600" x2="1142" y2="600" stroke="#ffffff" stroke-width="5"/>
+<!-- graduation cap -->
+<path d="M1095 228 V258 C 1115 272, 1155 272, 1175 258 V228 Z" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1050,210 1135,175 1220,210 1135,245" fill="#0b2c4b" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="1135,210 1205,216 1205,255" fill="none" stroke="#ff9d01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1205" cy="262" r="8" fill="#ff9d01"/>
+<!-- sparkles -->
+<path d="M470 260 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M500 380 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1230" cy="380" r="9" fill="#ff9d01"/>

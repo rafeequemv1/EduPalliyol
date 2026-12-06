@@ -1,0 +1,58 @@
+<!-- ground shadow -->
+<ellipse cx="800" cy="702" rx="430" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- magnet sector -->
+<path d="M660 670 A290 290 0 0 0 950 380 L860 380 A200 200 0 0 1 660 580 Z" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<path d="M660 670 A290 290 0 0 0 950 380 L860 380 A200 200 0 0 1 660 580 Z" fill="#ffd699" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M705 630 A245 245 0 0 0 870 500" fill="none" stroke="#ff9d01" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 16" opacity="0.9"/>
+<!-- flight tube -->
+<path d="M500 625 H660 A245 245 0 0 0 905 380 V240" fill="none" stroke="#0b2c4b" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500 625 H660 A245 245 0 0 0 905 380 V240" fill="none" stroke="#dbe9fb" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- ion trail -->
+<path d="M540 625 H660 A245 245 0 0 0 905 380 V260" fill="none" stroke="#3f74b5" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 14"/>
+<circle cx="600" cy="625" r="9" fill="#ff9d01" stroke="#0b2c4b" stroke-width="3"/>
+<circle cx="723" cy="617" r="9" fill="#3f74b5" stroke="#0b2c4b" stroke-width="3"/>
+<circle cx="817" cy="568" r="11" fill="#ff9d01" stroke="#0b2c4b" stroke-width="3"/>
+<circle cx="882" cy="484" r="9" fill="#3f74b5" stroke="#0b2c4b" stroke-width="3"/>
+<circle cx="905" cy="330" r="10" fill="#ff9d01" stroke="#0b2c4b" stroke-width="3"/>
+<!-- detector -->
+<rect x="850" y="168" width="110" height="74" rx="16" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="850" y="168" width="110" height="74" rx="16" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
+<line x1="880" y1="205" x2="930" y2="205" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+
+<!-- ion source -->
+<rect x="400" y="545" width="130" height="150" rx="22" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="400" y="545" width="130" height="150" rx="22" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M465 590 l9 -24 l9 24 l24 9 l-24 9 l-9 24 l-9 -24 l-24 -9 z" fill="#ff9d01" transform="translate(-9 18)"/>
+<line x1="425" y1="665" x2="505" y2="665" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<!-- sample inlet vial -->
+<rect x="446" y="455" width="38" height="70" rx="8" fill="#ffffff" stroke="#0b2c4b" stroke-width="5"/>
+<path d="M449 495 H481 V515 a6 6 0 0 1 -6 6 H455 a6 6 0 0 1 -6 -6 Z" fill="#9cc3ee"/>
+<rect x="440" y="440" width="50" height="18" rx="6" fill="#0b2c4b"/>
+<line x1="465" y1="525" x2="465" y2="545" stroke="#0b2c4b" stroke-width="5" stroke-linecap="round"/>
+<!-- mass spectrum card -->
+<rect x="990" y="450" width="220" height="210" rx="20" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="990" y="450" width="220" height="210" rx="20" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<line x1="1015" y1="625" x2="1185" y2="625" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<g stroke-width="8" stroke-linecap="round">
+  <line x1="1035" y1="625" x2="1035" y2="590" stroke="#9cc3ee"/>
+  <line x1="1062" y1="625" x2="1062" y2="540" stroke="#3f74b5"/>
+  <line x1="1092" y1="625" x2="1092" y2="490" stroke="#ff9d01"/>
+  <line x1="1122" y1="625" x2="1122" y2="565" stroke="#3f74b5"/>
+  <line x1="1150" y1="625" x2="1150" y2="550" stroke="#9cc3ee"/>
+  <line x1="1175" y1="625" x2="1175" y2="600" stroke="#3f74b5"/>
+</g>
+<circle cx="1092" cy="482" r="10" fill="#c41e24"/>
+<!-- fragmenting molecule -->
+<g stroke="#0b2c4b" stroke-width="5" stroke-linecap="round">
+  <line x1="1040" y1="300" x2="1090" y2="270"/>
+  <line x1="1110" y1="290" x2="1150" y2="330"/>
+</g>
+<circle cx="1040" cy="300" r="22" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5"/>
+<circle cx="1090" cy="270" r="26" fill="#ffd699" stroke="#0b2c4b" stroke-width="5"/>
+<circle cx="1158" cy="338" r="18" fill="#ff9d01" stroke="#0b2c4b" stroke-width="5"/>
+<path d="M1100 300 l12 6 l-8 8 l14 6" fill="none" stroke="#ff9d01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- sparkles -->
+<path d="M560 330 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M650 250 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1240" cy="720" r="10" fill="#3f74b5"/>
+<circle cx="400" cy="400" r="8" fill="#ff9d01"/>

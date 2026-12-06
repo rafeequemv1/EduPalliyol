@@ -1,0 +1,52 @@
+<!-- ground shadow -->
+<ellipse cx="800" cy="724" rx="360" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- manuscript page lying flat -->
+<polygon points="520,560 1100,560 1160,700 460,700" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<polygon points="520,560 1100,560 1160,700 460,700" fill="#ffffff" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<g stroke-linecap="round" stroke-width="8" stroke="#9cc3ee">
+  <line x1="560" y1="590" x2="760" y2="590"/>
+  <line x1="548" y1="620" x2="720" y2="620"/>
+  <line x1="536" y1="650" x2="740" y2="650"/>
+  <line x1="524" y1="676" x2="690" y2="676"/>
+</g>
+<!-- line being written -->
+<path d="M800 620 C 830 600, 850 640, 880 620 S 930 600, 960 625 S 1010 640, 1040 615" fill="none" stroke="#ff9d01" stroke-width="7" stroke-linecap="round"/>
+<!-- orbit of tools -->
+<ellipse cx="800" cy="340" rx="330" ry="150" fill="none" stroke="#9cc3ee" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round"/>
+<!-- big pen nib with circuitry -->
+<g transform="translate(800 0)">
+  <path d="M-96 150 H96 V250 C 96 330, 40 400, 0 600 C -40 400, -96 330, -96 250 Z" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+  <path d="M-96 150 H96 V250 C 96 330, 40 400, 0 600 C -40 400, -96 330, -96 250 Z" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="-112" y="110" width="224" height="52" rx="14" fill="#0b2c4b"/>
+  <line x1="0" y1="380" x2="0" y2="590" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="0" cy="370" r="22" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+  <!-- circuit traces -->
+  <g fill="none" stroke="#9cc3ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="-56,180 -56,240 -24,270 -24,330"/>
+    <polyline points="56,180 56,240 24,270 24,330"/>
+    <polyline points="0,180 0,300"/>
+  </g>
+  <circle cx="-56" cy="180" r="9" fill="#ffd699"/><circle cx="56" cy="180" r="9" fill="#ffd699"/><circle cx="0" cy="180" r="9" fill="#ff9d01"/>
+  <circle cx="0" cy="300" r="8" fill="#ffffff"/>
+</g>
+<!-- tool badges on the orbit -->
+<g stroke="#0b2c4b" stroke-width="6">
+  <circle cx="520" cy="260" r="48" fill="#ffffff"/>
+  <circle cx="1080" cy="260" r="48" fill="#ffffff"/>
+  <circle cx="500" cy="430" r="44" fill="#ffd699"/>
+  <circle cx="1100" cy="430" r="44" fill="#dbe9fb"/>
+</g>
+<!-- magnifier -->
+<circle cx="512" cy="252" r="18" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="5"/>
+<line x1="526" y1="266" x2="542" y2="282" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round"/>
+<!-- speech bubble -->
+<path d="M1056 242 a10 10 0 0 1 10 -10 H1096 a10 10 0 0 1 10 10 V266 a10 10 0 0 1 -10 10 H1076 L1062 290 V276 a10 10 0 0 1 -6 -10 Z" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round"/>
+<!-- check -->
+<polyline points="482,430 496,446 520,416" fill="none" stroke="#0b2c4b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- book -->
+<path d="M1078 414 Q1090 408 1100 416 Q1110 408 1122 414 V446 Q1110 440 1100 448 Q1090 440 1078 446 Z" fill="#ffffff" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round"/>
+<line x1="1100" y1="416" x2="1100" y2="446" stroke="#0b2c4b" stroke-width="3"/>
+<!-- sparkles -->
+<path d="M960 170 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M630 180 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="800" cy="604" r="8" fill="#c41e24"/>

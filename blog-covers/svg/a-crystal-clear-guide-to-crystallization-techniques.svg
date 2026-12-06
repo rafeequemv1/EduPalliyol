@@ -1,0 +1,47 @@
+<!-- ground shadow -->
+<ellipse cx="820" cy="728" rx="340" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- beaker print shadow + body -->
+<path d="M600 230 V670 a40 40 0 0 0 40 40 H960 a40 40 0 0 0 40 -40 V230 Z" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<path d="M600 230 V670 a40 40 0 0 0 40 40 H960 a40 40 0 0 0 40 -40 V230 Z" fill="#ffffff"/>
+<!-- liquid -->
+<path d="M603 350 C 680 335, 740 365, 800 350 S 920 335, 997 350 V670 a37 37 0 0 1 -37 37 H640 a37 37 0 0 1 -37 -37 Z" fill="#9cc3ee"/>
+<!-- crystals -->
+<g stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round">
+<g transform="translate(790 672) rotate(-48) scale(0.98)"><polygon points="-30,0 -30,-150 0,-196 30,-150 30,0" fill="#ffd699"/><line x1="0" y1="-196" x2="0" y2="0" stroke-width="4"/></g>
+<g transform="translate(800 672) rotate(46) scale(1.04)"><polygon points="-30,0 -30,-150 0,-196 30,-150 30,0" fill="#dbe9fb"/><line x1="0" y1="-196" x2="0" y2="0" stroke-width="4"/></g>
+<g transform="translate(790 672) rotate(-22) scale(1.30)"><polygon points="-30,0 -30,-150 0,-196 30,-150 30,0" fill="#ffffff"/><line x1="0" y1="-196" x2="0" y2="0" stroke-width="4"/></g>
+<g transform="translate(812 672) rotate(20) scale(1.33)"><polygon points="-30,0 -30,-150 0,-196 30,-150 30,0" fill="#ffd699"/><line x1="0" y1="-196" x2="0" y2="0" stroke-width="4"/></g>
+<g transform="translate(800 672) rotate(0) scale(1.59)"><polygon points="-30,0 -30,-150 0,-196 30,-150 30,0" fill="#dbe9fb"/><line x1="0" y1="-196" x2="0" y2="0" stroke-width="4"/></g>
+</g>
+<!-- crystal bed -->
+<path d="M603 672 C 700 636, 900 636, 997 672 V670 a37 37 0 0 1 -37 37 H640 a37 37 0 0 1 -37 -37 Z" fill="#3f74b5"/>
+<path d="M603 672 C 700 636, 900 636, 997 672" fill="none" stroke="#0b2c4b" stroke-width="4"/>
+<!-- tiny nucleating seeds -->
+<g fill="#ffffff" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round">
+<polygon points="650,470 662,456 674,470 662,484"/><polygon points="940,440 950,428 960,440 950,452"/><polygon points="690,400 698,390 706,400 698,410"/>
+</g>
+<g fill="#ffffff" opacity="0.8"><circle cx="905" cy="620" r="8"/><circle cx="660" cy="640" r="6"/><circle cx="950" cy="460" r="5"/></g>
+<!-- beaker outline, lip and graduations -->
+<path d="M584 222 Q600 222 600 240 V670 a40 40 0 0 0 40 40 H960 a40 40 0 0 0 40 -40 V240 Q1000 222 1016 222" fill="none" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#0b2c4b" stroke-width="4" stroke-linecap="round">
+<line x1="600" y1="300" x2="640" y2="300"/><line x1="600" y1="360" x2="626" y2="360"/>
+</g>
+<!-- evaporation wisps -->
+<g fill="none" stroke="#9cc3ee" stroke-width="6" stroke-linecap="round">
+<path d="M720 190 c -20 -25, 20 -40, 0 -70"/><path d="M800 180 c -20 -25, 20 -40, 0 -70"/><path d="M880 190 c -20 -25, 20 -40, 0 -70"/>
+</g>
+<!-- thermometer (cooling) -->
+<rect x="1082" y="270" width="36" height="300" rx="18" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<rect x="1082" y="270" width="36" height="300" rx="18" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<rect x="1092" y="470" width="16" height="110" rx="8" fill="#3f74b5"/>
+<circle cx="1100" cy="600" r="36" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="1090" cy="590" r="8" fill="#ffffff" opacity="0.8"/>
+<path d="M1170 300 V400 M1148 378 L1170 402 L1192 378" fill="none" stroke="#ff9d01" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- floating crystal sparkles -->
+<g stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round">
+<polygon points="470,360 494,320 518,360 494,400" fill="#ffd699"/>
+<polygon points="520,500 534,478 548,500 534,522" fill="#9cc3ee"/>
+</g>
+<path d="M1150 180 l8 -20 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8 z" fill="#ff9d01"/>
+<circle cx="450" cy="240" r="8" fill="#3f74b5"/>
+<circle cx="1150" cy="690" r="7" fill="#c41e24"/>

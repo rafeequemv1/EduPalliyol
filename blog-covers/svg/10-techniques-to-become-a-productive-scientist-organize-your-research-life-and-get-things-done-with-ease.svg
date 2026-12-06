@@ -1,0 +1,62 @@
+<!-- ground shadow -->
+<ellipse cx="800" cy="716" rx="360" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- clipboard -->
+<rect x="490" y="160" width="330" height="540" rx="28" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="490" y="160" width="330" height="540" rx="28" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
+<rect x="520" y="200" width="270" height="470" rx="12" fill="#ffffff" stroke="#0b2c4b" stroke-width="5"/>
+<rect x="590" y="134" width="130" height="58" rx="16" fill="#ffd699" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="655" cy="152" r="9" fill="#ffffff" stroke="#0b2c4b" stroke-width="4"/>
+<!-- checklist rows -->
+<g stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round">
+  <rect x="548" y="246" width="50" height="50" rx="10" fill="#dbe9fb"/>
+  <rect x="548" y="346" width="50" height="50" rx="10" fill="#dbe9fb"/>
+  <rect x="548" y="446" width="50" height="50" rx="10" fill="#dbe9fb"/>
+  <rect x="548" y="546" width="50" height="50" rx="10" fill="#ffffff"/>
+</g>
+<g fill="none" stroke="#ff9d01" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="556,270 570,286 606,238"/>
+  <polyline points="556,370 570,386 606,338"/>
+  <polyline points="556,470 570,486 606,438"/>
+</g>
+<g stroke-linecap="round" stroke-width="10">
+  <line x1="622" y1="262" x2="760" y2="262" stroke="#9cc3ee"/>
+  <line x1="622" y1="284" x2="720" y2="284" stroke="#dbe9fb"/>
+  <line x1="622" y1="362" x2="740" y2="362" stroke="#9cc3ee"/>
+  <line x1="622" y1="384" x2="700" y2="384" stroke="#dbe9fb"/>
+  <line x1="622" y1="462" x2="760" y2="462" stroke="#9cc3ee"/>
+  <line x1="622" y1="484" x2="690" y2="484" stroke="#dbe9fb"/>
+  <line x1="622" y1="562" x2="750" y2="562" stroke="#0b2c4b"/>
+  <line x1="622" y1="584" x2="710" y2="584" stroke="#9cc3ee"/>
+</g>
+<!-- alarm clock -->
+<g transform="translate(990 500)">
+  <line x1="-70" y1="110" x2="-90" y2="150" stroke="#0b2c4b" stroke-width="8" stroke-linecap="round"/>
+  <line x1="70" y1="110" x2="90" y2="150" stroke="#0b2c4b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M-118 -84 a52 52 0 0 1 74 -38 Z" fill="#ff9d01" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M118 -84 a52 52 0 0 0 -74 -38 Z" fill="#ff9d01" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="10" cy="10" r="130" fill="#0b2c4b" opacity="0.12"/>
+  <circle cx="0" cy="0" r="130" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+  <circle cx="0" cy="0" r="104" fill="#dbe9fb"/>
+  <path d="M0 0 L0 -104 A104 104 0 0 1 90 52 Z" fill="#ffd699"/>
+  <g stroke="#0b2c4b" stroke-width="6" stroke-linecap="round">
+    <line x1="0" y1="-92" x2="0" y2="-78"/><line x1="92" y1="0" x2="78" y2="0"/>
+    <line x1="0" y1="92" x2="0" y2="78"/><line x1="-92" y1="0" x2="-78" y2="0"/>
+  </g>
+  <line x1="0" y1="0" x2="0" y2="-62" stroke="#0b2c4b" stroke-width="8" stroke-linecap="round"/>
+  <line x1="0" y1="0" x2="48" y2="28" stroke="#3f74b5" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="0" cy="0" r="11" fill="#c41e24"/>
+</g>
+<!-- target -->
+<g transform="translate(1040 230)">
+  <circle cx="0" cy="0" r="62" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+  <circle cx="0" cy="0" r="40" fill="#9cc3ee"/>
+  <circle cx="0" cy="0" r="18" fill="#3f74b5"/>
+  <line x1="0" y1="0" x2="74" y2="-60" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M70 -56 l28 -10 l-6 -20 Z" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="0" cy="0" r="6" fill="#0b2c4b"/>
+</g>
+<!-- sparkles -->
+<path d="M420 300 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M440 470 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="890" cy="300" r="9" fill="#ff9d01"/>
+<circle cx="1200" cy="420" r="10" fill="#3f74b5"/>

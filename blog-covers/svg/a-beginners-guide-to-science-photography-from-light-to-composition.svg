@@ -1,0 +1,59 @@
+<ellipse cx="800" cy="722" rx="400" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- camera -->
+<rect x="480" y="320" width="640" height="370" rx="44" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<g stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M690 320 L720 250 H880 L910 320 Z" fill="#9cc3ee"/>
+  <rect x="530" y="290" width="80" height="34" rx="10" fill="#ff9d01"/>
+  <rect x="990" y="296" width="70" height="28" rx="10" fill="#dbe9fb"/>
+  <rect x="480" y="320" width="640" height="370" rx="44" fill="#ffffff"/>
+  <rect x="760" y="268" width="80" height="34" rx="10" fill="#0b2c4b"/>
+  <!-- LCD -->
+  <rect x="530" y="370" width="430" height="270" rx="18" fill="#0b2c4b"/>
+  <!-- controls -->
+  <circle cx="1040" cy="440" r="38" fill="#dbe9fb"/>
+  <circle cx="1040" cy="440" r="14" fill="#3f74b5"/>
+  <circle cx="1040" cy="545" r="18" fill="#ffd699"/>
+  <circle cx="1040" cy="608" r="12" fill="#ffffff" stroke-width="4"/>
+</g>
+<!-- rule of thirds grid -->
+<g stroke="#ffffff" stroke-width="3" opacity="0.3">
+  <line x1="673" y1="380" x2="673" y2="630"/><line x1="817" y1="380" x2="817" y2="630"/>
+  <line x1="540" y1="460" x2="950" y2="460"/><line x1="540" y1="550" x2="950" y2="550"/>
+</g>
+<!-- flask on screen -->
+<g stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M800 548 L789 548 L748 610 a8 8 0 0 0 7 12 H845 a8 8 0 0 0 7 -12 L811 548 Z" fill="#ff9d01" stroke="none"/>
+  <path d="M788 430 V490 L742 606 a10 10 0 0 0 9 14 H849 a10 10 0 0 0 9 -14 L812 490 V430" fill="none"/>
+  <line x1="780" y1="430" x2="820" y2="430"/>
+</g>
+<circle cx="785" cy="585" r="6" fill="#ffffff"/><circle cx="812" cy="600" r="4" fill="#ffffff"/>
+<!-- focus brackets -->
+<g fill="none" stroke="#ff9d01" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="720,435 720,410 745,410"/><polyline points="855,410 880,410 880,435"/>
+  <polyline points="720,600 720,625 745,625"/><polyline points="855,625 880,625 880,600"/>
+</g>
+<circle cx="560" cy="395" r="7" fill="#c41e24"/>
+<!-- light bulb -->
+<g stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M430 230 a52 52 0 1 1 70 0 c-10 10 -12 20 -12 34 h-46 c0 -14 -2 -24 -12 -34 z" fill="#ffd699" transform="translate(-30 -40)"/>
+  <rect x="412" y="227" width="46" height="24" rx="8" fill="#9cc3ee"/>
+  <line x1="372" y1="110" x2="358" y2="96" stroke="#ff9d01"/>
+  <line x1="435" y1="88" x2="435" y2="70" stroke="#ff9d01"/>
+  <line x1="498" y1="110" x2="512" y2="96" stroke="#ff9d01"/>
+</g>
+<!-- aperture icon -->
+<g transform="translate(1180 200)" stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <circle r="58" fill="#0b2c4b" opacity="0.12" stroke="none" transform="translate(8 8)"/>
+  <circle r="58" fill="#3f74b5" stroke-width="6"/>
+  <polygon points="0,-24 20.8,-12 20.8,12 0,24 -20.8,12 -20.8,-12" fill="#dbe9fb" stroke-width="4"/>
+  <g stroke="#ffffff" stroke-width="4">
+    <line x1="0" y1="-24" x2="30" y2="-48"/><line x1="20.8" y1="-12" x2="56" y2="-12"/>
+    <line x1="20.8" y1="12" x2="26" y2="50"/><line x1="0" y1="24" x2="-30" y2="48"/>
+    <line x1="-20.8" y1="12" x2="-56" y2="12"/><line x1="-20.8" y1="-12" x2="-26" y2="-50"/>
+  </g>
+</g>
+<!-- sparkles -->
+<path d="M640 180 l9 -24 l9 24 l24 9 l-24 9 l-9 24 l-9 -24 l-24 -9 z" fill="#ff9d01"/>
+<path d="M1190 650 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="960" cy="200" r="8" fill="#3f74b5"/>
+<circle cx="420" cy="620" r="8" fill="#ff9d01"/>

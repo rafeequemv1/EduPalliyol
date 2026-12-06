@@ -1,0 +1,37 @@
+<ellipse cx="800" cy="700" rx="400" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- layer stack -->
+<rect x="550" y="170" width="580" height="420" rx="24" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6"/>
+<rect x="510" y="210" width="580" height="420" rx="24" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6"/>
+<rect x="470" y="250" width="580" height="420" rx="24" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="470" y="250" width="580" height="420" rx="24" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<!-- panel -->
+<rect x="510" y="290" width="500" height="340" rx="8" fill="#dbe9fb"/>
+<g stroke="#ffffff" stroke-width="4">
+  <line x1="610" y1="290" x2="610" y2="630"/><line x1="710" y1="290" x2="710" y2="630"/><line x1="810" y1="290" x2="810" y2="630"/><line x1="910" y1="290" x2="910" y2="630"/>
+  <line x1="510" y1="375" x2="1010" y2="375"/><line x1="510" y1="460" x2="1010" y2="460"/><line x1="510" y1="545" x2="1010" y2="545"/>
+</g>
+<!-- ribbon + smooth -->
+<path d="M530 560 C 640 530, 720 440, 800 400 S 940 295, 990 285 L990 355 C 950 362, 870 445, 800 462 S 640 600, 530 622 Z" fill="#9cc3ee" opacity="0.7"/>
+<path d="M530 592 C 640 563, 720 472, 800 431 S 940 328, 990 320" fill="none" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round"/>
+<!-- points -->
+<g stroke="#0b2c4b" stroke-width="4">
+  <circle cx="560" cy="560" r="14" fill="#ff9d01"/><circle cx="625" cy="545" r="14" fill="#ff9d01"/><circle cx="700" cy="495" r="14" fill="#ff9d01"/><circle cx="765" cy="440" r="14" fill="#ff9d01"/><circle cx="850" cy="400" r="14" fill="#ff9d01"/><circle cx="925" cy="345" r="14" fill="#ff9d01"/><circle cx="975" cy="305" r="14" fill="#ff9d01"/>
+  <circle cx="585" cy="605" r="14" fill="#3f74b5"/><circle cx="655" cy="520" r="14" fill="#3f74b5"/><circle cx="735" cy="480" r="14" fill="#3f74b5"/><circle cx="805" cy="462" r="14" fill="#3f74b5"/><circle cx="880" cy="378" r="14" fill="#3f74b5"/><circle cx="900" cy="418" r="14" fill="#3f74b5"/><circle cx="960" cy="345" r="14" fill="#3f74b5"/>
+</g>
+<circle cx="975" cy="305" r="5" fill="#c41e24" stroke="none"/>
+<!-- DNA helix -->
+<g stroke="#0b2c4b" stroke-linecap="round">
+  <line x1="1162" y1="418" x2="1208" y2="418" stroke-width="4"/>
+  <line x1="1162" y1="442" x2="1208" y2="442" stroke-width="4"/>
+  <line x1="1162" y1="518" x2="1208" y2="518" stroke-width="4"/>
+  <line x1="1162" y1="542" x2="1208" y2="542" stroke-width="4"/>
+  <line x1="1162" y1="618" x2="1208" y2="618" stroke-width="4"/>
+  <line x1="1162" y1="642" x2="1208" y2="642" stroke-width="4"/>
+  <path d="M1185 380 C 1225 405, 1225 455, 1185 480 C 1145 505, 1145 555, 1185 580 C 1225 605, 1225 655, 1185 680" fill="none" stroke="#ff9d01" stroke-width="8"/>
+  <path d="M1185 380 C 1145 405, 1145 455, 1185 480 C 1225 505, 1225 555, 1185 580 C 1145 605, 1145 655, 1185 680" fill="none" stroke="#3f74b5" stroke-width="8"/>
+</g>
+<!-- sparkles -->
+<path d="M440 190 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M410 290 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1180" cy="150" r="9" fill="#ff9d01"/>
+<circle cx="420" cy="720" r="10" fill="#3f74b5"/>

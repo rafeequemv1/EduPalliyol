@@ -1,0 +1,46 @@
+<ellipse cx="800" cy="702" rx="400" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- magnifier -->
+<g stroke-linecap="round">
+  <line x1="612" y1="385" x2="580" y2="470" stroke="#0b2c4b" stroke-width="30"/>
+  <line x1="612" y1="385" x2="580" y2="470" stroke="#3f74b5" stroke-width="18"/>
+</g>
+<circle cx="650" cy="310" r="78" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="650" cy="310" r="62" fill="none" stroke="#3f74b5" stroke-width="8"/>
+<path d="M612 290 a42 42 0 0 1 30 -30" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+<!-- pencil -->
+<g transform="translate(790 170) rotate(8)" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="-20" y="56" width="40" height="260" fill="#3f74b5"/>
+  <line x1="-20" y1="90" x2="20" y2="90" stroke-width="4"/>
+  <polygon points="0,0 20,56 -20,56" fill="#ffd699"/>
+  <polygon points="0,0 7,20 -7,20" fill="#0b2c4b" stroke-width="3"/>
+</g>
+<!-- molecule card -->
+<g transform="rotate(10 915 310)" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="840" y="230" width="150" height="250" rx="18" fill="#0b2c4b" opacity="0.12" stroke="none" transform="translate(9 9)"/>
+  <rect x="840" y="230" width="150" height="250" rx="18" fill="#ffffff"/>
+  <polygon points="915,265 949.6,285 949.6,325 915,345 880.4,325 880.4,285" fill="#ffd699" stroke-width="5"/>
+  <circle cx="915" cy="305" r="20" fill="none" stroke-width="4"/>
+  <line x1="949.6" y1="285" x2="975" y2="268" stroke-width="5"/>
+  <circle cx="975" cy="268" r="9" fill="#ff9d01" stroke-width="4"/>
+</g>
+<!-- ruler -->
+<g transform="rotate(-14 1045 420)" stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="1015" y="250" width="62" height="250" rx="10" fill="#9cc3ee" stroke-width="6"/>
+  <g stroke-width="4"><line x1="1015" y1="280" x2="1045" y2="280"/><line x1="1015" y1="305" x2="1033" y2="305"/><line x1="1015" y1="330" x2="1045" y2="330"/><line x1="1015" y1="355" x2="1033" y2="355"/><line x1="1015" y1="380" x2="1045" y2="380"/><line x1="1015" y1="405" x2="1033" y2="405"/></g>
+</g>
+<!-- toolbox -->
+<path d="M480 440 H1120 L1090 680 H510 Z" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<g stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M480 440 H1120 L1090 680 H510 Z" fill="#ff9d01"/>
+  <rect x="462" y="418" width="676" height="46" rx="16" fill="#ffd699"/>
+  <rect x="760" y="490" width="80" height="54" rx="12" fill="#0b2c4b"/>
+  <circle cx="800" cy="517" r="9" fill="#ffd699" stroke="none"/>
+  <line x1="530" y1="620" x2="1070" y2="620" stroke-width="4" opacity="0.5"/>
+</g>
+<g fill="#0b2c4b"><circle cx="540" cy="500" r="8"/><circle cx="1060" cy="500" r="8"/></g>
+<!-- sparkles -->
+<path d="M1130 250 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M480 200 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1000" cy="160" r="8" fill="#3f74b5"/>
+<circle cx="420" cy="370" r="9" fill="#ff9d01"/>
+<circle cx="1180" cy="620" r="7" fill="#c41e24"/>
