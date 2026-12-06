@@ -1,0 +1,13 @@
+1	unlocking-the-molecular-world-a-beginners-guide-to-mass-spectrometry
+5	moldraw-free-chemistry-tools-complete-guide
+10	whait-is-pseudopotentials-in-quantum-espresso-a-comprehensive-guide
+14	why-ggplot2-is-your-key-to-mastering-bioinformatics-data-visualization
+18	learn-science-video-production-in-our-7-day-online-workshop-for-researchers
+22	zotero-tutorial-a-comprehensive-guide-to-reference-management-for-scientists-and-engineers
+26	48-websites-for-postdoc-opportunities-with-funding
+30	scientific-illustration-courses
+34	5-top-free-alternatives-to-biorender-for-scientific-illustrations
+38	what-is-nmr-spectroscopy-your-ultimate-guide-to-the-molecular-fingerprint
+42	zotero-vs-mendeley-the-ultimate-reference-manager-showdown-for-researchers-in-2025
+46	comprehensive-comparison-of-litmap-and-research-rabbit-for-researchers
+50	best-graphpad-prism-alternatives-in-2026-10-powerful-tools-for-scientific-data-analysis-and-publication-ready-graphs

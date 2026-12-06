@@ -1,0 +1,47 @@
+<defs>
+  <linearGradient id="uv-beam" x1="0" x2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd699"/>
+  </linearGradient>
+  <linearGradient id="uv-spec" x1="0" x2="1">
+    <stop offset="0" stop-color="#3f74b5"/><stop offset="0.35" stop-color="#9cc3ee"/>
+    <stop offset="0.6" stop-color="#ffd699"/><stop offset="0.85" stop-color="#ff9d01"/><stop offset="1" stop-color="#c41e24"/>
+  </linearGradient>
+</defs>
+<!-- ground shadow -->
+<ellipse cx="800" cy="690" rx="420" ry="26" fill="#0b2c4b" opacity="0.08"/>
+<!-- lamp -->
+<rect x="400" y="470" width="130" height="200" rx="22" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="400" y="470" width="130" height="200" rx="22" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="465" cy="540" r="38" fill="#ffd699" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="465" cy="540" r="14" fill="#ff9d01"/>
+<line x1="430" y1="620" x2="500" y2="620" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<line x1="430" y1="640" x2="480" y2="640" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<!-- beam to cuvette -->
+<polygon points="503,530 700,520 700,560 503,550" fill="url(#uv-beam)" opacity="0.95"/>
+<!-- cuvette -->
+<rect x="700" y="420" width="110" height="250" rx="10" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="700" y="420" width="110" height="250" rx="10" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M706 520 H804 V656 a8 8 0 0 1 -8 8 H714 a8 8 0 0 1 -8 -8 Z" fill="#9cc3ee"/>
+<circle cx="735" cy="580" r="9" fill="#ffffff" opacity="0.8"/>
+<circle cx="770" cy="620" r="6" fill="#ffffff" opacity="0.8"/>
+<circle cx="760" cy="555" r="5" fill="#ffffff" opacity="0.8"/>
+<line x1="700" y1="520" x2="810" y2="520" stroke="#0b2c4b" stroke-width="4"/>
+<!-- transmitted beam to prism -->
+<polygon points="810,530 905,535 905,548 810,552" fill="#ffd699" opacity="0.9"/>
+<!-- prism -->
+<polygon points="900,640 990,470 1080,640" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<polygon points="900,640 990,470 1080,640" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<!-- dispersed spectrum fan -->
+<polygon points="1010,545 1220,420 1220,600" fill="url(#uv-spec)" opacity="0.9"/>
+<!-- detector / absorbance chart card -->
+<rect x="880" y="180" width="330" height="210" rx="20" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="880" y="180" width="330" height="210" rx="20" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<polyline points="910,350 1180,350" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<polyline points="910,350 910,210" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<path d="M915 340 C 960 335, 975 230, 1015 230 S 1060 330, 1095 300 S 1140 250, 1175 335" fill="none" stroke="#ff9d01" stroke-width="7" stroke-linecap="round"/>
+<circle cx="1015" cy="230" r="9" fill="#c41e24"/>
+<!-- sparkles -->
+<path d="M560 330 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M640 250 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1240" cy="700" r="10" fill="#3f74b5"/>
+<circle cx="380" cy="400" r="8" fill="#ff9d01"/>

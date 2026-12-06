@@ -1,0 +1,366 @@
+[
+  {
+    "id": "01a246ba-6bb5-7765-96b5-975c56670b75",
+    "slug": "alphafold-visual-guide",
+    "title": "AlphaFold Explained: A Visual, Step-by-Step Guide for Researchers",
+    "updatedAt": "2026-12-05T15:37:43.98781Z",
+    "excerpt": "What AlphaFold is, how to read pLDDT and PAE, and how to use AlphaFold DB, AlphaFold Server and the GitHub code, with screenshots and animations."
+  },
+  {
+    "id": "01a23157-bb27-765d-8b1e-fdb62e1b5158",
+    "slug": "unlocking-the-molecular-world-a-beginners-guide-to-mass-spectrometry",
+    "title": "Beginner’s Guide to Mass Spectrometry: Theory, Instrumentation and Applications",
+    "updatedAt": "2026-12-02T16:14:48.192535Z",
+    "excerpt": "Discover how Mass Spectrometry works in this easy-to-understand guide. Learn about ionization, mass analysis, and how scientists weigh individual atoms to solve crimes and cure diseases."
+  },
+  {
+    "id": "01a2315a-2df5-70b9-bce4-b1c802da2721",
+    "slug": "unlocking-the-atomic-blueprint-a-beginners-guide-to-powder-xrd",
+    "title": "A Beginner’s Guide to Powder X-ray Diffraction (XRD)",
+    "updatedAt": "2026-12-02T16:14:36.178042Z",
+    "excerpt": "Discover the power of Powder XRD! This beginner's guide explains how X-rays \"fingerprint\" crystalline materials to reveal their atomic structure, from Bragg's Law to real-world industrial uses"
+  },
+  {
+    "id": "01a2315c-d0d5-7b19-adea-1427d7cd53b9",
+    "slug": "understanding-the-types-of-gels-used-in-electrophoresis",
+    "title": "Understanding the Types of Gels Used in Electrophoresis",
+    "updatedAt": "2026-12-02T16:14:24.524769Z",
+    "excerpt": "Gel Electrophoresis uses agarose and polyacrylamide gels to separate DNA, RNA, and proteins based on size and resolution for accurate lab results."
+  },
+  {
+    "id": "01a23156-010f-7ec6-a6a8-152be9aba9ff",
+    "slug": "the-tiny-tech-revolution-a-beginners-guide-to-quantum-dots",
+    "title": "The Tiny Tech Revolution: A Beginner’s Guide to Quantum Dots",
+    "updatedAt": "2026-12-02T16:14:12.250814Z",
+    "excerpt": "Explore how quantum dots, or \"artificial atoms,\" use quantum confinement to revolutionize displays, medicine, and energy. A guide to the tiny crystals shaping our high-tech future."
+  },
+  {
+    "id": "01a2315d-26fe-71f4-8f41-cd17fea1235b",
+    "slug": "moldraw-free-chemistry-tools-complete-guide",
+    "title": "MolDraw Free Chemistry Tools, Complete Guide",
+    "updatedAt": "2026-12-02T16:14:00.335304Z",
+    "excerpt": "Free tools for chemistry students and researchers from moldraw.com"
+  },
+  {
+    "id": "01a23155-84d8-7e89-9ef1-1e9842782764",
+    "slug": "introduction-to-uv-visible-spectroscopy",
+    "title": "A Beginner’s Guide to UV-Visible Spectroscopy: Principles, Instrumentation, and Applications",
+    "updatedAt": "2026-12-02T16:13:48.568018Z",
+    "excerpt": "Discover the principles of UV-Vis spectroscopy, from electronic transitions to the Beer-Lambert Law. Explore key applications."
+  },
+  {
+    "id": "01a23154-baeb-7c4d-ba2e-7825a734fdea",
+    "slug": "design-beautiful-research-posters-in-minutes-posterscientistcom",
+    "title": "Design Beautiful Research Posters in Minutes",
+    "updatedAt": "2026-12-02T16:13:37.538418Z",
+    "excerpt": "Create professional scientific and academic research posters with customizable templates. Edit colors, fonts, layouts, and export to PowerPoint in minutes."
+  },
+  {
+    "id": "01a23154-f9a0-7e00-b82c-b7db2a4a494b",
+    "slug": "claude-for-science-the-ai-workbench-to-revolutionize-scientific-research",
+    "title": "Claude for Science: The AI Workbench To Revolutionize Scientific Research",
+    "updatedAt": "2026-12-02T16:13:26.518268Z",
+    "excerpt": "Claude Science: Features, Benefits, Pricing, Use Cases, and Complete Guide"
+  },
+  {
+    "id": "01a23159-0c92-704e-8e2f-b8a4a69eb1c1",
+    "slug": "a-crystal-clear-guide-to-crystallization-techniques",
+    "title": "A Crystal Clear Guide to Crystallization Techniques",
+    "updatedAt": "2026-12-02T16:13:14.973261Z",
+    "excerpt": "Master crystallization: from supersaturation to nucleation. Explore cooling, evaporative, antisolvent, and reactive methods for high-purity yields in pharma and industrial chemical research."
+  },
+  {
+    "id": "01a23156-3cc0-73e4-9888-ab36c57048ca",
+    "slug": "whait-is-pseudopotentials-in-quantum-espresso-a-comprehensive-guide",
+    "title": "What is Pseudopotentials in Quantum Espresso: A Comprehensive Guide",
+    "updatedAt": "2026-12-02T16:12:27.960053Z",
+    "excerpt": "Master pseudopotentials in Quantum Espresso. Learn about NC, USPP, and PAW types, naming conventions, and implementation tips for accurate DFT calculations."
+  },
+  {
+    "id": "01a2314f-1d64-7415-a2ed-4832a01dd847",
+    "slug": "the-best-guis-for-quantum-espresso-a-complete-overview",
+    "title": "The Best GUIs for Quantum Espresso: A Complete Overview",
+    "updatedAt": "2026-12-02T16:12:16.990421Z",
+    "excerpt": "Best GUIs for Quantum Espresso, including Burai, PWgui, VESTA, and XCrySDen. Learn how these visual tools simplify DFT input generation, structure building, and post-processing."
+  },
+  {
+    "id": "01a23157-fa4b-7c01-9b14-52e88c85b2b1",
+    "slug": "adobe-illustrator-brushes-for-scientific-illustrations",
+    "title": "Adobe Illustrator Brushes for Scientific Illustrations",
+    "updatedAt": "2026-12-02T16:12:06.09423Z",
+    "excerpt": "Discover how to use and create custom Adobe Illustrator brushes for scientific illustrations. Perfect for drawing DNA, cells, tissues, and more with speed, accuracy, and style."
+  },
+  {
+    "id": "01a23154-d7da-773b-845f-a44e3ce873cf",
+    "slug": "create-gold-materials-in-blender-a-step-by-step-guide",
+    "title": "Create Gold Materials in Blender: A Step-by-Step Guide",
+    "updatedAt": "2026-12-02T16:11:55.256917Z",
+    "excerpt": "Learn how to create realistic gold materials in Blender with this simple step-by-step guide."
+  },
+  {
+    "id": "01a23155-559b-7ada-8b98-aa98652810b2",
+    "slug": "why-ggplot2-is-your-key-to-mastering-bioinformatics-data-visualization",
+    "title": "Why ggplot2 Is Your Key to Mastering Bioinformatics Data Visualization",
+    "updatedAt": "2026-12-02T16:11:44.434113Z",
+    "excerpt": "Learn about ggplot2 for creating beautiful graphs ad plots for your bioinformatics research."
+  },
+  {
+    "id": "01a23159-508b-7155-b9aa-7f43bf046de9",
+    "slug": "10-techniques-to-become-a-productive-scientist-organize-your-research-life-and-get-things-done-with-ease",
+    "title": "10 Techniques to Become a Productive Scientist: Organize Your Research Life and Get Things Done with Ease",
+    "updatedAt": "2026-12-02T16:11:33.302929Z",
+    "excerpt": "10 science-backed tips to boost scientist productivity—S.M.A.R.T. goals, time-blocking, and more for PhDs, postdocs, and PIs"
+  },
+  {
+    "id": "01a2315a-5807-7efc-b724-622cfa87fb5a",
+    "slug": "top-40-websites-to-download-research-papers-for-free-in-2025",
+    "title": "Top 40 Websites to Download Research Papers for Free in 2026",
+    "updatedAt": "2026-12-02T16:11:21.850991Z",
+    "excerpt": "Top 40 websites to download research papers free in 2025—Sci-Hub, ResearchGate, and more, verified and categorized for easy access."
+  },
+  {
+    "id": "01a23155-3cbb-7533-a758-a06592ed9655",
+    "slug": "litmap-free-alternative-download-research-papers-for-free-oceanofpaperscom",
+    "title": "Free Litmap Alternative: Download Research Papers with Ocean of Papers",
+    "updatedAt": "2026-12-02T16:11:10.887268Z",
+    "excerpt": "Use the Oceanofpapers article downloader to find and download research papers for free legally. This 4-step guide shows you exactly how to download articles for free and manage your citations easily."
+  },
+  {
+    "id": "01a23156-dbe3-7071-9b31-5b9aea60958d",
+    "slug": "learn-science-video-production-in-our-7-day-online-workshop-for-researchers",
+    "title": "Learn Science Video Production in Our 7-Day Online Workshop for Researchers",
+    "updatedAt": "2026-12-02T16:10:27.096639Z",
+    "excerpt": "Master science video production in 7 days! Join our hands-on online workshop for researchers. Learn scripting, filming, editing, AI tools, and create a certified, publication-ready science video."
+  },
+  {
+    "id": "01a23156-694c-7627-94bf-481ee6231c01",
+    "slug": "how-to-make-a-good-scientific-poster-a-step-by-step-guide",
+    "title": "How to Make a Good Scientific Poster: A Step-by-Step Guide",
+    "updatedAt": "2026-12-02T16:10:15.810178Z",
+    "excerpt": "Unlock the secrets to creating an impactful scientific poster with this step-by-step guide on how to make good scientific poster. Impress your peers and showcase your research effectively!"
+  },
+  {
+    "id": "01a23155-cad9-7e32-978a-6e214c1071ef",
+    "slug": "a-beginners-guide-to-science-photography-from-light-to-composition",
+    "title": "A Beginner’s Guide to Science Photography: From Light to Composition",
+    "updatedAt": "2026-12-02T16:10:02.35334Z",
+    "excerpt": "This beginner’s guide to science photography explores how to use light, composition, and smartphone settings to visually communicate scientific ideas."
+  },
+  {
+    "id": "01a23158-d03a-7528-8462-a5e2533da221",
+    "slug": "12-top-free-ai-powered-tools-to-simplify-your-literature-review-in-2025",
+    "title": "12 Top Free AI-Powered Tools to Simplify Your Literature Review in 2026",
+    "updatedAt": "2026-12-02T16:09:51.020803Z",
+    "excerpt": "12 AI-powered tools to simplify your literature review in 2025 offering automated searches, summaries, and insights for researchers."
+  },
+  {
+    "id": "01a2315f-0f9c-7ebc-9a97-ab553e7ca47d",
+    "slug": "zotero-tutorial-a-comprehensive-guide-to-reference-management-for-scientists-and-engineers",
+    "title": "Zotero Tutorial: A Comprehensive Guide to Reference Management for Scientists and Engineers",
+    "updatedAt": "2026-12-02T16:09:39.949452Z",
+    "excerpt": "Discover step-by-step instructions to download Zotero, organize references, add citations in Microsoft Word, and manage citation styles, perfect for science researchers and engineers."
+  },
+  {
+    "id": "01a23159-3be2-7fbf-a522-bbbc45f89d4f",
+    "slug": "transform-research-papers-into-interactive-mind-maps-with-free-tools",
+    "title": "Convert Research Papers into Interactive Mind Maps with Free Tools",
+    "updatedAt": "2026-12-02T16:09:26.378871Z",
+    "excerpt": "Convert research papers into interactive mind maps using ChatGPT and Markmap.js. Save time, simplify complex ideas, and boost research productivity with this free, easy workflow."
+  },
+  {
+    "id": "01a23159-3a9a-7740-a134-a27d0da3075d",
+    "slug": "free-tools-for-science-researchers-published-by-scidart-academy",
+    "title": "Free Tools for Science Researchers published by Scidart Academy",
+    "updatedAt": "2026-12-02T16:09:15.392008Z",
+    "excerpt": "Streamline your scientific workflow with 5 free tools by Scidart Academy. Discover reliable solutions for literature search, chemical drawing, and figure creation today.\""
+  },
+  {
+    "id": "01a23156-82f8-798f-a09a-7b39298597c7",
+    "slug": "enhance-your-academic-research-with-elsevier-researcher-academys-free-resources",
+    "title": "Enhance Your Academic Research with Elsevier Researcher Academy’s Free Resources",
+    "updatedAt": "2026-12-02T16:09:03.120691Z",
+    "excerpt": "Mastering literature reviews and identifying research gaps to leveraging generative AI and securing funding."
+  },
+  {
+    "id": "01a23158-136a-78c5-8f8c-ffa8ad9418d1",
+    "slug": "48-websites-for-postdoc-opportunities-with-funding",
+    "title": "48 websites for postdoc opportunities (with funding)",
+    "updatedAt": "2026-12-02T16:08:21.560679Z",
+    "excerpt": "Discover the best global postdoctoral fellowships and jobs in 2025. Explore top opportunities in the USA, Canada, Europe, Asia, and beyond for early-career researchers."
+  },
+  {
+    "id": "01a23154-7ec8-715e-96e2-ba6c613bf935",
+    "slug": "why-your-research-needs-a-professional-science-communicator-and-how-to-hire-one",
+    "title": "Why Your Research Needs a Professional Science Illustrator (and How to Hire One)",
+    "updatedAt": "2026-12-02T16:08:10.221343Z",
+    "excerpt": "Looking to hire a scientific illustrator? Discover how professional visual communication boosts your research impact. Find top talent at SciCommTalent."
+  },
+  {
+    "id": "01a23159-fe21-7ab8-a8ed-b0faf56dcac6",
+    "slug": "scientific-illustration-software-a-comparison-guide",
+    "title": "Scientific Illustration Software: A Comparison Guide",
+    "updatedAt": "2026-12-02T16:07:58.707374Z",
+    "excerpt": "Best scientific illustration software for creating illustrations, graphical abstracts, icons etc. Comparing Adobe Illustrator, Blender, PowerPoint, Inkscape and more for your illustration needs."
+  },
+  {
+    "id": "01a23156-f3e7-71f2-9aff-72640d5d775c",
+    "slug": "scientific-illustration-jobs-career-guide-salary-skills-and-opportunities-in-2026",
+    "title": "Scientific Illustration Jobs: Career Guide, Salary, Skills, and Opportunities in 2026",
+    "updatedAt": "2026-12-02T16:07:45.097953Z",
+    "excerpt": "**Scientific Illustration Jobs: Explore careers, salaries, skills, and opportunities in medical illustration, scientific visualization, research graphics, and science communication.**"
+  },
+  {
+    "id": "01a2315a-0a1a-797d-ba1a-fa6ad05a4eb6",
+    "slug": "scientific-illustration-courses",
+    "title": "10 Scientific Illustration Courses and Programs Worldwide",
+    "updatedAt": "2026-12-02T16:07:33.97798Z",
+    "excerpt": "Explore the courses to learn Scientific Illustration. Learn the art and science behind visually communicating complex concepts !"
+  },
+  {
+    "id": "01a23156-3ac4-7987-ab98-84fc7bfaa2dc",
+    "slug": "free-scientific-illustrations-and-3d-models-for-your-research-needs-or-a-biorender-alternative",
+    "title": "Download Free Scientific Illustrations and 3D Models for Your Research Needs",
+    "updatedAt": "2026-12-02T16:07:23.047205Z",
+    "excerpt": "OpenScienceArt.com is a growing, open repository of scientifically accurate 2D illustrations and 3D models, available for free!"
+  },
+  {
+    "id": "01a2315b-18b3-7843-b387-4b03c0ebff13",
+    "slug": "free-medical-illustrations-and-images-a-resource-for-researchers-doctors-and-educators",
+    "title": "Free Medical Illustrations and Images: A Resource for Researchers, Doctors and Educators",
+    "updatedAt": "2026-12-02T16:07:12.216577Z",
+    "excerpt": "Download 3000 free medical illustrations from Servier Medical Art, perfect for research papers, presentations, and education. A free alternative to Biorender."
+  },
+  {
+    "id": "01a23154-c2f4-7d85-aa8a-356b19fdb50f",
+    "slug": "free-alternative-for-chemdraw",
+    "title": "Free ChemDraw Alternative: MolDraw",
+    "updatedAt": "2026-12-02T16:06:32.211171Z",
+    "excerpt": "Moldraw is a free, open-source molecular drawing tool that lets you easily create, edit, and export chemical structures. A free alternative to chemdraw."
+  },
+  {
+    "id": "01a23155-56f4-7769-a34a-cf0f191ec09e",
+    "slug": "5-top-free-alternatives-to-biorender-for-scientific-illustrations",
+    "title": "5 Top Free Alternatives to BioRender for Scientific Illustrations",
+    "updatedAt": "2026-12-02T16:06:04.974176Z",
+    "excerpt": "Discover the best free biorender alternative resources to create stunning scientific illustrations without breaking the bank."
+  },
+  {
+    "id": "01a23155-b0f7-7b5c-a32c-0ec1c5ab51e2",
+    "slug": "the-2026-guide-to-ai-for-proteins-tools-trends-and-techniques",
+    "title": "The 2026 Guide to AI for Proteins: Tools, Trends, and Techniques",
+    "updatedAt": "2026-12-02T11:05:36.470837Z",
+    "excerpt": "AI protein design, featuring commercial AlphaFold alternatives like Chai-1 and Boltz-2. Explore cutting-edge tools for de novo antibody generation, enzyme engineering, and inverse folding"
+  },
+  {
+    "id": "01a2314f-a396-7399-881d-8ec8b86e1661",
+    "slug": "chemsketch-alternative-7-free-chemical-drawing-tools-to-try-in-2026",
+    "title": "ChemSketch Alternative: 7 Free Chemical Drawing Tools to Try in 2026",
+    "updatedAt": "2026-12-02T11:05:26.147236Z",
+    "excerpt": "ChemSketch Alternative: 7 Free Chemical Drawing Tools in 2026"
+  },
+  {
+    "id": "01a23156-38e4-7727-aa5c-c2102dfad472",
+    "slug": "free-scientific-illustrations-and-images",
+    "title": "10 Websites Offering Free Scientific Illustrations and Images",
+    "updatedAt": "2026-12-02T11:04:50.51922Z",
+    "excerpt": "Explore a list of 12 websites providing free scientific illustration. Create high quality science figures, diagrams, graphic illustrations, icons, templates etc. effortlessly!"
+  },
+  {
+    "id": "01a23156-e21b-723b-8214-f861a1c2dff0",
+    "slug": "what-is-nmr-spectroscopy-your-ultimate-guide-to-the-molecular-fingerprint",
+    "title": "What is NMR Spectroscopy? Your Ultimate Guide to the \"Molecular Fingerprint\"",
+    "updatedAt": "2026-12-02T11:03:37.388066Z",
+    "excerpt": "What is the main use of NMR? NMR is used to determine the 3D structure and purity of molecules. It allows scientists to see how atoms are connected without damaging the sample."
+  },
+  {
+    "id": "01a23156-fe8f-7da3-8025-0725ad547b79",
+    "slug": "comprehensive-comparison-of-paperpal-and-jenni-ai-for-academic-writing-in-2025",
+    "title": "Comprehensive Comparison of Paperpal and Jenni AI for Academic Writing in 2026",
+    "updatedAt": "2026-12-02T11:02:56.2276Z",
+    "excerpt": "Paperpal refines academic papers with grammar and submission tools, perfect for researchers. Jenni AI aids drafting and brainstorming with citations, ideal for students."
+  },
+  {
+    "id": "01a23157-24f4-71f4-97f8-df1424ec9623",
+    "slug": "stop-scrolling-linkedin-10-hidden-academic-job-boards-every-phd-must-know-in-2026",
+    "title": "Stop Scrolling LinkedIn: 10 Hidden Academic Job Boards Every PhD Must Know in 2026",
+    "updatedAt": "2026-12-02T11:02:35.531316Z",
+    "excerpt": "10 job boards every researcher should know to actually find opportunities in academia."
+  },
+  {
+    "id": "01a23157-7229-7aab-8d4b-f2f767f2a37e",
+    "slug": "searching-for-a-molview-alternative-why-moldrawcom-is-the-perfect-companion",
+    "title": "Searching for a MolView Alternative? Why MolDraw.com is the Perfect Companion",
+    "updatedAt": "2026-12-01T12:14:39.54799Z",
+    "excerpt": "MolDraw.com, a powerful chemical sketcher with advanced 2D/3D visualization, reaction mapping, and professional exports."
+  },
+  {
+    "id": "01a23157-a060-755f-a681-cb09794fb8fb",
+    "slug": "zotero-vs-mendeley-the-ultimate-reference-manager-showdown-for-researchers-in-2025",
+    "title": "Zotero vs Mendeley: A detailed comparison",
+    "updatedAt": "2026-12-01T12:14:29.633991Z",
+    "excerpt": "Zotero vs. Mendeley 2025: The ultimate comparison for researchers! Choose the best reference manager."
+  },
+  {
+    "id": "01a23157-cb40-7d3b-a58b-5648ed3daaf1",
+    "slug": "10-best-ai-tools-for-writing-research-papers-in-2025",
+    "title": "10 Best AI Tools for Writing Research Papers in 2026",
+    "updatedAt": "2026-12-01T12:14:13.160084Z",
+    "excerpt": "Discover the top 10 AI tools for writing research papers in 2025. Boost your writing efficiency, citation accuracy, and review quality with innovative solutions."
+  },
+  {
+    "id": "01a23158-a77e-7cac-a4b2-e48c99623b35",
+    "slug": "scispace-just-launched-a-dedicated-biomed-agent-a-deep-dive-into-the-new-ai-co-scientist",
+    "title": "SciSpace Just Launched a Dedicated BioMed Agent: A Deep Dive into the New AI Co-Scientist",
+    "updatedAt": "2026-12-01T12:13:54.011164Z",
+    "excerpt": "SciSpace BioMed Agent is a specialized AI \"co-scientist\" built to automate complex biomedical research workflows."
+  },
+  {
+    "id": "01a23158-f761-7f69-b9f6-fbb384af47b1",
+    "slug": "scispace-for-beginners-simplify-research-with-ai-tools-in-2025",
+    "title": "SciSpace AI for Beginners: Simplify Research with AI Tools in 2026",
+    "updatedAt": "2026-12-01T12:13:41.034716Z",
+    "excerpt": "Discover SciSpace, an AI-powered platform perfect for beginners. Easily find, understand, and manage research papers with semantic search, PDF analysis, and CoPilot."
+  },
+  {
+    "id": "01a23159-132f-790c-a549-450dad19f5e8",
+    "slug": "comprehensive-comparison-of-litmap-and-research-rabbit-for-researchers",
+    "title": "Comprehensive Comparison of Litmap and Research Rabbit for Researchers",
+    "updatedAt": "2026-12-01T12:13:30.422463Z",
+    "excerpt": "Litmap ($10/mo) offers curated citation maps for clear reviews. Research Rabbit (free) gives fast, vast searches, ideal for big data despite a rough design. Pick Litmap for ease, Rabbit for depth.\""
+  },
+  {
+    "id": "01a23159-8d21-731d-bb7f-2868de6196f6",
+    "slug": "56-best-research-tools-every-researcher-should-know-in-2026",
+    "title": "56 Best Research Tools Every Researcher Should Know in 2026",
+    "updatedAt": "2026-12-01T12:12:45.48221Z",
+    "excerpt": "Research today involves much more than searching for papers. These 56 tools help researchers save time, improve accuracy, and publish better research."
+  },
+  {
+    "id": "01a2315a-fca1-73ad-81ce-b25a96274f5e",
+    "slug": "how-to-download-research-papers-safely-and-quickly",
+    "title": "How to Download Research Papers Safely and Quickly",
+    "updatedAt": "2026-12-01T12:12:15.570269Z",
+    "excerpt": "Get research papers quickly and safely using trusted sites like Oceanofpapers. Learn how to choose secure sources, check access types, and avoid unsafe links so you can download research articles"
+  },
+  {
+    "id": "01a2315b-1a39-759b-ad91-00ed3fb7cfd0",
+    "slug": "freelance-science-illustrator-and-finding-your-first-clients",
+    "title": "Tips for Becoming a Successful Freelance Illustrator and Finding Your First Clients",
+    "updatedAt": "2026-12-01T12:11:59.773698Z",
+    "excerpt": "Learn tips for kickstarting your freelance illustration - scientific illustrator - career, landing your first clients, and building a successful portfolio as freelance illustrator"
+  },
+  {
+    "id": "01a2315c-7583-7755-a512-2efc924850e4",
+    "slug": "best-graphpad-prism-alternatives-in-2026-10-powerful-tools-for-scientific-data-analysis-and-publication-ready-graphs",
+    "title": "Best GraphPad Prism Alternatives in 2026: 10 Powerful Tools for Scientific Data Analysis and Publication Ready Graphs",
+    "updatedAt": "2026-12-01T12:11:54.417168Z",
+    "excerpt": "Best GraphPad Prism Alternatives in 2026, Free and Paid Options"
+  },
+  {
+    "id": "01a2315f-daeb-7ca6-ab6d-317bdee2c388",
+    "slug": "best-free-tools-for-colorblind-accessible-scientific-figures-create-color-palettes-that-every-researcher-and-reviewer",
+    "title": "Best Free Tools for Colorblind-Accessible Scientific Figures: Create Color Palettes That Every Researcher (and Reviewer) Can Read",
+    "updatedAt": "2026-12-01T12:09:40.279986Z",
+    "excerpt": "3 best free tools (Coolors, Adobe Color, ColorBrewer) to create colorblind-safe palettes for graphs, heatmaps & figures. Perfect for researchers, PhDs & scientists."
+  }
+]
