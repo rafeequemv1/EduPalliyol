@@ -1,0 +1,71 @@
+<!-- ground shadow -->
+<ellipse cx="800" cy="680" rx="380" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- laptop screen -->
+<rect x="500" y="190" width="600" height="390" rx="26" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="500" y="190" width="600" height="390" rx="26" fill="#0b2c4b" stroke="#0b2c4b" stroke-width="6"/>
+<rect x="524" y="214" width="552" height="342" rx="10" fill="#ffffff"/>
+<!-- laptop base -->
+<path d="M430 590 H1170 L1150 640 a12 12 0 0 1 -11 8 H461 a12 12 0 0 1 -11 -8 Z" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<rect x="740" y="590" width="120" height="14" rx="6" fill="#9cc3ee"/>
+<!-- left tool rail: colour swatches -->
+<rect x="540" y="232" width="70" height="306" rx="12" fill="#eef4fc"/>
+<circle cx="575" cy="272" r="18" fill="#3f74b5" stroke="#0b2c4b" stroke-width="4"/>
+<circle cx="575" cy="322" r="18" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4"/>
+<circle cx="575" cy="372" r="18" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="4"/>
+<circle cx="575" cy="422" r="18" fill="#ffd699" stroke="#0b2c4b" stroke-width="4"/>
+<rect x="557" y="462" width="36" height="8" rx="4" fill="#9cc3ee"/>
+<rect x="557" y="484" width="36" height="8" rx="4" fill="#9cc3ee"/>
+<!-- right rail: layout thumbnails -->
+<rect x="990" y="232" width="70" height="306" rx="12" fill="#eef4fc"/>
+<rect x="1005" y="250" width="40" height="56" rx="6" fill="#ffffff" stroke="#9cc3ee" stroke-width="4"/>
+<rect x="1005" y="320" width="40" height="56" rx="6" fill="#ffffff" stroke="#ff9d01" stroke-width="4"/>
+<rect x="1005" y="390" width="40" height="56" rx="6" fill="#ffffff" stroke="#9cc3ee" stroke-width="4"/>
+<rect x="1011" y="258" width="28" height="8" rx="3" fill="#9cc3ee"/>
+<rect x="1011" y="328" width="28" height="8" rx="3" fill="#ff9d01"/>
+<rect x="1011" y="398" width="28" height="8" rx="3" fill="#9cc3ee"/>
+<!-- poster on canvas -->
+<rect x="660" y="236" width="290" height="300" rx="8" fill="#ffffff" stroke="#0b2c4b" stroke-width="5"/>
+<rect x="663" y="239" width="284" height="56" rx="5" fill="#3f74b5"/>
+<rect x="690" y="256" width="150" height="10" rx="5" fill="#ffffff"/>
+<rect x="690" y="274" width="100" height="8" rx="4" fill="#9cc3ee"/>
+<circle cx="918" cy="267" r="14" fill="#ffd699"/>
+<!-- columns -->
+<rect x="680" y="312" width="76" height="8" rx="4" fill="#0b2c4b"/>
+<rect x="680" y="330" width="76" height="6" rx="3" fill="#9cc3ee"/>
+<rect x="680" y="344" width="64" height="6" rx="3" fill="#9cc3ee"/>
+<rect x="680" y="358" width="76" height="6" rx="3" fill="#9cc3ee"/>
+<circle cx="718" cy="420" r="34" fill="#dbe9fb" stroke="#3f74b5" stroke-width="4"/>
+<circle cx="718" cy="420" r="12" fill="#ff9d01"/>
+<rect x="680" y="472" width="76" height="6" rx="3" fill="#9cc3ee"/>
+<rect x="680" y="486" width="56" height="6" rx="3" fill="#9cc3ee"/>
+<rect x="680" y="500" width="70" height="6" rx="3" fill="#9cc3ee"/>
+<rect x="774" y="312" width="156" height="8" rx="4" fill="#0b2c4b"/>
+<rect x="774" y="332" width="156" height="104" rx="8" fill="#eef4fc"/>
+<rect x="792" y="394" width="22" height="30" rx="3" fill="#9cc3ee"/>
+<rect x="824" y="370" width="22" height="54" rx="3" fill="#3f74b5"/>
+<rect x="856" y="352" width="22" height="72" rx="3" fill="#ff9d01"/>
+<rect x="888" y="380" width="22" height="44" rx="3" fill="#ffd699"/>
+<rect x="774" y="452" width="156" height="6" rx="3" fill="#9cc3ee"/>
+<rect x="774" y="466" width="130" height="6" rx="3" fill="#9cc3ee"/>
+<rect x="774" y="480" width="150" height="6" rx="3" fill="#9cc3ee"/>
+<rect x="774" y="494" width="110" height="6" rx="3" fill="#9cc3ee"/>
+<!-- selection frame on chart -->
+<rect x="768" y="326" width="168" height="116" rx="10" fill="none" stroke="#ff9d01" stroke-width="4" stroke-dasharray="10 8"/>
+<!-- cursor -->
+<path d="M905 420 L905 478 L919 465 L931 490 L943 484 L931 460 L950 458 Z" fill="#ffffff" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<!-- stopwatch (in minutes) -->
+<g transform="translate(1135 205)">
+  <circle cx="10" cy="10" r="72" fill="#0b2c4b" opacity="0.12"/>
+  <rect x="-14" y="-96" width="28" height="22" rx="6" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5"/>
+  <line x1="50" y1="-60" x2="62" y2="-72" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="0" cy="0" r="72" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+  <path d="M0 0 L0 -54 A54 54 0 0 1 47 27 Z" fill="#ffd699"/>
+  <line x1="0" y1="0" x2="0" y2="-50" stroke="#0b2c4b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="0" y1="0" x2="38" y2="22" stroke="#ff9d01" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="0" cy="0" r="8" fill="#0b2c4b"/>
+</g>
+<!-- sparkles -->
+<path d="M430 270 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M455 380 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1210" cy="420" r="9" fill="#3f74b5"/>
+<circle cx="1190" cy="700" r="10" fill="#ff9d01"/>

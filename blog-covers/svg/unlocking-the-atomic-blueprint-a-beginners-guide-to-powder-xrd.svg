@@ -7,7 +7,7 @@
   </linearGradient>
 </defs>
 <!-- ground shadow -->
-<ellipse cx="800" cy="712" rx="330" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<ellipse cx="800" cy="712" rx="250" ry="22" fill="#0b2c4b" opacity="0.08"/>
 <!-- goniometer circle -->
 <path d="M530 600 A270 270 0 0 1 1070 600" fill="none" stroke="#9cc3ee" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/>
 <!-- base -->
