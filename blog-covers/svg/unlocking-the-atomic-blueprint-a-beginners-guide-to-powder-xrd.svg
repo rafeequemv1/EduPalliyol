@@ -1,0 +1,68 @@
+<defs>
+  <linearGradient id="xrd-beam" x1="1" x2="0">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd699"/>
+  </linearGradient>
+  <linearGradient id="xrd-out" x1="0" x2="1">
+    <stop offset="0" stop-color="#ffd699"/><stop offset="1" stop-color="#ff9d01"/>
+  </linearGradient>
+</defs>
+<!-- ground shadow -->
+<ellipse cx="800" cy="712" rx="330" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- goniometer circle -->
+<path d="M530 600 A270 270 0 0 1 1070 600" fill="none" stroke="#9cc3ee" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/>
+<!-- base -->
+<rect x="660" y="600" width="280" height="100" rx="22" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="660" y="600" width="280" height="100" rx="22" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="710" cy="650" r="12" fill="#ff9d01"/>
+<line x1="750" y1="640" x2="890" y2="640" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<line x1="750" y1="662" x2="850" y2="662" stroke="#9cc3ee" stroke-width="4" stroke-linecap="round"/>
+<rect x="780" y="582" width="40" height="22" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<!-- X-ray tube arm (left) -->
+<g transform="translate(800 570) rotate(28)">
+  <polygon points="-190,-14 0,-3 0,3 -190,14" fill="url(#xrd-beam)"/>
+  <rect x="-340" y="-42" width="160" height="84" rx="18" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+  <rect x="-340" y="-42" width="160" height="84" rx="18" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
+  <rect x="-196" y="-20" width="20" height="40" rx="4" fill="#ffd699" stroke="#0b2c4b" stroke-width="5"/>
+  <line x1="-310" y1="-14" x2="-310" y2="14" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="-286" y1="-14" x2="-286" y2="14" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="-262" y1="-14" x2="-262" y2="14" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="-228" cy="0" r="10" fill="#ff9d01"/>
+</g>
+<!-- detector arm (right) -->
+<g transform="translate(800 570) rotate(-28)">
+  <polygon points="0,-3 190,-12 190,12 0,3" fill="url(#xrd-out)" opacity="0.95"/>
+  <rect x="180" y="-48" width="140" height="96" rx="20" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+  <rect x="180" y="-48" width="140" height="96" rx="20" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+  <rect x="172" y="-22" width="22" height="44" rx="5" fill="#0b2c4b"/>
+  <circle cx="262" cy="0" r="22" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="5"/>
+  <circle cx="262" cy="0" r="8" fill="#ff9d01"/>
+</g>
+<!-- powder sample -->
+<ellipse cx="800" cy="572" rx="66" ry="18" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<ellipse cx="800" cy="570" rx="42" ry="9" fill="#ffd699"/>
+<circle cx="788" cy="569" r="3" fill="#ff9d01"/><circle cx="806" cy="572" r="3" fill="#ff9d01"/><circle cx="818" cy="567" r="3" fill="#ff9d01"/>
+<!-- diffraction cones hint -->
+<path d="M760 545 Q800 520 840 545" fill="none" stroke="#ff9d01" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+<path d="M740 528 Q800 492 860 528" fill="none" stroke="#ff9d01" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+<!-- diffractogram card -->
+<rect x="610" y="120" width="380" height="230" rx="22" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="610" y="120" width="380" height="230" rx="22" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<polyline points="640,160 640,312 960,312" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 306 L690 306 L700 250 L710 306 L760 306 L772 270 L784 306 L820 306 L834 166 L848 306 L882 306 L892 236 L902 306 L940 306" fill="none" stroke="#ff9d01" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="834" cy="166" r="9" fill="#c41e24"/>
+<!-- crystal lattice -->
+<g stroke="#0b2c4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="420,240 500,240 500,320 420,320" fill="#dbe9fb"/>
+  <polyline points="420,240 450,210 530,210 500,240" fill="#ffffff"/>
+  <polyline points="500,320 530,290 530,210" fill="none"/>
+</g>
+<g fill="#3f74b5" stroke="#0b2c4b" stroke-width="4">
+  <circle cx="420" cy="240" r="11"/><circle cx="500" cy="240" r="11"/><circle cx="420" cy="320" r="11"/><circle cx="500" cy="320" r="11"/>
+  <circle cx="450" cy="210" r="9"/><circle cx="530" cy="210" r="9"/><circle cx="530" cy="290" r="9"/>
+</g>
+<circle cx="468" cy="268" r="12" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4"/>
+<!-- sparkles -->
+<path d="M1110 230 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M1170 330 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="1220" cy="690" r="10" fill="#3f74b5"/>
+<circle cx="390" cy="660" r="8" fill="#ff9d01"/>
