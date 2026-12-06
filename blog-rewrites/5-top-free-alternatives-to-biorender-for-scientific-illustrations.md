@@ -48,6 +48,8 @@
 
 ## How to make a BioRender-style figure for free
 
+![Six steps to a BioRender-style figure for free: sketch the story, collect icons from NIH BioART, Servier, Bioicons, SciDraw and Sciicons, build it in Inkscape or Slides, style it, credit sources, then export](https://ezycourse-2-public-files-pull-zone.b-cdn.net/01a21f1e-b1e6-7a21-8f12-47cda48d8598/images/7cc15bdbab578834af77b7b40698ef5a.png)
+
 1. **Sketch the story first.** Decide on the one message the figure must show, and arrange the steps from left to right or top to bottom.
 2. **Collect the icons.** Download SVGs from the libraries above. Keep a note of each source and licence as you go.
 3. **Build it in a free editor.** Use [Inkscape](https://inkscape.org/) (free and open source), or Google Slides or PowerPoint for simple layouts.

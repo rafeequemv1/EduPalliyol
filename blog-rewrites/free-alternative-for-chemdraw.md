@@ -52,6 +52,8 @@ Licences change, so check each tool's current terms before you use it for commer
 
 ## Which tool should you choose?
 
+![Which free ChemDraw alternative to choose: MolDraw for quick 2D drawings, reactions and 3D, Avogadro for 3D modelling, Ketcher for websites and apps](https://ezycourse-2-public-files-pull-zone.b-cdn.net/01a21f1e-b1e6-7a21-8f12-47cda48d8598/images/077e3fe3c076770ec932f1a8a530d7d7.png)
+
 - **Student or teacher:** MolDraw. Nothing to install, and it works on school computers and Chromebooks.
 - **Researcher preparing figures:** MolDraw for most figures. ChemDraw if your journal or group needs its own file format.
 - **3D modelling or computational chemistry:** Avogadro, then MolDraw's converters to move files between programs.

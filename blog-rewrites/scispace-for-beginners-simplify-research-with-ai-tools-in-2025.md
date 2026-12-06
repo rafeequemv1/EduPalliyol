@@ -28,6 +28,8 @@ SciSpace says its search covers more than 280 million papers. Features and limit
 
 ## How to use SciSpace: a beginner's workflow
 
+![Using SciSpace for a literature review: ask a question, chat with the PDF, build a comparison table, export references, then check the originals](https://ezycourse-2-public-files-pull-zone.b-cdn.net/01a21f1e-b1e6-7a21-8f12-47cda48d8598/images/082e324f5b87235cc4cfcf7438d5c3bc.png)
+
 1. **Sign up free** at [scispace.com](https://scispace.com/).
 2. **Ask a research question**, for example "How does UV-Vis spectroscopy measure concentration?" Read the summary, then open the cited papers.
 3. **Open a paper and chat with it.** Ask "What is the main finding?", "Explain this method simply" or "What are the limitations?"
