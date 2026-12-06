@@ -1,0 +1,56 @@
+<!-- ground shadow -->
+<ellipse cx="800" cy="700" rx="360" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- portfolio back panel -->
+<path d="M560 330 H700 l24 -30 H1020 a20 20 0 0 1 20 20 V650 a20 20 0 0 1 -20 20 H580 a20 20 0 0 1 -20 -20 Z" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<path d="M560 330 H700 l24 -30 H1020 a20 20 0 0 1 20 20 V650 a20 20 0 0 1 -20 20 H580 a20 20 0 0 1 -20 -20 Z" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<!-- artwork sheet 1: flask drawing -->
+<g transform="rotate(-9 700 360)">
+<rect x="610" y="230" width="190" height="240" rx="12" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M688 270 V300 L650 368 a10 10 0 0 0 9 15 H741 a10 10 0 0 0 9 -15 L712 300 V270" fill="#ffffff" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M666 338 H734 L750 368 a10 10 0 0 1 -9 15 H659 a10 10 0 0 1 -9 -15 Z" fill="#ff9d01"/>
+<path d="M688 270 V300 L650 368 a10 10 0 0 0 9 15 H741 a10 10 0 0 0 9 -15 L712 300 V270" fill="none" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="690" cy="360" r="6" fill="#ffffff"/><circle cx="712" cy="350" r="4" fill="#ffffff"/>
+</g>
+<!-- artwork sheet 2: leaf / cell drawing -->
+<g transform="rotate(8 900 340)">
+<rect x="810" y="220" width="190" height="240" rx="12" fill="#ffd699" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M850 380 C 850 300, 910 262, 965 262 C 965 330, 925 380, 850 380 Z" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M850 380 C 880 340, 910 312, 945 285" fill="none" stroke="#0b2c4b" stroke-width="5" stroke-linecap="round"/>
+<path d="M885 340 l-6 -22 M910 315 l-4 -20 M890 335 l22 2" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+</g>
+<!-- portfolio front panel -->
+<rect x="560" y="480" width="480" height="190" rx="20" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6"/>
+<line x1="560" y1="526" x2="1040" y2="526" stroke="#0b2c4b" stroke-width="4" opacity="0.25"/>
+<rect x="770" y="460" width="60" height="44" rx="10" fill="#ff9d01" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="800" cy="482" r="7" fill="#0b2c4b"/>
+<!-- client card with rating -->
+<rect x="395" y="180" width="190" height="150" rx="22" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<rect x="395" y="180" width="190" height="150" rx="22" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="490" cy="232" r="26" fill="#ffd699" stroke="#0b2c4b" stroke-width="5"/>
+<path d="M448 290 a42 34 0 0 1 84 0" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#ff9d01" stroke="#0b2c4b" stroke-width="2.5" stroke-linejoin="round">
+<path transform="translate(434 310)" d="M0 -11 L3.2 -3.5 L11 -3.4 L5 1.8 L6.8 9.5 L0 5.4 L-6.8 9.5 L-5 1.8 L-11 -3.4 L-3.2 -3.5 Z"/>
+<path transform="translate(462 310)" d="M0 -11 L3.2 -3.5 L11 -3.4 L5 1.8 L6.8 9.5 L0 5.4 L-6.8 9.5 L-5 1.8 L-11 -3.4 L-3.2 -3.5 Z"/>
+<path transform="translate(490 310)" d="M0 -11 L3.2 -3.5 L11 -3.4 L5 1.8 L6.8 9.5 L0 5.4 L-6.8 9.5 L-5 1.8 L-11 -3.4 L-3.2 -3.5 Z"/>
+<path transform="translate(518 310)" d="M0 -11 L3.2 -3.5 L11 -3.4 L5 1.8 L6.8 9.5 L0 5.4 L-6.8 9.5 L-5 1.8 L-11 -3.4 L-3.2 -3.5 Z"/>
+<path transform="translate(546 310)" d="M0 -11 L3.2 -3.5 L11 -3.4 L5 1.8 L6.8 9.5 L0 5.4 L-6.8 9.5 L-5 1.8 L-11 -3.4 L-3.2 -3.5 Z"/>
+</g>
+<!-- incoming envelope -->
+<g stroke="#9cc3ee" stroke-width="7" stroke-linecap="round"><line x1="1000" y1="170" x2="1040" y2="178"/><line x1="985" y1="205" x2="1035" y2="214"/><line x1="1000" y1="240" x2="1030" y2="246"/></g>
+<g transform="rotate(10 1130 210)">
+<rect x="1060" y="160" width="140" height="96" rx="14" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+<rect x="1060" y="160" width="140" height="96" rx="14" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M1066 168 L1130 218 L1194 168" fill="none" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1198" cy="164" r="16" fill="#c41e24" stroke="#0b2c4b" stroke-width="5"/>
+</g>
+<!-- pencil leaning on portfolio -->
+<g transform="translate(1095 660) rotate(18)">
+<rect x="-14" y="-260" width="28" height="228" rx="6" fill="#ff9d01" stroke="#0b2c4b" stroke-width="6"/>
+<rect x="-14" y="-260" width="28" height="30" rx="6" fill="#ffd699" stroke="#0b2c4b" stroke-width="6"/>
+<polygon points="-14,-32 14,-32 0,0" fill="#ffffff" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="0" cy="-6" r="4" fill="#0b2c4b"/>
+</g>
+<!-- sparkles -->
+<path d="M470 470 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M940 160 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="450" cy="620" r="9" fill="#3f74b5"/>

@@ -20,9 +20,12 @@
   <line x1="640" y1="620" x2="760" y2="620" stroke-width="7" opacity="0.3"/>
 </g>
 <!-- anatomical heart -->
+<g transform="translate(0 24)">
 <g stroke-linecap="round" fill="none">
-  <path d="M790 360 V310 C 790 268, 870 268, 870 315 V340" stroke="#0b2c4b" stroke-width="34"/>
-  <path d="M790 360 V310 C 790 268, 870 268, 870 315 V340" stroke="#ffd699" stroke-width="20"/>
+  <path d="M825 350 V305 C 825 262, 752 258, 742 302" stroke="#0b2c4b" stroke-width="34"/>
+  <path d="M825 350 V305 C 825 262, 752 258, 742 302" stroke="#ffd699" stroke-width="20"/>
+  <path d="M800 268 L797 252 M822 275 L829 256" stroke="#0b2c4b" stroke-width="26"/>
+  <path d="M800 268 L797 252 M822 275 L829 256" stroke="#ffd699" stroke-width="12"/>
   <path d="M760 370 C 740 340, 720 330, 700 340" stroke="#0b2c4b" stroke-width="30"/>
   <path d="M760 370 C 740 340, 720 330, 700 340" stroke="#9cc3ee" stroke-width="16"/>
 </g>
@@ -30,6 +33,7 @@
 <path d="M800 350 C 790 400, 800 450, 830 495" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
 <path d="M800 410 C 820 410, 840 420, 852 440" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
 <path d="M752 380 a20 20 0 0 1 18 -16" fill="none" stroke="#ffd699" stroke-width="7" stroke-linecap="round"/>
+</g>
 <!-- stethoscope chestpiece -->
 <circle cx="1130" cy="668" r="38" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6"/>
 <circle cx="1130" cy="668" r="18" fill="#ffffff" stroke="#0b2c4b" stroke-width="4"/>

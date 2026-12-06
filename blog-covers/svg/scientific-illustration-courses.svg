@@ -15,8 +15,8 @@
 <rect x="540" y="556" width="480" height="24" rx="10" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>
 <!-- cell illustration -->
 <ellipse cx="780" cy="370" rx="160" ry="140" fill="#dbe9fb" stroke="#3f74b5" stroke-width="7"/>
-<path d="M660 330 C 690 300, 700 360, 730 330 S 770 360, 790 320" fill="none" stroke="#9cc3ee" stroke-width="6" stroke-linecap="round"/>
-<path d="M690 440 C 720 420, 730 470, 760 445" fill="none" stroke="#9cc3ee" stroke-width="6" stroke-linecap="round"/>
+<path d="M660 330 C 690 300, 700 360, 730 330 S 770 360, 790 320" fill="none" stroke="#3f74b5" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+<path d="M690 440 C 720 420, 730 470, 760 445" fill="none" stroke="#3f74b5" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
 <circle cx="760" cy="360" r="52" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5"/>
 <circle cx="772" cy="350" r="16" fill="#ffd699"/>
 <g transform="rotate(-25 865 430)">

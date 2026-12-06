@@ -1,0 +1,83 @@
+<ellipse cx="800" cy="700" rx="380" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- board -->
+<rect x="450" y="170" width="700" height="470" rx="24" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<g stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="450" y="170" width="700" height="470" rx="24" fill="#3f74b5"/>
+  <rect x="480" y="200" width="640" height="410" rx="12" fill="#ffd699" stroke-width="4"/>
+</g>
+<g fill="#ff9d01" opacity="0.35">
+  <circle cx="520" cy="400" r="4"/><circle cx="760" cy="395" r="4"/><circle cx="1090" cy="590" r="4"/><circle cx="980" cy="410" r="4"/><circle cx="700" cy="590" r="4"/><circle cx="500" cy="230" r="4"/>
+</g>
+<!-- card A: university -->
+<g transform="rotate(-4 595 295)" stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="510" y="230" width="170" height="130" rx="12" fill="#ffffff" stroke-width="5"/>
+  <polygon points="595,256 645,282 545,282" fill="#3f74b5" stroke-width="4"/>
+  <g stroke-width="7"><line x1="560" y1="294" x2="560" y2="330"/><line x1="585" y1="294" x2="585" y2="330"/><line x1="610" y1="294" x2="610" y2="330"/><line x1="635" y1="294" x2="635" y2="330"/></g>
+  <line x1="545" y1="342" x2="645" y2="342" stroke-width="5"/>
+</g>
+<!-- card B: profile -->
+<g transform="rotate(3 805 295)" stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="715" y="220" width="180" height="150" rx="12" fill="#ffffff" stroke-width="5"/>
+  <circle cx="760" cy="275" r="24" fill="#9cc3ee" stroke-width="4"/>
+  <line x1="800" y1="265" x2="870" y2="265" stroke-width="7"/>
+  <line x1="800" y1="288" x2="850" y2="288" stroke-width="7" opacity="0.35"/>
+  <line x1="740" y1="330" x2="870" y2="330" stroke-width="7" opacity="0.35"/>
+  <line x1="740" y1="350" x2="830" y2="350" stroke-width="7" opacity="0.35"/>
+</g>
+<!-- card C: check -->
+<g transform="rotate(-3 1010 330)" stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="935" y="275" width="150" height="115" rx="12" fill="#ffffff" stroke-width="5"/>
+  <circle cx="975" cy="335" r="22" fill="#ff9d01" stroke-width="4"/>
+  <polyline points="965,335 973,343 987,327" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <line x1="1010" y1="325" x2="1060" y2="325" stroke-width="7"/>
+  <line x1="1010" y1="347" x2="1045" y2="347" stroke-width="7" opacity="0.35"/>
+</g>
+<!-- card D: briefcase -->
+<g transform="rotate(2 640 490)" stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="540" y="410" width="200" height="160" rx="12" fill="#ffffff" stroke-width="5"/>
+  <path d="M618 458 V446 a8 8 0 0 1 8 -8 H654 a8 8 0 0 1 8 8 V458" fill="none" stroke-width="5"/>
+  <rect x="590" y="458" width="100" height="72" rx="10" fill="#ff9d01" stroke-width="5"/>
+  <line x1="590" y1="486" x2="690" y2="486" stroke-width="4"/>
+  <rect x="632" y="478" width="16" height="16" rx="3" fill="#ffd699" stroke-width="4"/>
+  <line x1="580" y1="550" x2="700" y2="550" stroke-width="6" opacity="0.35"/>
+</g>
+<!-- card E: star listing -->
+<g transform="rotate(-5 875 495)" stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="790" y="420" width="170" height="150" rx="12" fill="#ffffff" stroke-width="5"/>
+  <path d="M835 455 l9 18 l20 3 l-14 14 l3 20 l-18 -9 l-18 9 l3 -20 l-14 -14 l20 -3 z" fill="#ffd699" stroke-width="4"/>
+  <line x1="880" y1="470" x2="935" y2="470" stroke-width="7"/>
+  <line x1="880" y1="492" x2="920" y2="492" stroke-width="7" opacity="0.35"/>
+  <line x1="815" y1="540" x2="935" y2="540" stroke-width="7" opacity="0.35"/>
+</g>
+<!-- sticky note -->
+<g transform="rotate(6 1040 480)" stroke="#0b2c4b" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="990" y="430" width="100" height="100" rx="8" fill="#9cc3ee" stroke-width="5"/>
+  <line x1="1008" y1="460" x2="1070" y2="460" stroke="#ffffff" stroke-width="7"/>
+  <line x1="1008" y1="482" x2="1055" y2="482" stroke="#ffffff" stroke-width="7"/>
+</g>
+<!-- pins -->
+<g stroke="#0b2c4b" stroke-width="4">
+  <circle cx="593" cy="240" r="11" fill="#c41e24"/>
+  <circle cx="806" cy="230" r="11" fill="#ff9d01"/>
+  <circle cx="1008" cy="286" r="11" fill="#3f74b5"/>
+  <circle cx="640" cy="420" r="11" fill="#3f74b5"/>
+  <circle cx="874" cy="432" r="11" fill="#ff9d01"/>
+  <circle cx="1040" cy="438" r="9" fill="#ffffff"/>
+</g>
+<!-- graduation cap -->
+<g transform="rotate(10 1110 180)" stroke="#0b2c4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M1055 185 V225 C 1055 250, 1165 250, 1165 225 V185" fill="#0b2c4b"/>
+  <polygon points="1110,135 1205,175 1110,215 1015,175" fill="#3f74b5"/>
+  <polyline points="1110,175 1180,195 1180,240" fill="none" stroke="#ff9d01" stroke-width="5"/>
+  <path d="M1172 240 h16 l4 26 h-24 z" fill="#ff9d01" stroke-width="4"/>
+  <circle cx="1110" cy="175" r="7" fill="#ff9d01" stroke="none"/>
+</g>
+<!-- magnifier -->
+<line x1="440" y1="650" x2="395" y2="705" stroke="#0b2c4b" stroke-width="26" stroke-linecap="round"/>
+<line x1="440" y1="650" x2="395" y2="705" stroke="#ff9d01" stroke-width="14" stroke-linecap="round"/>
+<circle cx="480" cy="605" r="56" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6" fill-opacity="0.85"/>
+<path d="M452 590 a32 32 0 0 1 24 -22" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<!-- sparkles -->
+<path d="M420 160 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M1200 640 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="800" cy="110" r="8" fill="#3f74b5"/>

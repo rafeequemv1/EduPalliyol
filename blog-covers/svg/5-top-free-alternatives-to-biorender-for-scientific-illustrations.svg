@@ -1,0 +1,77 @@
+<ellipse cx="800" cy="700" rx="410" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- app window -->
+<rect x="410" y="190" width="770" height="470" rx="26" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="410" y="190" width="770" height="470" rx="26" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<path d="M413 242 V216 a23 23 0 0 1 23 -23 H1154 a23 23 0 0 1 23 23 V242 Z" fill="#dbe9fb"/>
+<line x1="410" y1="242" x2="1180" y2="242" stroke="#0b2c4b" stroke-width="6"/>
+<circle cx="445" cy="217" r="8" fill="#ff9d01"/><circle cx="472" cy="217" r="8" fill="#9cc3ee"/><circle cx="499" cy="217" r="8" fill="#3f74b5"/>
+<path d="M413 242 H630 V657 H436 a23 23 0 0 1 -23 -23 Z" fill="#dbe9fb" opacity="0.6"/>
+<line x1="630" y1="242" x2="630" y2="660" stroke="#0b2c4b" stroke-width="5"/>
+<!-- icon tiles -->
+<g stroke="#0b2c4b" stroke-width="4" fill="#ffffff">
+  <rect x="436" y="266" width="80" height="80" rx="16"/><rect x="530" y="266" width="80" height="80" rx="16"/>
+  <rect x="436" y="360" width="80" height="80" rx="16"/><rect x="530" y="360" width="80" height="80" rx="16" stroke-dasharray="6 8"/>
+  <rect x="436" y="454" width="80" height="80" rx="16"/><rect x="530" y="454" width="80" height="80" rx="16"/>
+  <rect x="436" y="548" width="80" height="80" rx="16"/><rect x="530" y="548" width="80" height="80" rx="16"/>
+</g>
+<!-- tile: cell -->
+<circle cx="476" cy="306" r="26" fill="#dbe9fb" stroke="#3f74b5" stroke-width="5"/>
+<circle cx="470" cy="302" r="10" fill="#3f74b5"/>
+<!-- tile: DNA -->
+<g stroke-linecap="round" fill="none" stroke-width="5">
+  <path d="M556 280 C 590 296, 550 316, 584 332" stroke="#ff9d01"/>
+  <path d="M584 280 C 550 296, 590 316, 556 332" stroke="#3f74b5"/>
+</g>
+<!-- tile: flask -->
+<path d="M468 378 H484 V398 L498 424 H454 L468 398 Z" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="4" stroke-linejoin="round"/>
+<!-- tile: virus ghost (dragged) -->
+<circle cx="570" cy="400" r="14" fill="#ffd699" opacity="0.6"/>
+<!-- tile: antibody -->
+<g stroke="#3f74b5" stroke-width="6" stroke-linecap="round" fill="none"><polyline points="456,474 476,494 496,474"/><line x1="476" y1="494" x2="476" y2="518"/></g>
+<!-- tile: mitochondrion -->
+<rect x="544" y="478" width="52" height="30" rx="15" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4"/>
+<path d="M552 493 l8 -7 l8 14 l8 -14 l8 14 l6 -7" fill="none" stroke="#ffd699" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- tile: molecule -->
+<g stroke="#0b2c4b" stroke-width="4"><line x1="460" y1="600" x2="478" y2="578"/><line x1="478" y1="578" x2="496" y2="600"/>
+<circle cx="460" cy="600" r="9" fill="#3f74b5"/><circle cx="478" cy="578" r="9" fill="#ff9d01"/><circle cx="496" cy="600" r="9" fill="#9cc3ee"/></g>
+<!-- tile: bacterium -->
+<rect x="548" y="574" width="46" height="26" rx="13" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="4"/>
+<path d="M594 587 c 8 0 6 14 14 14" fill="none" stroke="#0b2c4b" stroke-width="3" stroke-linecap="round"/>
+<!-- canvas figure: big cell -->
+<circle cx="840" cy="470" r="135" fill="#dbe9fb" stroke="#3f74b5" stroke-width="8"/>
+<circle cx="815" cy="470" r="52" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5"/>
+<circle cx="828" cy="458" r="16" fill="#ffd699"/>
+<rect x="860" y="525" width="62" height="32" rx="16" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4" transform="rotate(-20 891 541)"/>
+<g stroke="#3f74b5" stroke-width="7" stroke-linecap="round" fill="none">
+  <polyline points="680,360 700,382 720,360"/><line x1="700" y1="382" x2="712" y2="404"/>
+  <polyline points="700,600 722,590 716,566"/><line x1="722" y1="590" x2="746" y2="584"/>
+</g>
+<!-- virus attached -->
+<g stroke="#0b2c4b" stroke-width="4" stroke-linecap="round">
+  <line x1="955" y1="370" x2="955" y2="340"/><line x1="985" y1="398" x2="1012" y2="388"/><line x1="985" y1="358" x2="1006" y2="338"/>
+  <line x1="932" y1="352" x2="922" y2="330"/>
+</g>
+<circle cx="962" cy="376" r="28" fill="#ff9d01" stroke="#0b2c4b" stroke-width="5"/>
+<!-- drag path -->
+<path d="M612 400 C 760 300, 920 260, 1050 290" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 13"/>
+<!-- dragged virus with selection -->
+<rect x="1030" y="250" width="100" height="100" rx="6" fill="none" stroke="#3f74b5" stroke-width="4" stroke-dasharray="10 8"/>
+<g stroke="#0b2c4b" stroke-width="4" stroke-linecap="round">
+  <line x1="1080" y1="300" x2="1080" y2="262"/><line x1="1080" y1="300" x2="1118" y2="300"/><line x1="1080" y1="300" x2="1042" y2="300"/><line x1="1080" y1="300" x2="1080" y2="338"/>
+  <line x1="1080" y1="300" x2="1107" y2="273"/><line x1="1080" y1="300" x2="1053" y2="327"/><line x1="1080" y1="300" x2="1053" y2="273"/><line x1="1080" y1="300" x2="1107" y2="327"/>
+</g>
+<circle cx="1080" cy="300" r="30" fill="#ff9d01" stroke="#0b2c4b" stroke-width="5"/>
+<circle cx="1070" cy="292" r="7" fill="#ffd699"/>
+<path d="M1100 320 L1100 384 L1116 368 L1128 394 L1140 388 L1128 362 L1150 362 Z" fill="#ffffff" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+<!-- free gift badge -->
+<g transform="translate(1110 120)">
+  <rect x="10" y="40" width="100" height="80" rx="10" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
+  <rect x="10" y="40" width="100" height="80" rx="10" fill="#ff9d01" stroke="#0b2c4b" stroke-width="6"/>
+  <rect x="0" y="22" width="120" height="30" rx="8" fill="#ffd699" stroke="#0b2c4b" stroke-width="6"/>
+  <rect x="50" y="22" width="20" height="98" fill="#c41e24" stroke="#0b2c4b" stroke-width="4"/>
+  <path d="M60 22 C 40 -6, 14 6, 30 20 Z M60 22 C 80 -6, 106 6, 90 20 Z" fill="#ffd699" stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<!-- sparkles -->
+<path d="M560 150 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M1220 560 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="390" cy="700" r="9" fill="#3f74b5"/>

@@ -28,11 +28,12 @@
   <line x1="795" y1="290" x2="960" y2="290"/>
   <line x1="795" y1="330" x2="900" y2="330"/>
   <line x1="795" y1="370" x2="1060" y2="370"/>
-  <line x1="795" y1="410" x2="980" y2="410"/>
+  <line x1="880" y1="410" x2="1040" y2="410"/>
   <line x1="795" y1="450" x2="940" y2="450"/>
 </g>
 <rect x="982" y="280" width="54" height="22" rx="11" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4"/>
 <rect x="922" y="320" width="54" height="22" rx="11" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4"/>
+<rect x="800" y="396" width="62" height="28" rx="14" fill="#ff9d01" stroke="#0b2c4b" stroke-width="5"/>
 <rect x="962" y="440" width="54" height="22" rx="11" fill="#ff9d01" stroke="#0b2c4b" stroke-width="4"/>
 <line x1="795" y1="500" x2="1065" y2="500" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
 <g stroke-linecap="round">
@@ -44,8 +45,8 @@
   <line x1="842" y1="627" x2="960" y2="627" stroke="#9cc3ee" stroke-width="9"/>
 </g>
 <!-- citation arrow -->
-<path d="M640 452 C 720 452, 760 400, 900 336" fill="none" stroke="#0b2c4b" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 13"/>
-<polygon points="918,330 896,322 902,346" fill="#0b2c4b"/>
+<path d="M650 452 C 700 452, 730 420, 770 412" fill="none" stroke="#0b2c4b" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 13"/>
+<polygon points="792,409 770,399 773,422" fill="#0b2c4b"/>
 <!-- browser save button -->
 <circle cx="700" cy="170" r="46" fill="#0b2c4b" opacity="0.12" transform="translate(8 8)"/>
 <circle cx="700" cy="170" r="46" fill="#3f74b5" stroke="#0b2c4b" stroke-width="6"/>

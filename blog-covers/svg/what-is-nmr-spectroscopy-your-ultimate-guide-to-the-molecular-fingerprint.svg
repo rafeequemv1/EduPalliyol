@@ -1,0 +1,52 @@
+<ellipse cx="770" cy="702" rx="400" ry="24" fill="#0b2c4b" opacity="0.08"/>
+<!-- field lines -->
+<g fill="none" stroke="#3f74b5" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 13" opacity="0.8">
+  <path d="M440 300 C 380 380, 380 500, 440 580"/>
+  <path d="M760 300 C 820 380, 820 500, 760 580"/>
+</g>
+<!-- magnet legs -->
+<g stroke="#0b2c4b" stroke-width="12" stroke-linecap="round">
+  <line x1="510" y1="580" x2="490" y2="690"/><line x1="690" y1="580" x2="710" y2="690"/><line x1="600" y1="590" x2="600" y2="690"/>
+</g>
+<!-- magnet body -->
+<path d="M470 300 V570 a130 30 0 0 0 260 0 V300 Z" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<path d="M470 300 V570 a130 30 0 0 0 260 0 V300 Z" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M473 420 V455 a127 28 0 0 0 254 0 V420 a127 28 0 0 1 -254 0 Z" fill="#ff9d01"/>
+<path d="M470 420 a130 28 0 0 0 260 0 M470 455 a130 28 0 0 0 260 0" fill="none" stroke="#0b2c4b" stroke-width="4"/>
+<path d="M500 330 V540" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+<ellipse cx="600" cy="300" rx="130" ry="30" fill="#9cc3ee" stroke="#0b2c4b" stroke-width="6"/>
+<!-- neck -->
+<path d="M565 195 V300 a35 10 0 0 0 70 0 V195 Z" fill="#ffffff" stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round"/>
+<ellipse cx="600" cy="195" rx="35" ry="10" fill="#3f74b5" stroke="#0b2c4b" stroke-width="5"/>
+<!-- sample tube -->
+<rect x="590" y="120" width="20" height="80" rx="6" fill="#ffffff" stroke="#0b2c4b" stroke-width="4"/>
+<rect x="587" y="106" width="26" height="22" rx="6" fill="#c41e24" stroke="#0b2c4b" stroke-width="4"/>
+<!-- spectrum card -->
+<rect x="810" y="200" width="380" height="250" rx="22" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="810" y="200" width="380" height="250" rx="22" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<line x1="840" y1="400" x2="1160" y2="400" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"/>
+<g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M861 400 L868 330 L875 400" stroke="#3f74b5"/>
+<path d="M883 400 L890 270 L897 400" stroke="#3f74b5"/>
+<path d="M905 400 L912 330 L919 400" stroke="#3f74b5"/>
+<path d="M959 400 L966 350 L973 400" stroke="#ff9d01"/>
+<path d="M979 400 L986 300 L993 400" stroke="#ff9d01"/>
+<path d="M999 400 L1006 300 L1013 400" stroke="#ff9d01"/>
+<path d="M1019 400 L1026 350 L1033 400" stroke="#ff9d01"/>
+<path d="M1103 400 L1110 240 L1117 400" stroke="#0b2c4b"/>
+</g>
+<!-- fingerprint badge -->
+<circle cx="1010" cy="580" r="90" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<circle cx="1010" cy="580" r="90" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<g fill="none" stroke-width="6" stroke-linecap="round">
+  <path d="M1000 615 V592 a10 10 0 0 1 20 0 V630" stroke="#3f74b5"/>
+  <path d="M980 632 V592 a30 30 0 0 1 60 0 V612" stroke="#3f74b5"/>
+  <path d="M960 618 V592 a50 50 0 0 1 100 0 V636" stroke="#ff9d01"/>
+  <path d="M942 600 V592 a68 68 0 0 1 136 0 V605" stroke="#3f74b5"/>
+  <path d="M1040 630 V632" stroke="#3f74b5"/>
+</g>
+<!-- sparkles -->
+<path d="M790 140 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M1180 520 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="420" cy="200" r="9" fill="#ff9d01"/>
+<circle cx="1220" cy="680" r="9" fill="#3f74b5"/>

@@ -1,0 +1,57 @@
+<ellipse cx="800" cy="700" rx="400" ry="22" fill="#0b2c4b" opacity="0.08"/>
+<!-- back-left card: box plot -->
+<g transform="rotate(-9 530 450)">
+  <rect x="410" y="300" width="240" height="300" rx="20" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6"/>
+  <g stroke="#0b2c4b" stroke-width="4" stroke-linecap="round">
+    <line x1="470" y1="360" x2="470" y2="540"/><rect x="450" y="410" width="40" height="80" rx="4" fill="#9cc3ee"/><line x1="450" y1="450" x2="490" y2="450"/>
+    <line x1="540" y1="340" x2="540" y2="500"/><rect x="520" y="380" width="40" height="70" rx="4" fill="#ffd699"/><line x1="520" y1="410" x2="560" y2="410"/>
+  </g>
+</g>
+<!-- back-right card: line chart -->
+<g transform="rotate(9 1070 430)">
+  <rect x="950" y="280" width="240" height="300" rx="20" fill="#dbe9fb" stroke="#0b2c4b" stroke-width="6"/>
+  <polyline points="1080,520 1110,450 1140,470 1170,380" fill="none" stroke="#3f74b5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="1080,540 1110,510 1140,500 1170,450" fill="none" stroke="#ff9d01" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<!-- main chart card -->
+<rect x="560" y="210" width="480" height="450" rx="24" fill="#0b2c4b" opacity="0.12" transform="translate(10 10)"/>
+<rect x="560" y="210" width="480" height="450" rx="24" fill="#ffffff" stroke="#0b2c4b" stroke-width="6"/>
+<line x1="620" y1="300" x2="620" y2="605" stroke="#0b2c4b" stroke-width="5" stroke-linecap="round"/>
+<line x1="620" y1="605" x2="1000" y2="605" stroke="#0b2c4b" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#0b2c4b" stroke-width="4" stroke-linecap="round"><line x1="610" y1="380" x2="620" y2="380"/><line x1="610" y1="460" x2="620" y2="460"/><line x1="610" y1="540" x2="620" y2="540"/></g>
+<!-- bars -->
+<g stroke="#0b2c4b" stroke-width="5" stroke-linejoin="round">
+  <rect x="655" y="470" width="80" height="135" fill="#9cc3ee"/>
+  <rect x="775" y="350" width="80" height="255" fill="#ff9d01"/>
+  <rect x="895" y="500" width="80" height="105" fill="#dbe9fb"/>
+</g>
+<!-- error bars -->
+<g stroke="#0b2c4b" stroke-width="5" stroke-linecap="round">
+  <line x1="695" y1="470" x2="695" y2="430"/><line x1="680" y1="430" x2="710" y2="430"/>
+  <line x1="815" y1="350" x2="815" y2="305"/><line x1="800" y1="305" x2="830" y2="305"/>
+  <line x1="935" y1="500" x2="935" y2="465"/><line x1="920" y1="465" x2="950" y2="465"/>
+</g>
+<!-- scatter dots -->
+<g fill="#ffffff" stroke="#0b2c4b" stroke-width="3">
+  <circle cx="676" cy="480" r="8"/><circle cx="700" cy="455" r="8"/><circle cx="716" cy="492" r="8"/>
+  <circle cx="796" cy="362" r="8"/><circle cx="820" cy="330" r="8"/><circle cx="838" cy="372" r="8"/>
+  <circle cx="916" cy="510" r="8"/><circle cx="940" cy="482" r="8"/><circle cx="958" cy="520" r="8"/>
+</g>
+<!-- significance bracket -->
+<polyline points="695,410 695,270 815,270 815,290" fill="none" stroke="#0b2c4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M755 236 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#c41e24" transform="translate(-6 0)"/>
+<!-- glass prism -->
+<g stroke="#0b2c4b" stroke-width="6" stroke-linejoin="round">
+  <polygon points="420,250 470,160 545,180 495,270" fill="#9cc3ee"/>
+  <polygon points="420,250 470,160 495,270" fill="#dbe9fb"/>
+</g>
+<line x1="380" y1="225" x2="445" y2="215" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<g stroke-width="6" stroke-linecap="round">
+  <line x1="520" y1="212" x2="585" y2="150" stroke="#3f74b5"/>
+  <line x1="522" y1="218" x2="598" y2="176" stroke="#ff9d01"/>
+  <line x1="524" y1="224" x2="590" y2="198" stroke="#ffd699"/>
+</g>
+<!-- sparkles -->
+<path d="M1110 180 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z" fill="#ff9d01"/>
+<path d="M1200 650 l6 -15 l6 15 l15 6 l-15 6 l-6 15 l-6 -15 l-15 -6 z" fill="#3f74b5"/>
+<circle cx="420" cy="690" r="9" fill="#ff9d01"/>
