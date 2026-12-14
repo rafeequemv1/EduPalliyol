@@ -1,42 +1,70 @@
 {
-  "free-alternative-for-chemdraw": {
-    "seoTitle": "Free ChemDraw Alternative (2026): MolDraw + 6 More Options",
-    "seoDescription": "Need a free ChemDraw alternative? MolDraw draws 2D structures, reactions and 3D models in your browser and exports PNG, SVG, SMILES and MOL. Compare 7 free tools."
-  },
-  "5-top-free-alternatives-to-biorender-for-scientific-illustrations": {
-    "seoTitle": "5 Free BioRender Alternatives for Scientific Figures (2026)",
-    "seoDescription": "Free BioRender alternatives compared: NIH BioART, Servier Medical Art, Bioicons, SciDraw and Sciicons. Licences, formats, and how to build a figure for free."
-  },
-  "scispace-for-beginners-simplify-research-with-ai-tools-in-2025": {
-    "seoTitle": "SciSpace for Beginners (2026): How to Use It, Step by Step",
-    "seoDescription": "New to SciSpace? What it does, how to search papers, chat with PDFs and extract data into tables, free vs premium, its limits, and discount codes."
-  },
-  "top-40-websites-to-download-research-papers-for-free-in-2025": {
-    "seoTitle": "40 Free Websites to Download Research Papers (2026, Legal)",
-    "seoDescription": "Where to download research papers free and legally: Google Scholar, Unpaywall, PubMed Central, arXiv, CORE and 35 more, plus how to find any paywalled paper."
-  },
-  "scientific-illustration-courses": {
-    "seoTitle": "Best Scientific Illustration Courses (2026): Free and Paid",
-    "seoDescription": "Scientific illustration courses compared: online Illustrator, Inkscape and Blender courses, certificates, and accredited medical illustration master's degrees."
-  },
-  "a-crystal-clear-guide-to-crystallization-techniques": {
-    "seoTitle": "Crystallization Techniques Explained: 6 Methods Compared",
-    "seoDescription": "Crystallization methods compared: cooling, evaporative, antisolvent, reactive, sublimation and vapor diffusion, with when to use each and how to recrystallize."
-  },
-  "litmap-free-alternative-download-research-papers-for-free-oceanofpaperscom": {
-    "seoTitle": "Ocean of Papers: Free Litmaps Alternative to Find Papers",
-    "seoDescription": "Ocean of Papers searches OpenAlex, PubMed and arXiv, links legal free PDFs and maps how papers connect. How to use it, and how it compares with Litmaps."
-  },
-  "understanding-the-types-of-gels-used-in-electrophoresis": {
-    "seoTitle": "Agarose vs Polyacrylamide Gels: Which Electrophoresis Gel?",
-    "seoDescription": "Agarose for DNA and RNA over 100 bp, polyacrylamide for proteins and small DNA. Gel percentage charts, SDS-PAGE vs native PAGE, and which gel to use when."
-  },
-  "moldraw-free-chemistry-tools-complete-guide": {
-    "seoTitle": "MolDraw: Free Online Chemistry Tools and Structure Editor",
-    "seoDescription": "MolDraw is a free browser chemistry platform: a 2D/3D structure editor plus about 60 converters and calculators for SMILES, MOL, InChI, CAS, molarity and more."
-  },
-  "searching-for-a-molview-alternative-why-moldrawcom-is-the-perfect-companion": {
-    "seoTitle": "Best MolView Alternative (2026): MolDraw Compared",
-    "seoDescription": "Need a free MolView alternative? MolDraw draws structures and reactions in your browser, shows 3D, and exports MOL, SMILES, SVG and PNG. Compared side by side."
-  }
+ "free-alternative-for-chemdraw": {
+  "seoTitle": "Free ChemDraw Alternative (2026): MolDraw + 6 More Options",
+  "seoDescription": "Need a free ChemDraw alternative? MolDraw draws 2D structures, reactions and 3D models in your browser and exports PNG, SVG, SMILES and MOL. Compare 7 free tools."
+ },
+ "5-top-free-alternatives-to-biorender-for-scientific-illustrations": {
+  "seoTitle": "5 Free BioRender Alternatives for Scientific Figures (2026)",
+  "seoDescription": "Free BioRender alternatives compared: NIH BioART, Servier Medical Art, Bioicons, SciDraw and Sciicons. Licences, formats, and how to build a figure for free."
+ },
+ "scispace-for-beginners-simplify-research-with-ai-tools-in-2025": {
+  "seoTitle": "SciSpace for Beginners (2026): How to Use It, Step by Step",
+  "seoDescription": "New to SciSpace? What it does, how to search papers, chat with PDFs and extract data into tables, free vs premium, its limits, and discount codes."
+ },
+ "top-40-websites-to-download-research-papers-for-free-in-2025": {
+  "seoTitle": "40 Free Websites to Download Research Papers (2026, Legal)",
+  "seoDescription": "Where to download research papers free and legally: Google Scholar, Unpaywall, PubMed Central, arXiv, CORE and 35 more, plus how to find any paywalled paper."
+ },
+ "scientific-illustration-courses": {
+  "seoTitle": "Best Scientific Illustration Courses (2026): Free and Paid",
+  "seoDescription": "Scientific illustration courses compared: online Illustrator, Inkscape and Blender courses, certificates, and accredited medical illustration master's degrees."
+ },
+ "a-crystal-clear-guide-to-crystallization-techniques": {
+  "seoTitle": "Crystallization Techniques Explained: 6 Methods Compared",
+  "seoDescription": "Crystallization methods compared: cooling, evaporative, antisolvent, reactive, sublimation and vapor diffusion, with when to use each and how to recrystallize."
+ },
+ "litmap-free-alternative-download-research-papers-for-free-oceanofpaperscom": {
+  "seoTitle": "Ocean of Papers: Free Litmaps Alternative to Find Papers",
+  "seoDescription": "Ocean of Papers searches OpenAlex, PubMed and arXiv, links legal free PDFs and maps how papers connect. How to use it, and how it compares with Litmaps."
+ },
+ "understanding-the-types-of-gels-used-in-electrophoresis": {
+  "seoTitle": "Agarose vs Polyacrylamide Gels: Which Electrophoresis Gel?",
+  "seoDescription": "Agarose for DNA and RNA over 100 bp, polyacrylamide for proteins and small DNA. Gel percentage charts, SDS-PAGE vs native PAGE, and which gel to use when."
+ },
+ "moldraw-free-chemistry-tools-complete-guide": {
+  "seoTitle": "MolDraw: Free Online Chemistry Tools and Structure Editor",
+  "seoDescription": "MolDraw is a free browser chemistry platform: a 2D/3D structure editor plus about 60 converters and calculators for SMILES, MOL, InChI, CAS, molarity and more."
+ },
+ "searching-for-a-molview-alternative-why-moldrawcom-is-the-perfect-companion": {
+  "seoTitle": "Best MolView Alternative (2026): MolDraw Compared",
+  "seoDescription": "Need a free MolView alternative? MolDraw draws structures and reactions in your browser, shows 3D, and exports MOL, SMILES, SVG and PNG. Compared side by side."
+ },
+ "how-to-download-research-papers-safely-and-quickly": {
+  "seoTitle": "How to Download Research Papers Safely and Free (2026)",
+  "seoDescription": "Get any research paper fast and legally: Unpaywall, Google Scholar, preprints, your library or the author. Compare 10 methods and learn 5 safety checks."
+ },
+ "chemsketch-alternative-7-free-chemical-drawing-tools-to-try-in-2026": {
+  "seoTitle": "ChemSketch Alternatives (2026): 7 Free Chemical Drawing Tools",
+  "seoDescription": "ChemSketch is no longer offered to new users. Compare 7 alternatives: free browser-based MolDraw, ChemDraw, Marvin, Ketcher, Avogadro and more."
+ },
+ "10-best-ai-tools-for-writing-research-papers-in-2025": {
+  "seoTitle": "10 Best AI Tools for Writing Research Papers (2026)",
+  "seoDescription": "Compare Paperpal, Writefull, Jenni AI, Scite, Consensus, SciSpace and more: what each does best, free plans, citation help, and how to use AI within journal rules."
+ },
+ "comprehensive-comparison-of-litmap-and-research-rabbit-for-researchers": {
+  "seoTitle": "Litmaps vs Research Rabbit (2026): Which Is Better?",
+  "seoDescription": "Litmaps gives a clear, curated map of key papers; Research Rabbit is free and explores widely with two-way Zotero sync. See the verdict, feature table and FAQ."
+ },
+ "free-scientific-illustrations-and-3d-models-for-your-research-needs-or-a-biorender-alternative": {
+  "seoTitle": "Free 3D Models and Scientific Illustrations for Research",
+  "seoDescription": "Where to download free scientific 3D models and illustrations: NIH 3D, RCSB PDB, Smithsonian, Sketchfab, OpenScienceArt and more, with licences and formats."
+ },
+ "scientific-illustration-jobs-career-guide-salary-skills-and-opportunities-in-2026": {
+  "seoTitle": "Scientific Illustration Jobs (2026): Roles, Salary, Skills",
+  "seoDescription": "Scientific illustration careers explained: job types, employers, US salary ranges, skills, whether you need a degree, and how to land your first job or client."
+ },
+ "the-best-guis-for-quantum-espresso-a-complete-overview": {
+  "seoTitle": "Best Quantum ESPRESSO GUIs (2026): BURAI, PWgui, VESTA & More",
+  "seoDescription": "Compare Quantum ESPRESSO GUIs by OS, price and ease of use: BURAI, PWgui, XCrySDen, VESTA, ASE and free browser tools for input files and k-points."
+ }
 }

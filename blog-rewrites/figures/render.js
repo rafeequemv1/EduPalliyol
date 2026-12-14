@@ -126,6 +126,44 @@ const figures = {
     ['Draw structures and reactions for reports, papers and slides', 'MolDraw: Ketcher editor, reaction arrows, stereo labels, clean-up', true],
     ['Export files for other software', 'MolDraw: MOL, SDF, SMILES, InChI, SVG, PNG and more', true],
   ]),
+  'safe-download-checks': steps('Checklist', 'Five checks before you download a paper', 'Takes ten seconds; keeps your computer and your login safe.', [
+    ['Trusted source', 'Publisher, PubMed Central, a university repository or a preprint server'],
+    ['Check the address', 'https, and the site name spelled correctly'],
+    ['A paper is a PDF', 'Never an .exe, .apk, .zip, app or “downloader”'],
+    ['Guard your login', 'University password only on your library’s own page'],
+    ['Save it', 'Into Zotero, with the DOI, so you never search twice'],
+  ]),
+  'ai-writing-workflow': steps('Workflow', 'Which AI tool at each stage of a paper', 'Let AI help you find, read and polish; you write and check.', [
+    ['Find papers', 'Semantic Scholar · Consensus'],
+    ['Read and summarise', 'SciSpace · Claude or ChatGPT'],
+    ['Map the field', 'Research Rabbit · Litmaps'],
+    ['Check citations', 'Scite · Zotero'],
+    ['Polish the English', 'Paperpal · Writefull · Grammarly'],
+    ['Check and disclose', 'Verify every reference; follow the journal’s AI policy'],
+  ]),
+  'litmaps-or-research-rabbit': grid('Quick pick', 'Litmaps or Research Rabbit?', 'Many researchers use both: explore in one, present in the other.', [
+    ['You want a clear map of the key papers', 'Litmaps: papers plotted by date and citations, curated results', true],
+    ['You need it free and want to explore widely', 'Research Rabbit: free core features, wide paper and author networks', true],
+    ['You want alerts for new papers', 'Both: Litmaps monitoring, Research Rabbit email digests'],
+    ['You live in Zotero', 'Research Rabbit: two-way sync with Zotero collections'],
+    ['You present to a supervisor or team', 'Litmaps: clean, shareable maps'],
+    ['You need free PDFs too', 'Add Ocean of Papers or Unpaywall'],
+  ]),
+  'illustration-career-steps': steps('Career path', 'How to become a scientific illustrator', 'Five steps; most people take one to two years alongside study or work.', [
+    ['Know one science', 'Biology, chemistry, anatomy or materials'],
+    ['Learn the tools', 'Illustrator for 2D, Blender for 3D'],
+    ['Build a portfolio', '10–15 strong pieces in your niche'],
+    ['Get first clients', 'Your lab, colleagues, then referrals'],
+    ['Specialise', 'Medical, animation, pharma or research figures'],
+  ]),
+  'free-3d-model-sources': grid('Where to look', 'Free 3D models and science visuals', 'Check every item’s licence: CC0 is free to use; CC BY needs a credit.', [
+    ['3D model libraries', 'NIH 3D · Smithsonian Open Access (CC0) · Sketchfab (filter for CC) · OpenScienceArt (.blend)', true],
+    ['Molecular structures', 'RCSB PDB (proteins, DNA) · import into Blender with Molecular Nodes', true],
+    ['2D icon libraries', 'NIH BioArt · Servier Medical Art (CC BY) · Bioicons · SciDraw · OpenScienceArt (SVG)'],
+    ['Lighting and materials', 'Poly Haven: CC0 HDRIs, textures and models for Blender'],
+    ['Photos and diagrams', 'Wikimedia Commons: licence varies per file'],
+    ['Make it yourself', 'Blender (free) for 3D · Inkscape (free) for 2D'],
+  ]),
 };
 
 (async () => {
