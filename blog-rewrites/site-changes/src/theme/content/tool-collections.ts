@@ -4,12 +4,14 @@
 import {promo as qePromo, qeTools, qeToolBySlug, toolsHub, QE_BASE, type QeTool} from './qe-tools'
 import {orcaHub, orcaPromo, orcaTools, orcaToolBySlug, ORCA_BASE} from './orca-tools'
 import {gaussianHub, gaussianPromo, gaussianTools, gaussianToolBySlug, GAUSSIAN_BASE} from './gaussian-tools'
+import {compchemHub, compchemPromo, compchemTools, compchemToolBySlug, COMPCHEM_BASE} from './compchem-tools'
 import {guideHubs, type GuideHub, type HubGuide} from './guide-hubs'
 
 export type ToolSetKey =
   | 'qe'
   | 'orca'
   | 'gaussian'
+  | 'compchem'
   | 'molecular-docking'
   | 'molecular-dynamics'
   | 'bioinformatics'
@@ -113,6 +115,22 @@ export const toolSets: Record<ToolSetKey, ToolSet> = {
     keywords: 'Gaussian 16, Gaussian 09, quantum chemistry, DFT',
     subCategory: 'Computational chemistry',
     card: {text: '.gjf inputs, GenECP, log analysis, imaginary frequencies, Gibbs free energies and error-termination fixes.', icon: 'file'},
+  },
+  compchem: {
+    key: 'compchem',
+    base: COMPCHEM_BASE,
+    name: 'Computational chemistry',
+    title: compchemHub.title,
+    seoTitle: compchemHub.seoTitle,
+    lead: compchemHub.lead,
+    groups: compchemHub.groups,
+    tools: compchemTools,
+    bySlug: compchemToolBySlug,
+    promo: compchemPromo,
+    about: {name: 'Computational chemistry', url: 'https://en.wikipedia.org/wiki/Computational_chemistry'},
+    keywords: 'computational chemistry, Gaussian, ORCA, Quantum ESPRESSO, input conversion',
+    subCategory: 'Computational chemistry',
+    card: {text: 'Convert inputs between programs, translate keywords, measure geometries, RMSD, BSSE and error messages.', icon: 'grid'},
   },
   'molecular-docking': fromGuide('molecular-docking', guideHubs['molecular-docking']),
   'molecular-dynamics': fromGuide('molecular-dynamics', guideHubs['molecular-dynamics']),

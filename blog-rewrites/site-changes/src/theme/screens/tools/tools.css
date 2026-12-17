@@ -344,3 +344,13 @@
 .qt-soon-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-weight: 600; color: var(--sd-title, var(--ink)); }
 .qt-soon-tag { font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-muted); }
 .qt-soon-text { color: var(--ink-muted); font-size: .92rem; line-height: 1.55; }
+
+/* ---- orbital ladders, animated normal modes and table highlights (added with the cross-program tools) */
+.qt-orbs { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.qt-orb { display: grid; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); min-inline-size: 0; }
+.qt-orb-title { margin: 0; font-size: .95rem; font-weight: 650; color: var(--sd-title, var(--ink)); }
+.qt-orb-svg { inline-size: 100%; block-size: auto; display: block; }
+.qt-modefig { padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); min-inline-size: 0; }
+.qt-mode-svg { inline-size: 100%; block-size: auto; display: block; }
+tr.is-highlight > td { background: var(--primary-soft); font-weight: 600; }
+.qt-dim { color: var(--ink-muted); font-size: .88rem; margin: 0; }

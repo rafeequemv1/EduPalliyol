@@ -1,0 +1,14 @@
+---
+/** A free computational chemistry tool (src/theme/content/compchem-tools.ts): shared, the same for everyone. */
+import ToolPage from '../../../components/tools/ToolPage.astro';
+import Island from '../../../islands/compchem/input-converter';
+import {sharedPageHeaders} from '../../../server/site-settings';
+
+export const prerender = false;
+
+await sharedPageHeaders(Astro.response.headers, Astro.request);
+---
+
+<ToolPage set="compchem" slug="input-converter">
+  <Island client:idle route={{pathname: Astro.url.pathname}} />
+</ToolPage>

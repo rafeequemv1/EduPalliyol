@@ -283,3 +283,70 @@ export function displaceAlong(atoms, disp, amp = 0.15) {
   const k = amp / max
   return atoms.map((a, i) => ({ el: a.el, x: a.x + k * (disp[i]?.[0] || 0), y: a.y + k * (disp[i]?.[1] || 0), z: a.z + k * (disp[i]?.[2] || 0) }))
 }
+
+/**
+ * A relaxed scan's "Summary of Optimized Potential Surface Scan": the energy at each point and the
+ * scanned coordinates Gaussian lists under it (R1, A1, D1…). Returns
+ * { points: [{ n, energy, coords: {R1: 1.4, …} }], names, scanned } or null when there is no table.
+ * Energies are in Hartree, relative energies in kcal/mol.
+ */
+export function parseScan(text) {
+  const t = String(text || '').replace(/\r/g, '')
+  const at = t.lastIndexOf('Summary of Optimized Potential Surface Scan')
+  if (at < 0) return null
+  const lines = t.slice(at).split('\n').slice(1)
+  const energies = []
+  const coords = {}
+  let seen = 0
+  for (const l of lines) {
+    if (/^\s*$/.test(l) && seen) { if (energies.length) break; continue }
+    const eig = /^\s*Eigenvalues --\s*(.*)$/.exec(l)
+    if (eig) { energies.push(...nums(eig[1])); seen = 1; continue }
+    const row = /^\s*([A-Za-z]\w*)\s+(-?\d.*)$/.exec(l)
+    if (row && seen) {
+      const v = nums(row[2])
+      if (v.length) { coords[row[1]] = (coords[row[1]] || []).concat(v); continue }
+    }
+    if (seen && /----|GradGradGrad|Normal termination/.test(l)) break
+  }
+  if (!energies.length) return null
+  const e0 = Math.min(...energies)
+  const names = Object.keys(coords)
+  const points = energies.map((e, i) => ({
+    n: i + 1, energy: e, relative: (e - e0) * 627.5094740631,
+    coords: Object.fromEntries(names.map((k) => [k, coords[k][i]])),
+  }))
+  // The scanned coordinate is the one that actually changes.
+  const scanned = names.find((k) => { const v = coords[k].filter((x) => x != null); return v.length > 1 && Math.max(...v) - Math.min(...v) > 1e-4 }) || names[0] || null
+  return { points, names, scanned, min: e0, barrier: (Math.max(...energies) - e0) * 627.5094740631 }
+}
+
+/**
+ * An IRC run's "Summary of reaction path following": each point's energy and path length, forward
+ * and reverse. Returns { points: [{ n, steps, energy, path, relative }], ts, forward, reverse }.
+ */
+export function parseIrc(text) {
+  const t = String(text || '').replace(/\r/g, '')
+  const at = t.lastIndexOf('Summary of reaction path following')
+  if (at < 0) return null
+  const points = []
+  for (const l of t.slice(at).split('\n').slice(1)) {
+    const m = /^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$/.exec(l)
+    if (m) { points.push({ n: +m[1], steps: +m[2], energy: +m[3], path: +m[4] }); continue }
+    if (points.length && /^\s*-{5,}\s*$/.test(l)) break
+    if (points.length && /Normal termination|Total number of points/.test(l)) break
+  }
+  if (!points.length) return null
+  points.sort((a, b) => a.path - b.path)
+  const top = points.reduce((a, b) => (b.energy > a.energy ? b : a), points[0])
+  const e0 = Math.min(...points.map((p) => p.energy))
+  for (const p of points) p.relative = (p.energy - e0) * 627.5094740631
+  return {
+    points,
+    ts: top,
+    forward: points.filter((p) => p.path > 0).length,
+    reverse: points.filter((p) => p.path < 0).length,
+    barrierForward: (top.energy - points[points.length - 1].energy) * 627.5094740631,
+    barrierReverse: (top.energy - points[0].energy) * 627.5094740631,
+  }
+}
