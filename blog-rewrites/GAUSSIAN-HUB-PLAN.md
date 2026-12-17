@@ -61,5 +61,5 @@ and stability checks, with SMD/PCM solvents, so these don't need separate pages 
 - Later: link from moldraw.com (draw a molecule, export XYZ, then make a Gaussian input).
 
 ## Status
-- r97 pushed to staging (deployment #159). Every tool was checked in a browser with its example.
-- To do: put it live (owner's approval), then submit /tools/gaussian in Search Console.
+- Live since 2026-12-17 (r98, live deployment #161). Every tool was checked in a browser with its example.
+- To do: submit /tools/gaussian in Search Console; phase 2 tools; error-termination blog post.
