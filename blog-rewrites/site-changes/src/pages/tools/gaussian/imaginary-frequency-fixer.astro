@@ -1,0 +1,14 @@
+---
+/** A free Gaussian tool (src/theme/content/gaussian-tools.ts): shared, the same for everyone. */
+import ToolPage from '../../../components/tools/ToolPage.astro';
+import Island from '../../../islands/gaussian/imaginary-frequency-fixer';
+import {sharedPageHeaders} from '../../../server/site-settings';
+
+export const prerender = false;
+
+await sharedPageHeaders(Astro.response.headers, Astro.request);
+---
+
+<ToolPage set="gaussian" slug="imaginary-frequency-fixer">
+  <Island client:idle route={{pathname: Astro.url.pathname}} />
+</ToolPage>

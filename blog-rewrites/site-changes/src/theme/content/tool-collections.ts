@@ -1,0 +1,86 @@
+// The free tool collections (/tools/<niche>/): one entry per niche, with its tools, page text and
+// what its pages promote. The main /tools hub shows one minimal card per entry. Add a niche here
+// when its tools exist (src/theme/tools/<niche>/, src/islands/<niche>/, src/pages/tools/<niche>/).
+import {promo as qePromo, qeTools, qeToolBySlug, toolsHub, QE_BASE, type QeTool} from './qe-tools'
+import {orcaHub, orcaPromo, orcaTools, orcaToolBySlug, ORCA_BASE} from './orca-tools'
+import {gaussianHub, gaussianPromo, gaussianTools, gaussianToolBySlug, GAUSSIAN_BASE} from './gaussian-tools'
+
+export type ToolSetKey = 'qe' | 'orca' | 'gaussian'
+
+export interface ToolSet {
+  key: ToolSetKey
+  base: string
+  /** The program's name, for breadcrumbs and "All … tools". */
+  name: string
+  title: string
+  seoTitle: string
+  lead: string
+  groups: Record<QeTool['group'], string>
+  tools: QeTool[]
+  bySlug: Record<string, QeTool>
+  /** What its pages promote on the right; nothing (Gaussian) = the tools use the full width. */
+  promo: {
+    course?: {slug: string; title: string; cover: string; eyebrow: string; pitch: string; points: string[]; cta: string}
+    advanced?: {slug: string; title: string; cover: string; cta: string}
+    community?: {href: string; title: string; text: string; cta: string}
+  }
+  /** For structured data: the program the tools are for. */
+  about: {name: string; url: string}
+  keywords: string
+  subCategory: string
+  card: {text: string; icon: string}
+}
+
+export const toolSets: Record<ToolSetKey, ToolSet> = {
+  qe: {
+    key: 'qe',
+    base: QE_BASE,
+    name: 'Quantum ESPRESSO',
+    title: 'Free Quantum ESPRESSO tools',
+    seoTitle: 'Free Quantum ESPRESSO Tools for DFT Researchers',
+    lead: toolsHub.qeLead,
+    groups: toolsHub.groups,
+    tools: qeTools,
+    bySlug: qeToolBySlug,
+    promo: qePromo,
+    about: {name: 'Quantum ESPRESSO', url: 'https://www.quantum-espresso.org/'},
+    keywords: 'Quantum ESPRESSO, pw.x, DFT',
+    subCategory: 'Computational materials science',
+    card: {text: 'DFT inputs, pseudopotentials, k-points, error fixes, and band, DOS and EOS plots.', icon: 'layers'},
+  },
+  orca: {
+    key: 'orca',
+    base: ORCA_BASE,
+    name: 'ORCA',
+    title: orcaHub.title,
+    seoTitle: orcaHub.seoTitle,
+    lead: orcaHub.lead,
+    groups: orcaHub.groups,
+    tools: orcaTools,
+    bySlug: orcaToolBySlug,
+    promo: orcaPromo,
+    about: {name: 'ORCA', url: 'https://www.faccts.de/orca/'},
+    keywords: 'ORCA, quantum chemistry, DFT',
+    subCategory: 'Computational chemistry',
+    card: {text: 'Inputs, methods and basis sets, output analysis, IR, UV-Vis and NMR spectra, energies and error fixes.', icon: 'target'},
+  },
+  gaussian: {
+    key: 'gaussian',
+    base: GAUSSIAN_BASE,
+    name: 'Gaussian',
+    title: gaussianHub.title,
+    seoTitle: gaussianHub.seoTitle,
+    lead: gaussianHub.lead,
+    groups: gaussianHub.groups,
+    tools: gaussianTools,
+    bySlug: gaussianToolBySlug,
+    promo: gaussianPromo,
+    about: {name: 'Gaussian', url: 'https://gaussian.com/'},
+    keywords: 'Gaussian 16, Gaussian 09, quantum chemistry, DFT',
+    subCategory: 'Computational chemistry',
+    card: {text: '.gjf inputs, GenECP, log analysis, imaginary frequencies, Gibbs free energies and error-termination fixes.', icon: 'file'},
+  },
+}
+
+/** The niches on the main /tools hub, one minimal card each. */
+export const toolCollections = Object.values(toolSets).map((s) => ({href: s.base, name: s.name, text: s.card.text, icon: s.card.icon, count: s.tools.length}))
