@@ -314,3 +314,33 @@
 .qt-niche-text { color: var(--ink-muted); font-size: .92rem; line-height: 1.5; }
 .qt-niche-foot { display: inline-flex; align-items: center; gap: var(--space-1); margin-block-start: var(--space-2); color: var(--primary); font-weight: 600; font-size: .9rem; }
 .qt-hub-note { display: flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--ink-muted); font-size: .88rem; }
+
+/* A hub whose tools are still being built: its guide (ToolLayout.jsx, HubGuide). */
+.qt-intro { gap: var(--space-3); }
+.qt-intro p { margin: 0; color: var(--ink-soft); line-height: 1.7; font-size: 1.02rem; }
+
+.qt-path { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); counter-reset: none; }
+.qt-path > li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.qt-path-n { inline-size: 34px; block-size: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: .95rem; }
+.qt-path-body { display: grid; gap: 2px; padding-block-start: 5px; }
+.qt-path-body strong { color: var(--sd-title, var(--ink)); font-size: 1.02rem; }
+.qt-path-body > span { color: var(--ink-muted); line-height: 1.6; font-size: .95rem; }
+
+.qt-softs { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.qt-soft { block-size: 100%; display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.qt-soft:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+.qt-soft:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.qt-soft-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.qt-soft-name { font-weight: 700; }
+.qt-soft-tag { font-size: .72rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+.qt-soft-text { color: var(--ink-muted); font-size: .92rem; line-height: 1.55; }
+.qt-soft-foot { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 600; font-size: .88rem; }
+
+.qt-soon-lead { margin: 0; color: var(--ink-muted); line-height: 1.6; font-size: .95rem; }
+.qt-soons { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.qt-soon { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: var(--space-3); align-items: start; padding: var(--space-3) var(--space-4); border: 1px dashed var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.qt-soon-icon { inline-size: 38px; block-size: 38px; border-radius: var(--radius-md); display: grid; place-items: center; background: var(--surface-raised); color: var(--ink-muted); }
+.qt-soon-body { display: grid; gap: 2px; padding-block-start: 3px; }
+.qt-soon-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-weight: 600; color: var(--sd-title, var(--ink)); }
+.qt-soon-tag { font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-muted); }
+.qt-soon-text { color: var(--ink-muted); font-size: .92rem; line-height: 1.55; }

@@ -1,0 +1,14 @@
+---
+/** The molecular-dynamics hub (src/theme/content/guide-hubs.ts): a guide until its tools are built. */
+import ToolPage from '../../../components/tools/ToolPage.astro';
+import Hub from '../../../islands/tools-hub';
+import {sharedPageHeaders} from '../../../server/site-settings';
+
+export const prerender = false;
+
+await sharedPageHeaders(Astro.response.headers, Astro.request);
+---
+
+<ToolPage set="molecular-dynamics">
+  <Hub client:idle route={{pathname: Astro.url.pathname}} set="molecular-dynamics" />
+</ToolPage>

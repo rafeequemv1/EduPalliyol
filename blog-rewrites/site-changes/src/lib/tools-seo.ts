@@ -64,8 +64,7 @@ export function toolJsonLd(set: ToolSetKey, tool: QeTool, schoolName: string, ur
 export function hubJsonLd(set: ToolSetKey | null, schoolName: string, url: (path: string) => string): JsonLd {
   const S = set ? toolSets[set] : null;
   const page = url(S ? S.base : '/tools');
-  return {
-    '@context': 'https://schema.org',
+  const collection = {
     '@type': 'CollectionPage',
     name: S ? S.title : toolsHub.title,
     description: S ? S.lead : toolsHub.lead,
@@ -77,5 +76,31 @@ export function hubJsonLd(set: ToolSetKey | null, schoolName: string, url: (path
         ? S.tools.map((t, i) => ({'@type': 'ListItem', position: i + 1, name: t.name, url: url(`${S.base}/${t.slug}`)}))
         : toolCollections.map((c, i) => ({'@type': 'ListItem', position: i + 1, name: `${c.name} tools`, url: url(c.href)})),
     },
+  };
+  // A hub that is still a guide (no tools yet): its learning path and its questions are the page's
+  // content, so they are what search engines should see.
+  if (!S?.guide) return {'@context': 'https://schema.org', ...collection};
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      collection,
+      {
+        '@type': 'HowTo',
+        name: `How to get started with ${S.name.toLowerCase()}`,
+        description: S.lead,
+        step: S.guide.path.map((s, i) => ({'@type': 'HowToStep', position: i + 1, name: s.title, text: s.text})),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: S.guide.faq.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Tools', item: url('/tools')},
+          {'@type': 'ListItem', position: 2, name: S.name, item: page},
+        ],
+      },
+    ],
   };
 }

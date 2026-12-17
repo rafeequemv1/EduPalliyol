@@ -100,6 +100,75 @@ export function ToolLayout({ set = 'qe', slug, children }) {
   )
 }
 
+/**
+ * A hub whose tools are still being built (bioinformatics, molecular docking…): the guide that
+ * stands in their place — where to start, the free software, what is coming, and the questions
+ * beginners ask. `guide`: the niche's `guide` (src/theme/content/guide-hubs.ts).
+ */
+function HubGuide({ guide, name }) {
+  const { intro, path, software, planned, faq } = guide
+  return (
+    <>
+      <section className="qt-section qt-intro">
+        {intro.map((p) => <p key={p}>{p}</p>)}
+      </section>
+      <section className="qt-section" aria-labelledby="qt-path">
+        <h2 id="qt-path" className="qt-h2">Start here</h2>
+        <ol className="qt-path">
+          {path.map((s, i) => (
+            <li key={s.title}>
+              <span className="qt-path-n" aria-hidden="true">{i + 1}</span>
+              <span className="qt-path-body">
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="qt-section" aria-labelledby="qt-soft">
+        <h2 id="qt-soft" className="qt-h2">Free software you will need</h2>
+        <ul className="qt-softs">
+          {software.map((s) => (
+            <li key={s.name}>
+              <a className="qt-soft" href={s.url} target="_blank" rel="noopener noreferrer">
+                <span className="qt-soft-top">
+                  <span className="qt-soft-name">{s.name}</span>
+                  <span className="qt-soft-tag">{s.tag}</span>
+                </span>
+                <span className="qt-soft-text">{s.text}</span>
+                <span className="qt-soft-foot">Official site<Icon name="arrow-right" size={15} /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="qt-section" aria-labelledby="qt-soon">
+        <h2 id="qt-soon" className="qt-h2">Tools we are building</h2>
+        <p className="qt-soon-lead">
+          These are not ready yet. Like our other free tools they will run entirely in your browser,
+          with nothing to install and nothing sent to a server.
+        </p>
+        <ul className="qt-soons">
+          {planned.map((t) => (
+            <li key={t.name} className="qt-soon">
+              <span className="qt-soon-icon"><Icon name="settings" size={18} /></span>
+              <span className="qt-soon-body">
+                <span className="qt-soon-name">{t.name}<span className="qt-soon-tag">Coming soon</span></span>
+                <span className="qt-soon-text">{t.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="qt-section" aria-labelledby="qt-faq">
+        <h2 id="qt-faq" className="qt-h2">{name} questions</h2>
+        <Faq items={faq} openFirst />
+      </section>
+    </>
+  )
+}
+
 /** `set` given: that niche's hub (/tools/quantumespresso, /tools/orca); none: the main /tools hub. */
 export function ToolsHub({ set }) {
   return set && toolSets[set] ? <SetHub set={set} /> : <MainHub />
@@ -120,12 +189,14 @@ function SetHub({ set }) {
       </header>
       <div className={'lms-wrap qt-grid' + (hasPromo(S) ? '' : ' is-solo')}>
         <div className="qt-main">
-          {GROUP_ORDER.map((g) => (
-            <section key={g} className="qt-section" aria-labelledby={'qt-g-' + g}>
-              <h2 id={'qt-g-' + g} className="qt-h2">{S.groups[g]}</h2>
-              <div className="qt-cards">{S.tools.filter((t) => t.group === g).map((t) => <ToolCard key={t.slug} tool={t} base={S.base} />)}</div>
-            </section>
-          ))}
+          {S.tools.length
+            ? GROUP_ORDER.map((g) => (
+                <section key={g} className="qt-section" aria-labelledby={'qt-g-' + g}>
+                  <h2 id={'qt-g-' + g} className="qt-h2">{S.groups[g]}</h2>
+                  <div className="qt-cards">{S.tools.filter((t) => t.group === g).map((t) => <ToolCard key={t.slug} tool={t} base={S.base} />)}</div>
+                </section>
+              ))
+            : S.guide && <HubGuide guide={S.guide} name={S.name} />}
         </div>
         <CoursePromo set={set} />
       </div>
@@ -153,7 +224,7 @@ function MainHub() {
                 <span className="qt-niche-icon"><Icon name={c.icon} size={22} /></span>
                 <span className="qt-niche-name">{c.name}</span>
                 <span className="qt-niche-text">{c.text}</span>
-                <span className="qt-niche-foot">{c.count} free tools<Icon name="arrow-right" size={16} /></span>
+                <span className="qt-niche-foot">{c.foot}<Icon name="arrow-right" size={16} /></span>
               </a>
             </li>
           ))}

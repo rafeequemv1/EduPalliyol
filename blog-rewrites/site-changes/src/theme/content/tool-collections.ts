@@ -4,8 +4,17 @@
 import {promo as qePromo, qeTools, qeToolBySlug, toolsHub, QE_BASE, type QeTool} from './qe-tools'
 import {orcaHub, orcaPromo, orcaTools, orcaToolBySlug, ORCA_BASE} from './orca-tools'
 import {gaussianHub, gaussianPromo, gaussianTools, gaussianToolBySlug, GAUSSIAN_BASE} from './gaussian-tools'
+import {guideHubs, type GuideHub, type HubGuide} from './guide-hubs'
 
-export type ToolSetKey = 'qe' | 'orca' | 'gaussian'
+export type ToolSetKey =
+  | 'qe'
+  | 'orca'
+  | 'gaussian'
+  | 'molecular-docking'
+  | 'molecular-dynamics'
+  | 'bioinformatics'
+  | 'data-analysis'
+  | 'machine-learning'
 
 export interface ToolSet {
   key: ToolSetKey
@@ -29,7 +38,32 @@ export interface ToolSet {
   keywords: string
   subCategory: string
   card: {text: string; icon: string}
+  /**
+   * A hub with no tools yet (bioinformatics, docking…) is a guide instead: where to start, the free
+   * software to install, what we are building, and the questions beginners ask. Once its tools exist
+   * they go in `tools` and the guide moves below them.
+   */
+  guide?: HubGuide
 }
+
+/** A guide hub (src/theme/content/guide-hubs.ts) as a tool set with no tools yet. */
+const fromGuide = (key: ToolSetKey, h: GuideHub): ToolSet => ({
+  key,
+  base: h.base,
+  name: h.name,
+  title: h.title,
+  seoTitle: h.seoTitle,
+  lead: h.lead,
+  groups: toolsHub.groups,
+  tools: [],
+  bySlug: {},
+  promo: {},
+  about: h.about,
+  keywords: h.keywords,
+  subCategory: h.subCategory,
+  card: h.card,
+  guide: h.guide,
+})
 
 export const toolSets: Record<ToolSetKey, ToolSet> = {
   qe: {
@@ -80,7 +114,20 @@ export const toolSets: Record<ToolSetKey, ToolSet> = {
     subCategory: 'Computational chemistry',
     card: {text: '.gjf inputs, GenECP, log analysis, imaginary frequencies, Gibbs free energies and error-termination fixes.', icon: 'file'},
   },
+  'molecular-docking': fromGuide('molecular-docking', guideHubs['molecular-docking']),
+  'molecular-dynamics': fromGuide('molecular-dynamics', guideHubs['molecular-dynamics']),
+  bioinformatics: fromGuide('bioinformatics', guideHubs.bioinformatics),
+  'data-analysis': fromGuide('data-analysis', guideHubs['data-analysis']),
+  'machine-learning': fromGuide('machine-learning', guideHubs['machine-learning']),
 }
 
 /** The niches on the main /tools hub, one minimal card each. */
-export const toolCollections = Object.values(toolSets).map((s) => ({href: s.base, name: s.name, text: s.card.text, icon: s.card.icon, count: s.tools.length}))
+export const toolCollections = Object.values(toolSets).map((s) => ({
+  href: s.base,
+  name: s.name,
+  text: s.card.text,
+  icon: s.card.icon,
+  count: s.tools.length,
+  /** A hub with no tools yet says so, rather than "0 free tools". */
+  foot: s.tools.length ? `${s.tools.length} free tools` : 'Guide — tools coming',
+}))
