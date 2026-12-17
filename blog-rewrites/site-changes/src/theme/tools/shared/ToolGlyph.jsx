@@ -55,6 +55,12 @@ const G = {
   primer: <><path d="M10 14.2V5.5a2 2 0 014 0v8.7" /><circle cx="12" cy="17.3" r="3.2" /><path d="M16.5 7h3.5M16.5 10h2" /></>,
   qpcr: <><path d="M3.5 19.5h17" /><path d="M4.5 18c4.5 0 5-10 8.5-10s3.5 2 7 2.5" /><path d="M3.5 11h2.5M8.5 11h2.5M13.5 11h2.5M18.5 11h2" /></>,
   tube: <><path d="M8.5 3.5h7" /><path d="M9.8 3.5v11.3a2.2 2.2 0 002.2 3 2.2 2.2 0 002.2-3V3.5" /><path d="M9.9 12.5h4.2" /></>,
+  scissors: <><circle cx="6" cy="18" r="2.5" /><circle cx="6" cy="6" r="2.5" /><path d="M8 7.5L20 18M8 16.5L20 6" /></>,
+  primerpair: <><path d="M3.5 8.5h17" /><path d="M3.5 15.5h17" /><path d="M5 8.5v-2M9 8.5v-2M13 8.5v-2" /><path d="M19 15.5v2M15 15.5v2M11 15.5v2" /></>,
+  alignment: <><path d="M3.5 6.5h17M3.5 12h11M3.5 17.5h17" /><path d="M16.5 12h1.5M20 12h.5" /></>,
+  codonopt: <><path d="M3.5 7.5h6M3.5 12h6M3.5 16.5h6" /><path d="M14.5 7.5h6M14.5 12h6M14.5 16.5h6" /><path d="M10.5 12l2.5-2.5M10.5 12l2.5 2.5" /></>,
+  droplet: <><path d="M12 3.5s6 6.8 6 10.4A6 6 0 016 13.9C6 10.3 12 3.5 12 3.5z" /><path d="M9 14.2a3 3 0 003 3" /></>,
+  fastafile: <><path d="M5.5 3.5h9l5 5v12h-14z" /><path d="M14.5 3.5v5h5" /><path d="M8 12.5h8M8 16h5" /></>,
 
   /* the guide hubs */
   dock: <><path d="M3.5 12a5 5 0 015-5h2v10h-2a5 5 0 01-5-5z" /><path d="M13.5 9.5l3-2 4 2.5-4 2.5z" /><path d="M16.5 14.5l4-2" /></>,

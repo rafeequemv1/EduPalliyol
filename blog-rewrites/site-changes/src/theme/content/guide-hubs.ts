@@ -171,12 +171,11 @@ export const BIOINFORMATICS: GuideHub = {
       {name: 'Galaxy', url: 'https://usegalaxy.org/', tag: 'Workflows', text: 'Run real pipelines through a browser with no installation and no command line. Good for learning and for teaching.'},
     ],
     planned: [
-      {name: 'FASTA and FASTQ utilities', text: 'Validate, rewrap, rename headers, split, merge, deduplicate and subset by ID, plus read-length and quality summaries.'},
       {name: 'PDB structure inspector', text: 'Chains, ligands, missing atoms, gaps and resolution — the "is this file usable" check before docking or MD.'},
       {name: 'BLAST result parser', text: 'Turn tabular or text BLAST output into a sortable table with identity and coverage filters and a CSV export.'},
-      {name: 'Full primer designer', text: 'Pick primer pairs from a template with amplicon size, cross-dimer checks and restriction-site tails.'},
-      {name: 'Alignment viewer', text: 'Paste an alignment and see it coloured by residue property, with a consensus and an identity matrix.'},
-      {name: 'Restriction enzyme digest', text: 'Cut sites for the common enzymes, the fragments you would see on a gel, and which enzymes do not cut at all.'},
+      {name: 'Alignment viewer', text: 'Paste a multiple alignment and see it coloured by residue property, with a consensus and an identity matrix.'},
+      {name: 'CRISPR guide designer', text: 'Find PAM sites, score guides for on-target efficiency and flag likely off-targets in your own sequence.'},
+      {name: 'Plasmid map viewer', text: 'Draw a circular map from a sequence or a GenBank file, with features, cut sites and a readable legend.'},
     ],
     faq: [
       {q: 'What is bioinformatics in simple terms?', a: 'Bioinformatics uses computers to make sense of biological data, mainly DNA, RNA and protein sequences and structures. Typical questions are: what is this unknown sequence, how are these organisms related, which genes changed between two conditions, and what does this protein look like.'},

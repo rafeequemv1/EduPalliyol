@@ -74,6 +74,12 @@ export const TOOL_CARDS: Record<string, {glyph: string; text: string; name?: str
   'bioinformatics/primer-tm-calculator': {glyph: 'primer', text: 'Nearest-neighbour Tm, your salt.', name: 'Primer Tm'},
   'bioinformatics/delta-delta-ct-calculator': {glyph: 'qpcr', text: 'Fold change from Ct values.', name: 'qPCR \u0394\u0394Ct'},
   'bioinformatics/dna-quantity-converter': {glyph: 'tube', text: 'ng, pmol, copies and A260.', name: 'DNA quantity'},
+  'bioinformatics/restriction-enzyme-digest': {glyph: 'scissors', text: 'Sites, fragments and a gel.', name: 'Restriction digest'},
+  'bioinformatics/primer-designer': {glyph: 'primerpair', text: 'A matched pair for any template.', name: 'Primer designer'},
+  'bioinformatics/sequence-alignment': {glyph: 'alignment', text: 'Align two sequences, exactly.', name: 'Sequence alignment'},
+  'bioinformatics/codon-optimization-tool': {glyph: 'codonopt', text: 'A gene your host will express.', name: 'Codon optimiser'},
+  'bioinformatics/oligo-calculator': {glyph: 'droplet', text: 'Resuspend, dilute, read an A260.', name: 'Oligo calculator'},
+  'bioinformatics/fasta-fastq-toolkit': {glyph: 'fastafile', text: 'Check, filter and convert files.', name: 'FASTA and FASTQ tools'},
 
   /* The hubs whose tools are still being built */
   'molecular-docking': {glyph: 'dock', text: 'Docking with AutoDock Vina, start to finish.'},

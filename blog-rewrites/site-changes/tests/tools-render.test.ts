@@ -35,6 +35,12 @@ import ProteinParams from '../src/theme/tools/bio/ProteinParams.jsx'
 import PrimerTm from '../src/theme/tools/bio/PrimerTm.jsx'
 import DeltaCt from '../src/theme/tools/bio/DeltaCt.jsx'
 import DnaQuantity from '../src/theme/tools/bio/DnaQuantity.jsx'
+import BioDigest from '../src/theme/tools/bio/Digest.jsx'
+import BioPrimerDesign from '../src/theme/tools/bio/PrimerDesign.jsx'
+import BioAlign from '../src/theme/tools/bio/Align.jsx'
+import BioCodonOptimise from '../src/theme/tools/bio/CodonOptimise.jsx'
+import BioOligoCalc from '../src/theme/tools/bio/OligoCalc.jsx'
+import BioFastaTools from '../src/theme/tools/bio/FastaTools.jsx'
 
 const SCREENS: [string, any][] = [
   ['gaussian/ir-spectrum-plotter', IrPlotter],
@@ -63,6 +69,12 @@ const SCREENS: [string, any][] = [
   ['bioinformatics/primer-tm-calculator', PrimerTm],
   ['bioinformatics/delta-delta-ct-calculator', DeltaCt],
   ['bioinformatics/dna-quantity-converter', DnaQuantity],
+  ['bioinformatics/restriction-enzyme-digest', BioDigest],
+  ['bioinformatics/primer-designer', BioPrimerDesign],
+  ['bioinformatics/sequence-alignment', BioAlign],
+  ['bioinformatics/codon-optimization-tool', BioCodonOptimise],
+  ['bioinformatics/oligo-calculator', BioOligoCalc],
+  ['bioinformatics/fasta-fastq-toolkit', BioFastaTools],
 ]
 
 describe('every new tool screen renders', () => {

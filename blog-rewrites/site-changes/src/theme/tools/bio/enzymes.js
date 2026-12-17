@@ -1,0 +1,691 @@
+// Restriction enzymes: recognition sequence and cut positions, from REBASE (rebase.neb.com), the
+// reference database of restriction enzymes, as distributed with EMBOSS/Biopython (REBASE 404, 2024).
+// Only commercially available enzymes are kept, and only those that cut on one side of their site
+// (BcgI and its relatives, which cut both sides, are left out).
+//
+// One line per enzyme: name, recognition site in IUPAC code, fst5, fst3, ovhg, suppliers.
+//   fst5  the top-strand cut, as a number of bases from the start of the site (EcoRI 1 = G^AATTC).
+//         It can be larger than the site for an enzyme that cuts outside it (BsaI 7 = GGTCTCN^NNNN).
+//   fst3  the bottom-strand cut, counted from the END of the site, so the cut is at size + fst3.
+//   ovhg  the overhang: negative for a 5' overhang, positive for a 3' overhang, 0 for a blunt cut.
+// Suppliers are REBASE's letters; the ones we name are in SUPPLIERS below.
+const DATA = `AanI TTATAA 3 -3 0 B
+AarI CACCTGC 11 8 -4 B
+AasI GACNNNNNNGTC 7 -7 2 B
+AatII GACGTC 5 -5 4 BIKMNV
+AbsI CCTCGAGG 2 -2 -4 I
+Acc16I TGCGCA 3 -3 0 IV
+Acc36I ACCTGC 10 8 -4 I
+Acc65I GGTACC 1 -1 -4 BINV
+AccB1I GGYRCC 1 -1 -4 IV
+AccB7I CCANNNNNTGG 7 -7 3 IV
+AccBSI CCGCTC 3 -3 0 IV
+AccI GTMKAC 2 -2 -2 BJKMNQX
+AccII CGCG 2 -2 0 JK
+AccIII TCCGGA 1 -1 -4 JK
+AciI CCGC 1 -1 -2 N
+AclI AACGTT 2 -2 -2 INV
+AclWI GGATC 9 5 -1 I
+AcoI YGGCCR 1 -1 -4 I
+AcsI RAATTY 1 -1 -4 IV
+AcuI CTGAAG 22 14 2 IN
+AcvI CACGTG 3 -3 0 QX
+AcyI GRCGYC 2 -2 -2 J
+AdeI CACNNNGTG 6 -6 3 B
+AfaI GTAC 2 -2 0 BK
+AfeI AGCGCT 3 -3 0 IN
+AfiI CCNNNNNNNGG 7 -7 3 V
+AflII CTTAAG 1 -1 -4 JKN
+AflIII ACRYGT 1 -1 -4 MNS
+AgeI ACCGGT 1 -1 -4 JNR
+AgsI TTSAA 3 -3 1 I
+AhdI GACNNNNNGTC 6 -6 1 N
+AhlI ACTAGT 1 -1 -4 IV
+AjiI CACGTC 3 -3 0 B
+AjnI CCWGG 0 0 -5 I
+AleI CACNNNNGTG 5 -5 0 N
+AluBI AGCT 2 -2 0 I
+AluI AGCT 2 -2 0 BCIJKMNOQRSVXY
+Alw21I GWGCWC 5 -5 4 B
+Alw26I GTCTC 6 5 -4 B
+Alw44I GTGCAC 1 -1 -4 BJ
+AlwI GGATC 9 5 -1 N
+AlwNI CAGNNNCTG 6 -6 3 N
+Ama87I CYCGRG 1 -1 -4 IV
+Aor13HI TCCGGA 1 -1 -4 K
+Aor51HI AGCGCT 3 -3 0 K
+AoxI GGCC 0 0 -4 I
+ApaI GGGCCC 5 -5 4 BIJKMNQRVX
+ApaLI GTGCAC 1 -1 -4 CKN
+ApeKI GCWGC 1 -1 -3 N
+ApoI RAATTY 1 -1 -4 N
+AscI GGCGCGCC 2 -2 -4 N
+AseI ATTAAT 2 -2 -2 JN
+AsiGI ACCGGT 1 -1 -4 IV
+AsiSI GCGATCGC 5 -5 2 IN
+Asp700I GAANNNNTTC 5 -5 0 M
+Asp718I GGTACC 1 -1 -4 MS
+AspA2I CCTAGG 1 -1 -4 IV
+AspLEI GCGC 3 -3 2 IV
+AspS9I GGNCC 1 -1 -3 IV
+AsuC2I CCSGG 2 -2 -1 I
+AsuHPI GGTGA 13 7 1 IV
+AsuII TTCGAA 2 -2 -2 C
+AsuNHI GCTAGC 1 -1 -4 IV
+AvaI CYCGRG 1 -1 -4 JNQX
+AvaII GGWCC 1 -1 -3 JNX
+AvrII CCTAGG 1 -1 -4 N
+AxyI CCTNAGG 2 -2 -3 J
+BaeGI GKGCMC 5 -5 4 N
+BalI TGGCCA 3 -3 0 BJKQX
+BamHI GGATCC 1 -1 -4 BCIJKMNOQRSVXY
+BanI GGYRCC 1 -1 -4 N
+BanII GRGCYC 5 -5 4 KNX
+BauI CACGAG 1 -1 -4 B
+BbrPI CACGTG 3 -3 0 M
+BbsI GAAGAC 8 6 -4 N
+Bbv12I GWGCWC 5 -5 4 IV
+BbvCI CCTCAGC 2 -2 -3 N
+BbvI GCAGC 13 12 -4 N
+BccI CCATC 9 5 -1 N
+BceAI ACGGC 17 14 -2 N
+BciT130I CCWGG 2 -2 -1 K
+BciVI GTATCC 12 5 1 N
+BclI TGATCA 1 -1 -4 BCJMNORS
+BcnI CCSGG 2 -2 -1 BK
+BcoDI GTCTC 6 5 -4 N
+BcuI ACTAGT 1 -1 -4 B
+BfaI CTAG 1 -1 -2 N
+BfmI CTRYAG 1 -1 -4 B
+BfoI RGCGCY 5 -5 4 B
+BfrI CTTAAG 1 -1 -4 MS
+BfuAI ACCTGC 10 8 -4 N
+BfuI GTATCC 12 5 1 B
+BglI GCCNNNNNGGC 7 -7 3 BCIJKNOQRVX
+BglII AGATCT 1 -1 -4 BCIJKMNOQRSVX
+BisI GCNGC 2 -2 -1 I
+BlnI CCTAGG 1 -1 -4 KMS
+BlpI GCTNAGC 2 -2 -3 N
+BlsI GCNGC 3 -3 1 I
+BmcAI AGTACT 3 -3 0 V
+Bme1390I CCNGG 2 -2 -1 B
+Bme18I GGWCC 1 -1 -3 IV
+BmeRI GACNNNNNGTC 6 -6 1 V
+BmeT110I CYCGRG 1 -1 -4 BK
+BmgBI CACGTC 3 -3 0 N
+BmgT120I GGNCC 1 -1 -3 K
+BmiI GGNNCC 3 -3 0 V
+BmrFI CCNGG 2 -2 -1 V
+BmrI ACTGGG 11 4 1 N
+BmsI GCATC 10 9 -4 B
+BmtI GCTAGC 5 -5 4 INV
+BmuI ACTGGG 11 4 1 I
+BoxI GACNNNNGTC 5 -5 0 B
+BpiI GAAGAC 8 6 -4 B
+BpmI CTGGAG 22 14 2 IN
+Bpu10I CCTNAGC 2 -2 -3 BINV
+Bpu1102I GCTNAGC 2 -2 -3 BK
+Bpu14I TTCGAA 2 -2 -2 IV
+BpuEI CTTGAG 22 14 2 N
+BpuMI CCSGG 2 -2 -1 V
+Bsa29I ATCGAT 2 -2 -2 I
+BsaAI YACGTR 3 -3 0 N
+BsaBI GATNNNNATC 5 -5 0 N
+BsaHI GRCGYC 2 -2 -2 N
+BsaI GGTCTC 7 5 -4 N
+BsaJI CCNNGG 1 -1 -4 N
+BsaWI WCCGGW 1 -1 -4 N
+Bsc4I CCNNNNNNNGG 7 -7 3 I
+Bse118I RCCGGY 1 -1 -4 IV
+Bse1I ACTGG 6 -1 2 IV
+Bse21I CCTNAGG 2 -2 -3 IV
+Bse3DI GCAATG 8 0 2 IV
+Bse8I GATNNNNATC 5 -5 0 IV
+BseAI TCCGGA 1 -1 -4 C
+BseBI CCWGG 2 -2 -1 C
+BseCI ATCGAT 2 -2 -2 C
+BseDI CCNNGG 1 -1 -4 B
+BseGI GGATG 7 0 2 B
+BseJI GATNNNNATC 5 -5 0 B
+BseLI CCNNNNNNNGG 7 -7 3 B
+BseMI GCAATG 8 0 2 B
+BseMII CTCAG 15 8 2 B
+BseNI ACTGG 6 -1 2 B
+BsePI GCGCGC 1 -1 -4 IV
+BseRI GAGGAG 16 8 2 N
+BseSI GKGCMC 5 -5 4 B
+BseX3I CGGCCG 1 -1 -4 IV
+BseXI GCAGC 13 12 -4 B
+BseYI CCCAGC 1 -1 -4 N
+BsgI GTGCAG 22 14 2 N
+Bsh1236I CGCG 2 -2 0 B
+Bsh1285I CGRYCG 4 -4 2 B
+BshFI GGCC 2 -2 0 C
+BshNI GGYRCC 1 -1 -4 B
+BshTI ACCGGT 1 -1 -4 B
+BshVI ATCGAT 2 -2 -2 V
+BsiEI CGRYCG 4 -4 2 N
+BsiHKAI GWGCWC 5 -5 4 N
+BsiHKCI CYCGRG 1 -1 -4 QX
+BsiSI CCGG 1 -1 -2 CY
+BsiWI CGTACG 1 -1 -4 N
+BslFI GGGAC 15 14 -4 I
+BslI CCNNNNNNNGG 7 -7 3 N
+BsmAI GTCTC 6 5 -4 N
+BsmBI CGTCTC 7 5 -4 N
+BsmFI GGGAC 15 14 -4 N
+BsmI GAATGC 7 -1 2 JMNS
+BsnI GGCC 2 -2 0 V
+Bso31I GGTCTC 7 5 -4 IV
+BsoBI CYCGRG 1 -1 -4 N
+Bsp119I TTCGAA 2 -2 -2 B
+Bsp120I GGGCCC 1 -1 -4 B
+Bsp1286I GDGCHC 5 -5 4 JKN
+Bsp13I TCCGGA 1 -1 -4 IV
+Bsp1407I TGTACA 1 -1 -4 BK
+Bsp143I GATC 0 0 -4 B
+Bsp1720I GCTNAGC 2 -2 -3 IV
+Bsp19I CCATGG 1 -1 -4 IV
+Bsp68I TCGCGA 3 -3 0 B
+BspACI CCGC 1 -1 -2 I
+BspANI GGCC 2 -2 0 X
+BspCNI CTCAG 14 7 2 N
+BspDI ATCGAT 2 -2 -2 N
+BspEI TCCGGA 1 -1 -4 N
+BspFNI CGCG 2 -2 0 I
+BspHI TCATGA 1 -1 -4 N
+BspLI GGNNCC 3 -3 0 B
+BspMAI CTGCAG 5 -5 4 X
+BspMI ACCTGC 10 8 -4 N
+BspOI GCTAGC 5 -5 4 B
+BspPI GGATC 9 5 -1 B
+BspQI GCTCTTC 8 4 -3 N
+BspT104I TTCGAA 2 -2 -2 K
+BspT107I GGYRCC 1 -1 -4 K
+BspTI CTTAAG 1 -1 -4 B
+BspTNI GGTCTC 7 5 -4 X
+BsrBI CCGCTC 3 -3 0 N
+BsrDI GCAATG 8 0 2 N
+BsrFI RCCGGY 1 -1 -4 N
+BsrGI TGTACA 1 -1 -4 N
+BsrI ACTGG 6 -1 2 N
+BssAI RCCGGY 1 -1 -4 C
+BssECI CCNNGG 1 -1 -4 I
+BssHII GCGCGC 1 -1 -4 JKMNQX
+BssMI GATC 0 0 -4 V
+BssNAI GTATAC 3 -3 0 IV
+BssNI GRCGYC 2 -2 -2 V
+BssSI CACGAG 1 -1 -4 N
+BssT1I CCWWGG 1 -1 -4 IV
+Bst1107I GTATAC 3 -3 0 BK
+Bst2BI CACGAG 1 -1 -4 I
+Bst2UI CCWGG 2 -2 -1 IV
+Bst4CI ACNGT 3 -3 1 IV
+Bst6I CTCTTC 7 4 -3 IV
+BstACI GRCGYC 2 -2 -2 I
+BstAFI CTTAAG 1 -1 -4 I
+BstAPI GCANNNNNTGC 7 -7 3 IN
+BstAUI TGTACA 1 -1 -4 IV
+BstBAI YACGTR 3 -3 0 IV
+BstBI TTCGAA 2 -2 -2 N
+BstC8I GCNNGC 3 -3 0 I
+BstDEI CTNAG 1 -1 -3 IV
+BstDSI CCRYGG 1 -1 -4 IV
+BstEII GGTNACC 1 -1 -5 CJN
+BstENI CCTNNNNNAGG 5 -5 -1 IV
+BstF5I GGATG 7 0 2 IV
+BstFNI CGCG 2 -2 0 IV
+BstH2I RGCGCY 5 -5 4 IV
+BstHHI GCGC 3 -3 2 IV
+BstKTI GATC 3 -3 2 I
+BstMAI GTCTC 6 5 -4 IV
+BstMBI GATC 0 0 -4 IV
+BstMCI CGRYCG 4 -4 2 IV
+BstMWI GCNNNNNNNGC 7 -7 3 I
+BstNI CCWGG 2 -2 -1 N
+BstNSI RCATGY 5 -5 4 IV
+BstPAI GACNNNNGTC 5 -5 0 IV
+BstPI GGTNACC 1 -1 -5 K
+BstSCI CCNGG 0 0 -5 I
+BstSFI CTRYAG 1 -1 -4 I
+BstSLI GKGCMC 5 -5 4 I
+BstSNI TACGTA 3 -3 0 IV
+BstUI CGCG 2 -2 0 N
+BstV1I GCAGC 13 12 -4 I
+BstV2I GAAGAC 8 6 -4 IV
+BstX2I RGATCY 1 -1 -4 IV
+BstXI CCANNNNNNTGG 8 -8 4 BIJKMNQVXY
+BstYI RGATCY 1 -1 -4 N
+BstZ17I GTATAC 3 -3 0 N
+BstZI CGGCCG 1 -1 -4 R
+Bsu15I ATCGAT 2 -2 -2 B
+Bsu36I CCTNAGG 2 -2 -3 N
+BsuI GTATCC 12 5 1 I
+BsuRI GGCC 2 -2 0 BI
+BsuTUI ATCGAT 2 -2 -2 X
+BtgI CCRYGG 1 -1 -4 N
+BtgZI GCGATG 16 14 -4 N
+BtrI CACGTC 3 -3 0 I
+BtsCI GGATG 7 0 2 N
+BtsI GCAGTG 8 0 2 N
+BtsIMutI CAGTG 7 0 2 N
+BtuMI TCGCGA 3 -3 0 V
+BveI ACCTGC 10 8 -4 B
+Cac8I GCNNGC 3 -3 0 N
+CaiI CAGNNNCTG 6 -6 3 B
+CciI TCATGA 1 -1 -4 I
+CciNI GCGGCCGC 2 -2 -4 IV
+CfoI GCGC 3 -3 2 MRS
+Cfr10I RCCGGY 1 -1 -4 BK
+Cfr13I GGNCC 1 -1 -3 B
+Cfr42I CCGCGG 4 -4 2 B
+Cfr9I CCCGGG 1 -1 -4 B
+ClaI ATCGAT 2 -2 -2 BKMNQRSX
+CpoI CGGWCCG 2 -2 -3 BK
+CseI GACGC 10 10 -5 B
+CsiI ACCWGGT 1 -1 -5 B
+Csp6I GTAC 1 -1 -2 B
+CspAI ACCGGT 1 -1 -4 C
+CspI CGGWCCG 2 -2 -3 R
+CviAII CATG 1 -1 -2 N
+CviJI RGCY 2 -2 0 QX
+CviQI GTAC 1 -1 -2 N
+DdeI CTNAG 1 -1 -3 KMNOQRSX
+DinI GGCGCC 3 -3 0 V
+DpnI GATC 2 -2 0 BEKMNOQRSX
+DpnII GATC 0 0 -4 N
+DraI TTTAAA 3 -3 0 BIJKMNQSVX
+DraIII CACNNNGTG 6 -6 3 IMNV
+DrdI GACNNNNNNGTC 7 -7 2 N
+DriI GACNNNNNGTC 6 -6 1 I
+DseDI GACNNNNNNGTC 7 -7 2 IV
+EaeI YGGCCR 1 -1 -4 KN
+EagI CGGCCG 1 -1 -4 N
+Eam1104I CTCTTC 7 4 -3 B
+Eam1105I GACNNNNNGTC 6 -6 1 B
+EarI CTCTTC 7 4 -3 N
+EciI GGCGGA 17 9 2 N
+Ecl136II GAGCTC 3 -3 0 B
+EclXI CGGCCG 1 -1 -4 S
+Eco105I TACGTA 3 -3 0 B
+Eco130I CCWWGG 1 -1 -4 B
+Eco147I AGGCCT 3 -3 0 B
+Eco24I GRGCYC 5 -5 4 B
+Eco31I GGTCTC 7 5 -4 B
+Eco32I GATATC 3 -3 0 B
+Eco47I GGWCC 1 -1 -3 B
+Eco47III AGCGCT 3 -3 0 BMS
+Eco52I CGGCCG 1 -1 -4 BK
+Eco53kI GAGCTC 3 -3 0 N
+Eco57I CTGAAG 22 14 2 B
+Eco72I CACGTG 3 -3 0 B
+Eco81I CCTNAGG 2 -2 -3 BK
+Eco88I CYCGRG 1 -1 -4 B
+Eco91I GGTNACC 1 -1 -5 B
+EcoICRI GAGCTC 3 -3 0 IV
+EcoNI CCTNNNNNAGG 5 -5 -1 N
+EcoO109I RGGNCCY 2 -2 -3 BJKN
+EcoO65I GGTNACC 1 -1 -5 K
+EcoRI GAATTC 1 -1 -4 BCIJKMNOQRSVXY
+EcoRII CCWGG 0 0 -5 BJ
+EcoRV GATATC 3 -3 0 BCIJKMNOQRSVX
+EcoT14I CCWWGG 1 -1 -4 K
+EcoT22I ATGCAT 5 -5 4 BK
+EcoT38I GRGCYC 5 -5 4 J
+EgeI GGCGCC 3 -3 0 I
+EheI GGCGCC 3 -3 0 B
+ErhI CCWWGG 1 -1 -4 I
+Esp3I CGTCTC 7 5 -4 BN
+FaeI CATG 4 -4 4 I
+FaiI YATR 2 -2 0 I
+FaqI GGGAC 15 14 -4 B
+FatI CATG 0 0 -4 IN
+FauI CCCGC 9 6 -2 IN
+FauNDI CATATG 2 -2 -2 IV
+FbaI TGATCA 1 -1 -4 K
+FblI GTMKAC 2 -2 -2 IV
+Fnu4HI GCNGC 2 -2 -1 N
+FokI GGATG 14 13 -4 BIJKMNVXY
+FriOI GRGCYC 5 -5 4 IV
+FseI GGCCGGCC 6 -6 4 N
+Fsp4HI GCNGC 2 -2 -1 I
+FspAI RTGCGCAY 4 -4 0 B
+FspBI CTAG 1 -1 -2 B
+FspI TGCGCA 3 -3 0 JN
+GlaI GCGC 2 -2 0 I
+GluI GCNGC 2 -2 -1 I
+GsaI CCCAGC 5 -5 4 I
+GsuI CTGGAG 22 14 2 B
+HaeII RGCGCY 5 -5 4 JKN
+HaeIII GGCC 2 -2 0 BIJKMNOQRSX
+HapII CCGG 1 -1 -2 BK
+HgaI GACGC 10 10 -5 IN
+HhaI GCGC 3 -3 2 BJKNQRX
+Hin1I GRCGYC 2 -2 -2 BK
+Hin1II CATG 4 -4 4 B
+Hin6I GCGC 1 -1 -2 B
+HinP1I GCGC 1 -1 -2 N
+HincII GTYRAC 3 -3 0 BJKNOQX
+HindII GTYRAC 3 -3 0 IMSV
+HindIII AAGCTT 1 -1 -4 BCIJKMNOQRSVXY
+HinfI GANTC 1 -1 -3 BCIJKMNOQRVXY
+HpaI GTTAAC 3 -3 0 BCIJKMNQSVX
+HpaII CCGG 1 -1 -2 BINQRVX
+HphI GGTGA 13 7 1 BN
+Hpy166II GTNNAC 3 -3 0 N
+Hpy188I TCNGA 3 -3 1 N
+Hpy188III TCNNGA 2 -2 -2 N
+Hpy8I GTNNAC 3 -3 0 B
+Hpy99I CGWCG 5 -5 5 N
+HpyAV CCTTC 11 5 1 N
+HpyCH4III ACNGT 3 -3 1 N
+HpyCH4IV ACGT 1 -1 -2 N
+HpyCH4V TGCA 2 -2 0 N
+HpyF10VI GCNNNNNNNGC 7 -7 3 B
+HpyF3I CTNAG 1 -1 -3 B
+HpySE526I ACGT 1 -1 -2 I
+Hsp92I GRCGYC 2 -2 -2 R
+Hsp92II CATG 4 -4 4 R
+HspAI GCGC 1 -1 -2 IV
+KasI GGCGCC 1 -1 -4 N
+KflI GGGWCCC 2 -2 -3 B
+Kpn2I TCCGGA 1 -1 -4 B
+KpnI GGTACC 5 -5 4 BCIJKMNOQRSVXY
+KroI GCCGGC 1 -1 -4 I
+KroNI GCCGGC 3 -3 0 I
+Ksp22I TGATCA 1 -1 -4 IV
+KspAI GTTAAC 3 -3 0 B
+KspI CCGCGG 4 -4 2 MS
+Kzo9I GATC 0 0 -4 I
+LguI GCTCTTC 8 4 -3 B
+LmnI GCTCC 6 -1 2 I
+LpnPI CCDG 14 14 -4 N
+Lsp1109I GCAGC 13 12 -4 B
+LweI GCATC 10 9 -4 B
+MabI ACCWGGT 1 -1 -5 I
+MaeI CTAG 1 -1 -2 M
+MaeII ACGT 1 -1 -2 M
+MaeIII GTNAC 0 0 -5 MS
+MalI GATC 2 -2 0 I
+MauBI CGCGCGCG 2 -2 -4 B
+MbiI CCGCTC 3 -3 0 B
+MboI GATC 0 0 -4 BCKNQRXY
+MboII GAAGA 13 7 1 BIJKNQVX
+MfeI CAATTG 1 -1 -4 IN
+MflI RGATCY 1 -1 -4 K
+MhlI GDGCHC 5 -5 4 IV
+MlsI TGGCCA 3 -3 0 B
+MluCI AATT 0 0 -4 N
+MluI ACGCGT 1 -1 -4 BIJKMNOQRSV
+MluNI TGGCCA 3 -3 0 M
+Mly113I GGCGCC 2 -2 -2 I
+MlyI GAGTC 10 5 0 N
+MmeI TCCRAC 26 18 2 NX
+MnlI CCTC 11 6 1 BINQVX
+Mox20I TGGCCA 3 -3 0 I
+Mph1103I ATGCAT 5 -5 4 B
+MreI CGCCGGCG 2 -2 -4 B
+MroI TCCGGA 1 -1 -4 MO
+MroNI GCCGGC 1 -1 -4 IV
+MroXI GAANNNNTTC 5 -5 0 IV
+MscI TGGCCA 3 -3 0 NO
+MseI TTAA 1 -1 -2 N
+MslI CAYNNNNRTG 5 -5 0 N
+Msp20I TGGCCA 3 -3 0 V
+MspA1I CMGCKG 3 -3 0 INV
+MspCI CTTAAG 1 -1 -4 C
+MspI CCGG 1 -1 -2 BIJKNQRVX
+MspJI CNNR 13 13 -4 N
+MspR9I CCNGG 2 -2 -1 I
+MssI GTTTAAAC 4 -4 0 B
+MteI GCGCNGCGC 4 -4 -1 I
+MunI CAATTG 1 -1 -4 BKMS
+Mva1269I GAATGC 7 -1 2 B
+MvaI CCWGG 2 -2 -1 BM
+MvnI CGCG 2 -2 0 M
+MwoI GCNNNNNNNGC 7 -7 3 N
+NaeI GCCGGC 3 -3 0 CKN
+NarI GGCGCC 2 -2 -2 JMNQX
+NciI CCSGG 2 -2 -1 JN
+NcoI CCATGG 1 -1 -4 BCJKMNOQRSXY
+NdeI CATATG 2 -2 -2 BJKMNQRSX
+NdeII GATC 0 0 -4 JM
+NgoMIV GCCGGC 1 -1 -4 N
+NheI GCTAGC 1 -1 -4 BCJKMNOQRSX
+NlaIII CATG 4 -4 4 N
+NlaIV GGNNCC 3 -3 0 N
+NmeAIII GCCGAG 27 19 2 N
+NmuCI GTSAC 0 0 -5 B
+NotI GCGGCCGC 2 -2 -4 BCJKMNOQRSX
+NruI TCGCGA 3 -3 0 BCIJKMNQSX
+NsbI TGCGCA 3 -3 0 B
+NsiI ATGCAT 5 -5 4 JMNQSX
+NspI RCATGY 5 -5 4 N
+NspV TTCGAA 2 -2 -2 J
+OliI CACNNNNGTG 5 -5 0 B
+PacI TTAATTAA 5 -5 2 BNO
+PaeI GCATGC 5 -5 4 B
+PaeR7I CTCGAG 1 -1 -4 N
+PagI TCATGA 1 -1 -4 B
+PalAI GGCGCGCC 2 -2 -4 I
+PaqCI CACCTGC 11 8 -4 N
+PasI CCCWGGG 2 -2 -3 B
+PauI GCGCGC 1 -1 -4 B
+PceI AGGCCT 3 -3 0 IV
+PciI ACATGT 1 -1 -4 IN
+PciSI GCTCTTC 8 4 -3 I
+PcsI WCGNNNNNNNCGW 7 -7 1 I
+PctI GAATGC 7 -1 2 IV
+PdiI GCCGGC 3 -3 0 B
+PdmI GAANNNNTTC 5 -5 0 B
+PfeI GAWTC 1 -1 -3 B
+Pfl23II CGTACG 1 -1 -4 B
+PflFI GACNNNGTC 4 -4 -1 N
+PflMI CCANNNNNTGG 7 -7 3 N
+PfoI TCCNGGA 1 -1 -5 B
+PinAI ACCGGT 1 -1 -4 QX
+PkrI GCNGC 3 -3 1 I
+Ple19I CGATCG 4 -4 2 I
+PleI GAGTC 9 5 -1 N
+PluTI GGCGCC 5 -5 4 N
+PmaCI CACGTG 3 -3 0 K
+PmeI GTTTAAAC 4 -4 0 N
+PmlI CACGTG 3 -3 0 N
+PpsI GAGTC 9 5 -1 I
+Ppu21I YACGTR 3 -3 0 B
+PpuMI RGGWCCY 2 -2 -3 N
+PscI ACATGT 1 -1 -4 B
+PshAI GACNNNNGTC 5 -5 0 KN
+PshBI ATTAAT 2 -2 -2 K
+PsiI TTATAA 3 -3 0 IN
+Psp124BI GAGCTC 5 -5 4 IV
+Psp1406I AACGTT 2 -2 -2 BK
+Psp5II RGGWCCY 2 -2 -3 B
+Psp6I CCWGG 0 0 -5 I
+PspCI CACGTG 3 -3 0 IV
+PspEI GGTNACC 1 -1 -5 IV
+PspFI CCCAGC 1 -1 -4 B
+PspGI CCWGG 0 0 -5 N
+PspLI CGTACG 1 -1 -4 I
+PspN4I GGNNCC 3 -3 0 I
+PspOMI GGGCCC 1 -1 -4 INV
+PspPI GGNCC 1 -1 -3 C
+PspPPI RGGWCCY 2 -2 -3 I
+PspXI VCTCGAGB 2 -2 -4 IN
+PstI CTGCAG 5 -5 4 BCIJKMNOQRSVX
+PstNI CAGNNNCTG 6 -6 3 I
+PsuI RGATCY 1 -1 -4 B
+PsyI GACNNNGTC 4 -4 -1 B
+PteI GCGCGC 1 -1 -4 B
+PvuI CGATCG 4 -4 2 BKMNOQRSX
+PvuII CAGCTG 3 -3 0 BCIJKMNOQSVX
+RgaI GCGATCGC 5 -5 2 I
+RigI GGCCGGCC 6 -6 4 I
+RruI TCGCGA 3 -3 0 B
+RsaI GTAC 2 -2 0 BCIJMNQRVXY
+RsaNI GTAC 1 -1 -2 I
+RseI CAYNNNNRTG 5 -5 0 B
+Rsr2I CGGWCCG 2 -2 -3 IV
+RsrII CGGWCCG 2 -2 -3 NQX
+SacI GAGCTC 5 -5 4 BJKMNOQRSX
+SacII CCGCGG 4 -4 2 BJKNOQRX
+SalI GTCGAC 1 -1 -4 BCIJKMNOQRVX
+SapI GCTCTTC 8 4 -3 N
+SaqAI TTAA 1 -1 -2 B
+SatI GCNGC 2 -2 -1 B
+Sau3AI GATC 0 0 -4 CJKMNX
+Sau96I GGNCC 1 -1 -3 JN
+SbfI CCTGCAGG 6 -6 4 INV
+ScaI AGTACT 3 -3 0 BCJKMNOQRX
+SchI GAGTC 10 5 0 B
+ScrFI CCNGG 2 -2 -1 JN
+SdaI CCTGCAGG 6 -6 4 B
+SduI GDGCHC 5 -5 4 B
+SetI ASST 4 -4 4 I
+SexAI ACCWGGT 1 -1 -5 MN
+SfaAI GCGATCGC 5 -5 2 B
+SfaNI GCATC 10 9 -4 INV
+SfcI CTRYAG 1 -1 -4 N
+SfiI GGCCNNNNNGGCC 8 -8 3 BCIJKMNOQVX
+SfoI GGCGCC 3 -3 0 N
+Sfr274I CTCGAG 1 -1 -4 IV
+Sfr303I CCGCGG 4 -4 2 IV
+SfuI TTCGAA 2 -2 -2 MS
+SgeI CNNG 13 13 -4 B
+SgfI GCGATCGC 5 -5 2 R
+SgrAI CRCCGGYG 2 -2 -4 N
+SgrBI CCGCGG 4 -4 2 C
+SgrDI CGTCGACG 2 -2 -4 B
+SgsI GGCGCGCC 2 -2 -4 B
+SinI GGWCC 1 -1 -3 X
+SlaI CTCGAG 1 -1 -4 CY
+SmaI CCCGGG 3 -3 0 BCIJKMNOQRSVXY
+SmiI ATTTAAAT 4 -4 0 BIKV
+SmiMI CAYNNNNRTG 5 -5 0 IV
+SmlI CTYRAG 1 -1 -4 N
+SmoI CTYRAG 1 -1 -4 B
+SnaBI TACGTA 3 -3 0 CKMN
+SpeI ACTAGT 1 -1 -4 BJKMNOQRSX
+SphI GCATGC 5 -5 4 BCIJKMNOQRVX
+SrfI GCCCGGGC 4 -4 0 N
+Sse8387I CCTGCAGG 6 -6 4 K
+Sse9I AATT 0 0 -4 IV
+SseBI AGGCCT 3 -3 0 C
+SsiI CCGC 1 -1 -2 B
+SspDI GGCGCC 1 -1 -4 B
+SspI AATATT 3 -3 0 BCIJKNQVX
+SspMI CTAG 1 -1 -2 I
+SstI GAGCTC 5 -5 4 C
+StuI AGGCCT 3 -3 0 BJKMNQX
+StyD4I CCNGG 0 0 -5 N
+StyI CCWWGG 1 -1 -4 CJN
+SwaI ATTTAAAT 4 -4 0 JMNS
+TaaI ACNGT 3 -3 1 B
+TaiI ACGT 4 -4 4 B
+TaqI TCGA 1 -1 -2 BCIJKMNQRVX
+TaqII GACCGA 17 9 2 QX
+TasI AATT 0 0 -4 B
+TatI WGTACW 1 -1 -4 B
+TauI GCSGC 4 -4 3 B
+TfiI GAWTC 1 -1 -3 N
+Tru1I TTAA 1 -1 -2 B
+Tru9I TTAA 1 -1 -2 IMV
+TscAI CASTG 7 -7 10 B
+TseFI GTSAC 0 0 -5 I
+TseI GCWGC 1 -1 -3 N
+Tsp45I GTSAC 0 0 -5 N
+TspDTI ATGAA 16 9 2 QX
+TspGWI ACGGA 16 9 2 QX
+TspMI CCCGGG 1 -1 -4 N
+TspRI CASTG 7 -7 10 N
+Tth111I GACNNNGTC 4 -4 -1 IKNQVX
+Van91I CCANNNNNTGG 7 -7 3 BK
+Vha464I CTTAAG 1 -1 -4 V
+VneI GTGCAC 1 -1 -4 IV
+VpaK11BI GGWCC 1 -1 -3 K
+VspI ATTAAT 2 -2 -2 BIV
+XagI CCTNNNNNAGG 5 -5 -1 B
+XapI RAATTY 1 -1 -4 B
+XbaI TCTAGA 1 -1 -4 BCIJKMNQRSVX
+XceI RCATGY 5 -5 4 B
+XcmI CCANNNNNNNNNTGG 8 -8 1 N
+XhoI CTCGAG 1 -1 -4 BJKMNOQRX
+XmaI CCCGGG 1 -1 -4 INV
+XmaJI CCTAGG 1 -1 -4 B
+XmiI GTMKAC 2 -2 -2 B
+XmnI GAANNNNTTC 5 -5 0 N
+XspI CTAG 1 -1 -2 K
+ZraI GACGTC 3 -3 0 INV
+ZrmI AGTACT 3 -3 0 I
+Zsp2I ATGCAT 5 -5 4 IV`
+
+/** The complement of each IUPAC code, so a site can be reverse complemented. */
+export const IUPAC_COMPLEMENT = {
+  A: 'T', C: 'G', G: 'C', T: 'A', U: 'A',
+  R: 'Y', Y: 'R', S: 'S', W: 'W', K: 'M', M: 'K',
+  B: 'V', V: 'B', D: 'H', H: 'D', N: 'N',
+}
+
+/** @param {string} s */
+export function revcompIupac(s) {
+  let out = ''
+  for (let i = s.length - 1; i >= 0; i--) out += IUPAC_COMPLEMENT[s[i]] || 'N'
+  return out
+}
+
+/** Which plain bases each IUPAC code stands for. */
+export const IUPAC_BASES = {
+  A: 'A', C: 'C', G: 'G', T: 'T', U: 'T',
+  R: 'AG', Y: 'CT', S: 'CG', W: 'AT', K: 'GT', M: 'AC',
+  B: 'CGT', D: 'AGT', H: 'ACT', V: 'ACG', N: 'ACGT',
+}
+
+/** A recognition site as a regular expression source, e.g. GTYRAC -> GT[CT][AG]AC. */
+export function siteRegex(site) {
+  return site.split('').map((c) => {
+    const b = IUPAC_BASES[c] || 'ACGT'
+    return b.length === 1 ? b : `[${b}]`
+  }).join('')
+}
+
+/** REBASE supplier letters we put a name to. */
+export const SUPPLIERS = {
+  B: 'Thermo Fisher', C: 'Minotech', E: 'Agilent', I: 'SibEnzyme', J: 'Nippon Gene',
+  K: 'Takara', M: 'Roche', N: 'New England Biolabs', O: 'Toyobo', Q: 'Molecular Biology Resources',
+  R: 'Promega', S: 'Sigma Aldrich', V: 'Vivantis', X: 'EURx', Y: 'SinaClon',
+}
+
+/**
+ * Every enzyme, parsed once.
+ * @type {{name: string, site: string, size: number, fst5: number, fst3: number, ovhg: number,
+ *         suppliers: string, neb: boolean, cut5: number, cut3: number, palindromic: boolean,
+ *         ends: 'blunt' | "5' overhang" | "3' overhang", outside: boolean}[]}
+ */
+export const ENZYMES = DATA.trim().split('\n').map((line) => {
+  const [name, site, f5, f3, ov, suppliers = ''] = line.split(' ')
+  const size = site.length
+  const fst5 = Number(f5), fst3 = Number(f3), ovhg = Number(ov)
+  return {
+    name, site, size, fst5, fst3, ovhg, suppliers, neb: suppliers.includes('N'),
+    /** Where the top strand is cut, as an offset from the start of the site. */
+    cut5: fst5,
+    /** Where the bottom strand is cut, as an offset from the start of the site. */
+    cut3: size + fst3,
+    palindromic: site === revcompIupac(site),
+    ends: ovhg === 0 ? 'blunt' : ovhg < 0 ? "5' overhang" : "3' overhang",
+    /** True when the enzyme cuts outside its recognition site (BsaI, BsmBI, FokI...). */
+    outside: fst5 > size || fst5 < 0,
+  }
+})
+
+export const BY_NAME = Object.fromEntries(ENZYMES.map((e) => [e.name.toLowerCase(), e]))
+
+/**
+ * How often a site is expected by chance in random DNA, as one site in N base pairs. A fully
+ * specified base is one in four; an ambiguity code counts for how many bases it allows.
+ */
+export function expectedFrequency(site) {
+  let f = 1
+  for (const c of site) f *= 4 / (IUPAC_BASES[c] || 'ACGT').length
+  return f
+}

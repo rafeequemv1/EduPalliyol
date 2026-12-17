@@ -412,6 +412,11 @@ tr.is-highlight > td { background: var(--primary-soft); font-weight: 600; }
 [data-hub="data-analysis"] { --tool-accent: hsl(284 38% 56%); }
 [data-hub="machine-learning"] { --tool-accent: hsl(222 28% 50%); }
 
+/* A table row you can click to pick it (the primer designer's pair list). */
+.qt-pickrow { cursor: pointer; }
+.qt-pickrow:hover > td { background: var(--surface-sunken); }
+.qt-pickrow.is-picked > td { font-weight: 600; }
+
 @media (max-width: 1000px) {
   .qt-disc-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .qt-gal-side { position: static; }
