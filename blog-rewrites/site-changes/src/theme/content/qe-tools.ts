@@ -29,6 +29,17 @@ export const toolsHub = {
   privacy: 'Everything runs in your browser. Nothing you paste or upload is sent to a server.',
   /** The main /tools hub: one card per niche (src/theme/screens/tools/ToolLayout.jsx). */
   collectionsTitle: 'Choose your field',
+  /** The main hub's gallery: a field list on the left, every tool searchable on the right. */
+  allLabel: 'All tools',
+  searchLabel: 'Search every tool',
+  searchPlaceholder: 'Search every tool \u2014 try "NMR", "k-points", "RMSD"',
+  galleryTitle: 'Every free tool',
+  shortTitle: 'Free research tools',
+  countLabel: 'free tools, all in your browser',
+  emptyText: 'Nothing matches that. Try a shorter word, or pick a field on the left.',
+  clearLabel: 'Clear the search',
+  openHubText: 'Open the full hub',
+  guideLabel: 'Guide',
 }
 
 /** What the tool pages promote, on the right. */

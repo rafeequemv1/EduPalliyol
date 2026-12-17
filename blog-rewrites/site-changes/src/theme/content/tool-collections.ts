@@ -141,6 +141,7 @@ export const toolSets: Record<ToolSetKey, ToolSet> = {
 
 /** The niches on the main /tools hub, one minimal card each. */
 export const toolCollections = Object.values(toolSets).map((s) => ({
+  key: s.key,
   href: s.base,
   name: s.name,
   text: s.card.text,
