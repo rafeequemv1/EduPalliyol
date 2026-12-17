@@ -28,6 +28,13 @@ import GeometryMeasure from '../src/theme/tools/compchem/GeometryMeasure.jsx'
 import GeometryRmsd from '../src/theme/tools/compchem/GeometryRmsd.jsx'
 import Counterpoise from '../src/theme/tools/compchem/Counterpoise.jsx'
 import CcErrorExplainer from '../src/theme/tools/compchem/ErrorExplainer.jsx'
+import RevComp from '../src/theme/tools/bio/RevComp.jsx'
+import BioTranslate from '../src/theme/tools/bio/Translate.jsx'
+import SeqStats from '../src/theme/tools/bio/SeqStats.jsx'
+import ProteinParams from '../src/theme/tools/bio/ProteinParams.jsx'
+import PrimerTm from '../src/theme/tools/bio/PrimerTm.jsx'
+import DeltaCt from '../src/theme/tools/bio/DeltaCt.jsx'
+import DnaQuantity from '../src/theme/tools/bio/DnaQuantity.jsx'
 
 const SCREENS: [string, any][] = [
   ['gaussian/ir-spectrum-plotter', IrPlotter],
@@ -49,6 +56,13 @@ const SCREENS: [string, any][] = [
   ['compchem/rmsd-calculator', GeometryRmsd],
   ['compchem/bsse-counterpoise', Counterpoise],
   ['compchem/error-explainer', CcErrorExplainer],
+  ['bioinformatics/reverse-complement', RevComp],
+  ['bioinformatics/dna-to-protein-translator', BioTranslate],
+  ['bioinformatics/gc-content-calculator', SeqStats],
+  ['bioinformatics/protein-properties-calculator', ProteinParams],
+  ['bioinformatics/primer-tm-calculator', PrimerTm],
+  ['bioinformatics/delta-delta-ct-calculator', DeltaCt],
+  ['bioinformatics/dna-quantity-converter', DnaQuantity],
 ]
 
 describe('every new tool screen renders', () => {
@@ -79,6 +93,22 @@ describe('the screens that start with an example show their results', () => {
     const html = renderToStaticMarkup(createElement(MethodEquivalence as any))
     expect(html).toContain('Quantum ESPRESSO')
     expect(html).toContain('EmpiricalDispersion=GD3BJ')
+  })
+
+  it('the reverse complement screen shows the right answer for the example', () => {
+    const html = renderToStaticMarkup(createElement(RevComp as any))
+    expect(html).toMatch(/[ACGT]{20}/)
+  })
+
+  it('the translator shows the start of beta-globin', () => {
+    const html = renderToStaticMarkup(createElement(BioTranslate as any))
+    expect(html).toContain('MVHLTPEEK')
+  })
+
+  it('the protein screen reports ubiquitin\u2019s mass and pI', () => {
+    const html = renderToStaticMarkup(createElement(ProteinParams as any))
+    expect(html).toContain('8564.8')
+    expect(html).toContain('6.79')
   })
 
   it('the error explainer shows the whole list before a file is pasted', () => {

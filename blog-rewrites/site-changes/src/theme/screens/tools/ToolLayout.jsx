@@ -297,8 +297,9 @@ function SetHub({ set }) {
                   <div className="qt-cards">{S.tools.filter((t) => t.group === g).map((t) => <ToolCard key={t.slug} tool={t} base={S.base} />)}</div>
                 </section>
               ))
-            : S.guide && <HubGuide guide={S.guide} name={S.name} />}
+            : null}
           {S.tools.length > 0 && <HubOverview set={set} />}
+          {S.guide && <HubGuide guide={S.guide} name={S.name} />}
           <HubGuides set={set} />
           <HubSkills set={set} />
           <RelatedHubs set={set} />

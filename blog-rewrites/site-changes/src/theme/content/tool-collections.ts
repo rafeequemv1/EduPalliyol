@@ -5,6 +5,7 @@ import {promo as qePromo, qeTools, qeToolBySlug, toolsHub, QE_BASE, type QeTool}
 import {orcaHub, orcaPromo, orcaTools, orcaToolBySlug, ORCA_BASE} from './orca-tools'
 import {gaussianHub, gaussianPromo, gaussianTools, gaussianToolBySlug, GAUSSIAN_BASE} from './gaussian-tools'
 import {compchemHub, compchemPromo, compchemTools, compchemToolBySlug, COMPCHEM_BASE} from './compchem-tools'
+import {bioHub, bioPromo, bioTools, bioToolBySlug, BIO_BASE} from './bioinformatics-tools'
 import {guideHubs, type GuideHub, type HubGuide} from './guide-hubs'
 
 export type ToolSetKey =
@@ -134,7 +135,23 @@ export const toolSets: Record<ToolSetKey, ToolSet> = {
   },
   'molecular-docking': fromGuide('molecular-docking', guideHubs['molecular-docking']),
   'molecular-dynamics': fromGuide('molecular-dynamics', guideHubs['molecular-dynamics']),
-  bioinformatics: fromGuide('bioinformatics', guideHubs.bioinformatics),
+  bioinformatics: {
+    key: 'bioinformatics',
+    base: BIO_BASE,
+    name: guideHubs.bioinformatics.name,
+    title: bioHub.title,
+    seoTitle: bioHub.seoTitle,
+    lead: bioHub.lead,
+    groups: bioHub.groups,
+    tools: bioTools,
+    bySlug: bioToolBySlug,
+    promo: bioPromo,
+    about: guideHubs.bioinformatics.about,
+    keywords: 'bioinformatics, reverse complement, DNA translation, GC content, primer Tm, qPCR',
+    subCategory: guideHubs.bioinformatics.subCategory,
+    card: {text: 'Reverse complement, translation and ORFs, GC content, protein pI, primer Tm, qPCR and DNA quantity.', icon: 'list'},
+    guide: guideHubs.bioinformatics.guide,
+  },
   'data-analysis': fromGuide('data-analysis', guideHubs['data-analysis']),
   'machine-learning': fromGuide('machine-learning', guideHubs['machine-learning']),
 }

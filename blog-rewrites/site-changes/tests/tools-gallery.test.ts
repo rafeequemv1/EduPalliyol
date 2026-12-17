@@ -30,14 +30,16 @@ describe('the /tools gallery', () => {
 
   it('links every tool of every hub', () => {
     let n = 0
+    let guides = 0
     for (const s of Object.values(toolSets)) {
+      if (!s.tools.length) guides++
       for (const t of s.tools) {
         expect(html).toContain(`href="${s.base}/${t.slug}"`)
         n++
       }
     }
-    expect(n).toBeGreaterThanOrEqual(56)
-    expect(html).toContain(`${n + 5} of ${n + 5}`)
+    expect(n).toBeGreaterThanOrEqual(63)
+    expect(html).toContain(`${n + guides} of ${n + guides}`)
   })
 
   it('gives every tool a short card line and a mark of its own', () => {

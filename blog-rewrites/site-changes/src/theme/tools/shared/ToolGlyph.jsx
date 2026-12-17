@@ -47,6 +47,15 @@ const G = {
   advisor: <><circle cx="12" cy="12" r="8.5" /><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z" /></>,
   script: <><rect x="2.5" y="4.5" width="19" height="15" rx="2" /><path d="M2.5 8.5h19" /><path d="M6.5 12.5l2 2-2 2M11 16.5h4" /></>,
 
+  /* bioinformatics */
+  revcomp: <><path d="M3.5 8.5h14M14.5 5.5l3 3-3 3" /><path d="M20.5 15.5h-14M9.5 12.5l-3 3 3 3" /></>,
+  codon: <><rect x="2.5" y="8" width="4" height="8" rx="1" /><rect x="7.5" y="8" width="4" height="8" rx="1" /><path d="M13.5 12h3M15.2 10l2 2-2 2" /><circle cx="20" cy="12" r="1.8" /></>,
+  basepair: <><path d="M4.5 4.5v15M19.5 4.5v15" /><path d="M4.5 8h15M4.5 12h15M4.5 16h15" /></>,
+  protein: <><path d="M4 6c4 0 4 12 8 12s4-12 8-12" /><circle cx="4" cy="6" r="1.5" /><circle cx="20" cy="6" r="1.5" /></>,
+  primer: <><path d="M10 14.2V5.5a2 2 0 014 0v8.7" /><circle cx="12" cy="17.3" r="3.2" /><path d="M16.5 7h3.5M16.5 10h2" /></>,
+  qpcr: <><path d="M3.5 19.5h17" /><path d="M4.5 18c4.5 0 5-10 8.5-10s3.5 2 7 2.5" /><path d="M3.5 11h2.5M8.5 11h2.5M13.5 11h2.5M18.5 11h2" /></>,
+  tube: <><path d="M8.5 3.5h7" /><path d="M9.8 3.5v11.3a2.2 2.2 0 002.2 3 2.2 2.2 0 002.2-3V3.5" /><path d="M9.9 12.5h4.2" /></>,
+
   /* the guide hubs */
   dock: <><path d="M3.5 12a5 5 0 015-5h2v10h-2a5 5 0 01-5-5z" /><path d="M13.5 9.5l3-2 4 2.5-4 2.5z" /><path d="M16.5 14.5l4-2" /></>,
   md: <><path d="M3.5 17.5c3-7 6-7 8.5-3.5s5.5 3 8.5-4.5" /><circle cx="7" cy="12.2" r="1.3" /><circle cx="12" cy="14" r="1.3" /><circle cx="17.5" cy="11.5" r="1.3" /></>,

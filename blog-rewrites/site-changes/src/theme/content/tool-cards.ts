@@ -66,10 +66,18 @@ export const TOOL_CARDS: Record<string, {glyph: string; text: string; name?: str
   'compchem/bsse-counterpoise': {glyph: 'ghost', text: 'Counterpoise-corrected interaction energy.', name: 'BSSE counterpoise'},
   'compchem/error-explainer': {glyph: 'alert', text: 'Any error, from any of the three.', name: 'Error explainer'},
 
+  /* Bioinformatics */
+  'bioinformatics/reverse-complement': {glyph: 'revcomp', text: 'The other strand, 5\u2032 to 3\u2032.', name: 'Reverse complement'},
+  'bioinformatics/dna-to-protein-translator': {glyph: 'codon', text: 'Six frames, three codes, ORFs.', name: 'Translate and find ORFs'},
+  'bioinformatics/gc-content-calculator': {glyph: 'basepair', text: 'GC, composition and codon usage.', name: 'GC content and stats'},
+  'bioinformatics/protein-properties-calculator': {glyph: 'protein', text: 'Mass, pI and the A280 of 1 mg/mL.', name: 'Protein parameters'},
+  'bioinformatics/primer-tm-calculator': {glyph: 'primer', text: 'Nearest-neighbour Tm, your salt.', name: 'Primer Tm'},
+  'bioinformatics/delta-delta-ct-calculator': {glyph: 'qpcr', text: 'Fold change from Ct values.', name: 'qPCR \u0394\u0394Ct'},
+  'bioinformatics/dna-quantity-converter': {glyph: 'tube', text: 'ng, pmol, copies and A260.', name: 'DNA quantity'},
+
   /* The hubs whose tools are still being built */
   'molecular-docking': {glyph: 'dock', text: 'Docking with AutoDock Vina, start to finish.'},
   'molecular-dynamics': {glyph: 'md', text: 'GROMACS simulations, start to finish.'},
-  bioinformatics: {glyph: 'dna', text: 'Sequences, alignment and structures.'},
   'data-analysis': {glyph: 'chart', text: 'Statistics and plots for research data.'},
   'machine-learning': {glyph: 'brain', text: 'Machine learning for scientific data.'},
 }

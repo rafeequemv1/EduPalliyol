@@ -1,0 +1,14 @@
+---
+/** A free bioinformatics tool (src/theme/content/bioinformatics-tools.ts): shared, the same for everyone. */
+import ToolPage from '../../../components/tools/ToolPage.astro';
+import Island from '../../../islands/bio/reverse-complement';
+import {sharedPageHeaders} from '../../../server/site-settings';
+
+export const prerender = false;
+
+await sharedPageHeaders(Astro.response.headers, Astro.request);
+---
+
+<ToolPage set="bioinformatics" slug="reverse-complement">
+  <Island client:idle route={{pathname: Astro.url.pathname}} />
+</ToolPage>
