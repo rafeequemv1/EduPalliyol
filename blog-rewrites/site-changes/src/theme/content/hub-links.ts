@@ -139,6 +139,56 @@ export const HUB_CARDS: Record<ToolSetKey, {base: string; name: string; text: st
   compchem: {base: '/tools/computational-chemistry', name: 'Computational chemistry', text: 'Convert inputs between Gaussian, ORCA and Quantum ESPRESSO, translate keywords, measure geometries, RMSD and BSSE.'},
 }
 
+/**
+ * The tools a reader of the topic wants first, linked straight from the blog post's box: the hub
+ * card alone makes them choose twice. Names are short because the card above says which program it
+ * is (tests/hub-links.test.ts checks each slug is really one of that hub's tools). A guide hub has
+ * no tools yet, so it has no entry.
+ */
+export const HUB_TOP: Partial<Record<ToolSetKey, {slug: string; name: string}[]>> = {
+  qe: [
+    {slug: 'input-generator', name: 'Input file generator'},
+    {slug: 'pseudopotential-finder', name: 'Pseudopotential finder'},
+    {slug: 'error-explainer', name: 'Error explainer'},
+  ],
+  orca: [
+    {slug: 'input-generator', name: 'Input file generator'},
+    {slug: 'output-analyzer', name: 'Output analyzer'},
+    {slug: 'method-basis-set-advisor', name: 'Method and basis set advisor'},
+  ],
+  gaussian: [
+    {slug: 'input-generator', name: 'Input file generator'},
+    {slug: 'log-file-analyzer', name: 'Log file analyzer'},
+    {slug: 'error-termination-explainer', name: 'Error termination explainer'},
+  ],
+  compchem: [
+    {slug: 'input-converter', name: 'Input file converter'},
+    {slug: 'method-equivalence', name: 'Keyword translator'},
+    {slug: 'rmsd-calculator', name: 'RMSD calculator'},
+  ],
+  bioinformatics: [
+    {slug: 'sequence-alignment', name: 'Sequence alignment'},
+    {slug: 'primer-designer', name: 'PCR primer designer'},
+    {slug: 'restriction-enzyme-digest', name: 'Restriction enzyme digest'},
+  ],
+}
+
+/**
+ * The main hub (/tools), for a post about research tools in general: no one niche fits it, but a
+ * reader who came for a list of free tools should find ours.
+ */
+export const MAIN_HUB = {
+  base: '/tools',
+  name: 'Free research tools',
+  text: 'Every free tool on Scidart: computational chemistry, bioinformatics and the lab. No sign-up, and nothing you type leaves your browser.',
+}
+
+/** The posts that get the main hub's card, having no niche hub of their own. */
+export const MAIN_HUB_POSTS: string[] = [
+  '56-best-research-tools-every-researcher-should-know-in-2026',
+  'free-tools-for-science-researchers-published-by-scidart-academy',
+]
+
 /** The hubs whose guides include this blog post (for the post's "Free tools for this topic" box). */
 export function hubsForPost(slug: string): ToolSetKey[] {
   return (Object.keys(HUB_GUIDES) as ToolSetKey[]).filter((k) => HUB_GUIDES[k].includes(slug))
