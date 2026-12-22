@@ -187,8 +187,8 @@ export const orcaTools: OrcaTool[] = [
   {
     slug: 'energy-unit-converter',
     name: 'Energy unit converter (Hartree, eV, kcal/mol)',
-    seoTitle: 'Hartree to kcal/mol, eV, kJ/mol and cm⁻¹ Converter',
-    description: 'Convert energies between Hartree, eV, kcal/mol, kJ/mol, cm⁻¹, kelvin, THz, Rydberg and photon wavelength in nm, plus bohr to ångström and debye to atomic units.',
+    seoTitle: 'Hartree to eV, kcal/mol & kJ/mol – Energy Unit Converter',
+    description: 'Convert Hartree to eV, kcal/mol, kJ/mol, cm⁻¹ and nm instantly, with CODATA 2018 constants. Also bohr to ångström and debye to a.u. Free, no sign-up.',
     group: 'analyze', icon: 'coin',
     lead: 'Type a value once and see it in every energy unit quantum chemists use, with CODATA constants. Also converts lengths (bohr, ångström) and dipole moments (debye, a.u.).',
     steps: ['Type a value and choose its unit.', 'Read it in every other unit in the table.', 'Use the length and dipole sections for geometry and property conversions.'],
