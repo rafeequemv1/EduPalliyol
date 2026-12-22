@@ -1,0 +1,111 @@
+---
+/**
+ * AI skills for scientific research (/aiskill): the hub. Open-source Agent Skills only, grouped by
+ * field, each with its own page (/aiskill/<slug>, ./[slug].astro). Data: src/theme/content/ai-skills.ts.
+ * In the header's Resources menu and the footer. SERVER-RENDERED, the same for everyone, no island.
+ * While no skill is listed it says the first ones are coming and stays out of search results.
+ */
+import Site from '../../../layouts/Site.astro';
+import {canonicalUrl} from '../../../lib/seo';
+import {fetchSiteSettings} from '../../../server/site-settings';
+import {AI_SKILL_AREAS, AI_SKILLS_PATH, aiSkillHref, aiSkills, aiSkillsPage as page} from '../../../theme/content/ai-skills';
+import '../../../theme/styles/ai-skills.css';
+
+export const prerender = false;
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
+const settings = await fetchSiteSettings({request: Astro.request});
+const url = (path: string) => canonicalUrl(path, settings?.seo.canonicalUrl) ?? path;
+
+const listed = aiSkills.length > 0;
+const areas = (Object.keys(AI_SKILL_AREAS) as (keyof typeof AI_SKILL_AREAS)[])
+  .map(key => ({key, name: AI_SKILL_AREAS[key], skills: aiSkills.filter(s => s.area === key)}))
+  .filter(a => a.skills.length);
+
+const jsonLd = listed
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: page.title,
+      description: page.lead,
+      url: url(AI_SKILLS_PATH),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: aiSkills.map((s, i) => ({'@type': 'ListItem', position: i + 1, name: `${s.name} AI skill`, url: url(aiSkillHref(s))})),
+      },
+    }
+  : undefined;
+---
+
+<Site title={page.seoTitle} seoTitle description={page.lead} jsonLd={jsonLd} noindex={!listed}>
+  <main class="ais">
+    <div class="ais-wrap">
+      <nav class="ais-crumbs" aria-label="Breadcrumb"><a href="/aiforscience">AI for Science</a><span aria-hidden="true">/</span><span>Open source</span></nav>
+
+      <header class="ais-head">
+        <p class="ais-kicker">{page.kicker}</p>
+        <h1>{page.title}</h1>
+        <p class="ais-lede">{page.lead}</p>
+        <ul class="ais-facts">
+          <li class="is-open">100% open source</li>
+          <li>No paid service needed</li>
+          {listed && <li>{aiSkills.length} skills explained</li>}
+        </ul>
+      </header>
+
+      <section class="ais-section" aria-labelledby="ais-what">
+        <h2 id="ais-what" class="ais-label">What an AI skill is</h2>
+        <ol class="ais-steps">
+          {page.what.map(s => (
+            <li>
+              <span class="ais-step-n" aria-hidden="true">{s.n}</span>
+              <span class="ais-step-title">{s.title}</span>
+              <span class="ais-step-text">{s.text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {
+        listed ? (
+          areas.map(area => (
+            <section class="ais-area" aria-labelledby={`ais-${area.key}`}>
+              <h2 id={`ais-${area.key}`}>{area.name}</h2>
+              <ul class="ais-grid">
+                {area.skills.map(s => (
+                  <li class="ais-card">
+                    <a href={aiSkillHref(s)}>
+                      <span class="ais-card-name">{s.name}</span>
+                      <span class="ais-card-text">{s.card}</span>
+                      <span class="ais-card-foot"><span>{s.licence}</span><span class="ais-card-more">Details →</span></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        ) : (
+          <section class="ais-section" aria-labelledby="ais-coming">
+            <div class="ais-panel">
+              <h2 id="ais-coming" class="ais-h2">{page.coming.title}</h2>
+              <p class="ais-text">{page.coming.text}</p>
+            </div>
+          </section>
+        )
+      }
+
+      <section class="ais-section" aria-labelledby="ais-next">
+        <h2 id="ais-next" class="ais-label">Learn the science behind the tools</h2>
+        <ul class="ais-links">
+          <li><a href="/skills">Scidart Skills <span>Interactive simulations: XRD, voltammetry and more</span></a></li>
+          <li><a href="/tools">Free research tools <span>Quantum ESPRESSO, ORCA, Gaussian, bioinformatics</span></a></li>
+          <li><a href="/aiforscience">AI for Science <span>Visual guides to AlphaFold and other AI tools</span></a></li>
+        </ul>
+      </section>
+
+      <p class="ais-foot">
+        {page.rule} Know an open-source skill we should explain? <a href="/contact-us">Tell us</a>.
+      </p>
+    </div>
+  </main>
+</Site>

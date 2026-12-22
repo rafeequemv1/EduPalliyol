@@ -1,0 +1,11 @@
+---
+/**
+ * `/blog/aiforscience` (22 Dec 2026): the AI for Science hub moved out of the blog to its own
+ * address, /aiforscience, because it gathers tools and open-source reviews as well as guides.
+ * Never rendered, never indexed; it only sends the visitor and the search engine on.
+ */
+export const prerender = false;
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
+return Astro.redirect('/aiforscience', 301);
+---

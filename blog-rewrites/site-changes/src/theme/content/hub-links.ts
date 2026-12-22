@@ -189,6 +189,35 @@ export const MAIN_HUB_POSTS: string[] = [
   'free-tools-for-science-researchers-published-by-scidart-academy',
 ]
 
+/**
+ * A hub that is not a tool set, for posts whose subject has one: today only AI for Science, which
+ * gathers guides, open-source reviews and (in time) tools of its own. The first entry whose `posts`
+ * hold the slug wins, and it is shown beside any tool hub the post already has — an AI post about
+ * proteins wants both. Keep a post in one entry.
+ */
+export const TOPIC_HUBS: {base: string; name: string; text: string; posts: string[]}[] = [
+  {
+    base: '/aiforscience',
+    name: 'AI for Science',
+    text: 'AI in research, read honestly: visual guides, open-source skills and repositories, and what each one cannot do.',
+    posts: [
+      'alphafold-visual-guide',
+      'the-2026-guide-to-ai-for-proteins-tools-trends-and-techniques',
+      'claude-for-science-the-ai-workbench-to-revolutionize-scientific-research',
+      'scispace-for-beginners-simplify-research-with-ai-tools-in-2025',
+      'scispace-just-launched-a-dedicated-biomed-agent-a-deep-dive-into-the-new-ai-co-scientist',
+      '10-best-ai-tools-for-writing-research-papers-in-2025',
+      '12-top-free-ai-powered-tools-to-simplify-your-literature-review-in-2025',
+      'comprehensive-comparison-of-paperpal-and-jenni-ai-for-academic-writing-in-2025',
+    ],
+  },
+]
+
+/** The topic hub for a post, if one claims it. */
+export function topicHubForPost(slug: string) {
+  return TOPIC_HUBS.find((h) => h.posts.includes(slug))
+}
+
 /** The hubs whose guides include this blog post (for the post's "Free tools for this topic" box). */
 export function hubsForPost(slug: string): ToolSetKey[] {
   return (Object.keys(HUB_GUIDES) as ToolSetKey[]).filter((k) => HUB_GUIDES[k].includes(slug))

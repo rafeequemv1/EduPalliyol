@@ -49,6 +49,9 @@ export const nav = [
       { label: 'Blog', href: '/blog' },
       { label: 'Video library', href: '/video-library' },
       { label: 'Audio library', href: '/audio-library' },
+      // AI for Science (22 Dec 2026): the hub, src/pages/aiforscience/index.astro. Its open-source
+      // skills and repositories are a section of it, /aiforscience/open-source.
+      { label: 'AI for Science', href: '/aiforscience' },
       // The certificate checker (certificates.scidart.com) framed under the header: src/pages/certificates.astro.
       { label: 'Certificates', href: '/certificates' },
     ],
@@ -56,49 +59,51 @@ export const nav = [
   { label: 'Gallery', href: '/gallery' },
 ]
 
-// Scidart: the footer's columns as on www.scidart.com, plus the account column.
+// Scidart: the footer's columns. Every main hub of the site is one click away from any page
+// (the owner, 2026-12-17): what to learn, the free resources, the hubs, the company pages, and the
+// account column.
 export const footerColumns = [
   {
-    title: 'Explore Links',
+    title: 'Learn',
     links: [
-      { label: 'Terms of Use', href: '/terms-of-use' },
-      { label: 'Privacy Policy', href: '/privacy-policy' },
-      { label: 'About Us', href: '/about-us' },
+      { label: 'Courses', href: '/courses' },
+      { label: 'Skills', href: '/skills' },
+      { label: 'Memberships', href: '/memberships' },
       { label: 'Events', href: '/events' },
       { label: 'Communities', href: '/communities' },
+      { label: 'Certificates', href: '/certificates' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Video Library', href: '/video-library' },
+      { label: 'Podcasts', href: '/audio-library' },
+      { label: 'AI for Science', href: '/aiforscience' },
+      { label: 'Gallery', href: '/gallery' },
+      { label: 'Projects', href: '/academia-projects' },
+      { label: 'Knowledge Base', href: '/knowledgebase' },
       { label: 'FAQs', href: '/#sd-faq' },
     ],
   },
+  // The general hubs (the owner, 2026-12-17): one link per hub, and each hub page lists its own
+  // topics (the /tools hub shows every tool hub, src/theme/content/tool-collections.ts; the blog
+  // its posts). Add a hub here when a new one exists.
   {
-    title: 'Contact',
+    title: 'Hubs',
     links: [
+      { label: 'Tools hub', href: '/tools' },
+      { label: 'Blog hub', href: '/blog' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Us', href: '/about-us' },
       { label: 'Contact Us', href: '/contact-us' },
+      { label: 'Terms of Use', href: '/terms-of-use' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
       { label: 'Refund Policy', href: '/refund-policy' },
-      { label: 'Blog', href: '/blog' },
-      { label: 'Podcasts', href: '/audio-library' },
-      { label: 'Projects', href: '/academia-projects' },
-    ],
-  },
-  {
-    title: 'Support',
-    links: [
-      { label: 'Knowledge Base', href: '/knowledgebase' },
-      { label: 'Free Research Tools', href: '/tools' },
-    ],
-  },
-  // The free tool hubs (src/theme/content/tool-collections.ts). One link each, so every hub is
-  // reachable from any page; /tools itself stays in Support above.
-  {
-    title: 'Free Tool Hubs',
-    links: [
-      { label: 'Quantum ESPRESSO', href: '/tools/quantumespresso' },
-      { label: 'ORCA', href: '/tools/orca' },
-      { label: 'Gaussian', href: '/tools/gaussian' },
-      { label: 'Molecular docking', href: '/tools/molecular-docking' },
-      { label: 'Molecular dynamics', href: '/tools/molecular-dynamics' },
-      { label: 'Bioinformatics', href: '/tools/bioinformatics' },
-      { label: 'Data analysis', href: '/tools/data-analysis' },
-      { label: 'Machine learning', href: '/tools/machine-learning' },
     ],
   },
   // The account column (`account: true`): a visitor's sign-in links; a signed-in person sees

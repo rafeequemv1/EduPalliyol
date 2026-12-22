@@ -5,7 +5,7 @@ import { postToc } from '@/lib/blog-toc.js'
 import NotFound from '@/screens/NotFound.jsx'
 import { AuthorCard, Byline, PostRow, ShareBar, SubscribeBox } from '@/components/blog/BlogParts.jsx'
 import { categoryHref } from '@/lib/blog.js'
-import { HUB_CARDS, HUB_TOP, MAIN_HUB, MAIN_HUB_POSTS, hubsForPost } from '@/content/hub-links'
+import { HUB_CARDS, HUB_TOP, MAIN_HUB, MAIN_HUB_POSTS, hubsForPost, topicHubForPost } from '@/content/hub-links'
 import './blog.css'
 
 // One post, Substack style: a single reading column with the category, a large title and subtitle,
@@ -71,14 +71,16 @@ function ToolCard({ card, top }) {
 function TopicTools({ slug }) {
   const hubs = hubsForPost(slug)
   const main = hubs.length === 0 && MAIN_HUB_POSTS.includes(slug)
-  if (!hubs.length && !main) return null
+  // A topic hub sits beside any tool hub: a post on AI for proteins belongs to both.
+  const topic = topicHubForPost(slug)
+  if (!hubs.length && !main && !topic) return null
   return (
     <section className="bx-tools" aria-labelledby="bx-tools-title">
       <h2 id="bx-tools-title" className="bx-label">Free tools for this topic</h2>
       <ul className="bx-tools-list">
-        {main
-          ? <ToolCard card={MAIN_HUB} />
-          : hubs.map((k) => <ToolCard key={k} card={HUB_CARDS[k]} top={HUB_TOP[k]} />)}
+        {main && <ToolCard card={MAIN_HUB} />}
+        {hubs.map((k) => <ToolCard key={k} card={HUB_CARDS[k]} top={HUB_TOP[k]} />)}
+        {topic && <ToolCard key={topic.base} card={topic} />}
       </ul>
     </section>
   )

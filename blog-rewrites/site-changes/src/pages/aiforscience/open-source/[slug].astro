@@ -1,0 +1,153 @@
+---
+/**
+ * One open-source AI skill for research (/aiskill/<slug>): what it does, a prompt to try, what it
+ * needs, its licence, its limits, how to install it, and where to learn the science on Scidart.
+ * Data: src/theme/content/ai-skills.ts. A slug not listed there → the 404 page.
+ * SERVER-RENDERED, the same for everyone, no island. For search and AI tools: SoftwareSourceCode,
+ * the visible FAQ as FAQPage, and the page's place under AI skills (BreadcrumbList).
+ */
+import NotFound from '../../../islands/not-found';
+import Site from '../../../layouts/Site.astro';
+import {breadcrumbJsonLd, canonicalUrl, faqJsonLd, jsonLdGraph} from '../../../lib/seo';
+import {fetchSiteSettings} from '../../../server/site-settings';
+import {AI_SKILL_AREAS, AI_SKILLS_PATH, aiSkillBySlug, aiSkillHref, aiSkills} from '../../../theme/content/ai-skills';
+import '../../../theme/styles/ai-skills.css';
+
+export const prerender = false;
+
+const slug = Astro.params.slug ?? '';
+const skill = aiSkillBySlug[slug];
+if (!skill) Astro.response.status = 404;
+else Astro.response.headers.set('Cache-Control', 'public, max-age=300');
+
+const settings = skill ? await fetchSiteSettings({request: Astro.request}) : null;
+const url = (path: string) => canonicalUrl(path, settings?.seo.canonicalUrl) ?? path;
+
+const title = skill ? `${skill.name} AI Skill: Open-Source Agent Skill for ${AI_SKILL_AREAS[skill.area]} Research` : '';
+const description = skill ? `${skill.card} A free, open-source (${skill.licence}) Agent Skill: what it does, an example prompt, requirements, limits and how to install it.` : '';
+const install = skill ? skill.source.install : '';
+const faq = skill
+  ? [
+      {question: `What is the ${skill.name} AI skill?`, answer: skill.summary},
+      {question: `Is the ${skill.name} skill free and open source?`, answer: `Yes. The skill is released under the ${skill.licence} licence, and the software it uses, ${skill.software.name}, is open source. It needs no paid service.`},
+      {question: `How do I install the ${skill.name} skill?`, answer: `Run “${install}”, then install the software it uses: ${skill.software.install}.`},
+      {question: `What does the ${skill.name} skill need?`, answer: skill.needs},
+      {question: `What can’t it do?`, answer: skill.limits},
+    ]
+  : [];
+const others = skill ? aiSkills.filter(s => s.slug !== skill.slug && s.area === skill.area).concat(aiSkills.filter(s => s.area !== skill.area)).slice(0, 3) : [];
+const jsonLd = skill
+  ? jsonLdGraph([
+      {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        name: `${skill.name} (Agent Skill)`,
+        description: skill.summary,
+        codeRepository: skill.source.url,
+        license: skill.licence,
+        programmingLanguage: 'Python',
+        isAccessibleForFree: true,
+        url: url(aiSkillHref(skill)),
+        author: {'@type': 'Organization', name: skill.source.by},
+      },
+      faqJsonLd(faq),
+      breadcrumbJsonLd([['AI skills', AI_SKILLS_PATH], [skill.name, aiSkillHref(skill)]]),
+    ])
+  : undefined;
+---
+
+{
+  skill ? (
+    <Site title={title} seoTitle description={description} jsonLd={jsonLd}>
+      <main class="ais">
+        <div class="ais-wrap is-narrow">
+          <nav class="ais-crumbs" aria-label="Breadcrumb">
+            <a href="/aiforscience">AI for Science</a><span aria-hidden="true">/</span>
+            <a href={AI_SKILLS_PATH}>AI skills</a><span aria-hidden="true">/</span>
+            <span>{skill.name}</span>
+          </nav>
+
+          <header class="ais-head">
+            <p class="ais-kicker">Open-source AI skill · {AI_SKILL_AREAS[skill.area]}</p>
+            <h1>{skill.name}</h1>
+            <p class="ais-lede">{skill.summary}</p>
+            <ul class="ais-facts">
+              <li class="is-open">Open source · {skill.licence}</li>
+              <li>No paid service</li>
+              <li>Uses {skill.software.name}</li>
+            </ul>
+          </header>
+
+          <section class="ais-section" aria-labelledby="ai-covers">
+            <h2 id="ai-covers" class="ais-h2">What it teaches your AI assistant</h2>
+            <ul class="ais-covers">{skill.covers.map(c => <li>{c}</li>)}</ul>
+          </section>
+
+          <section class="ais-section" aria-labelledby="ai-try">
+            <h2 id="ai-try" class="ais-h2">Try it: an example prompt</h2>
+            <p class="ais-prompt">{skill.example}</p>
+          </section>
+
+          <section class="ais-section" aria-labelledby="ai-install">
+            <h2 id="ai-install" class="ais-h2">Install</h2>
+            <dl class="ais-cmds">
+              <div>
+                <dt>1 · The skill</dt>
+                <dd><code>{install}</code><button type="button" class="ais-copy" data-copy={install} aria-label={`Copy: ${install}`}>Copy</button></dd>
+              </div>
+              <div>
+                <dt>2 · The software it uses ({skill.software.name})</dt>
+                <dd><code>{skill.software.install}</code><button type="button" class="ais-copy" data-copy={skill.software.install} aria-label={`Copy: ${skill.software.install}`}>Copy</button></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="ais-section" aria-labelledby="ai-facts">
+            <h2 id="ai-facts" class="ais-h2">At a glance</h2>
+            <dl class="ais-facts-table">
+              <dt>Licence</dt><dd>{skill.licence}</dd>
+              <dt>Software</dt><dd><a href={skill.software.url} rel="noopener" target="_blank">{skill.software.name}</a> (open source)</dd>
+              <dt>Needs</dt><dd>{skill.needs}</dd>
+              <dt>Limits</dt><dd>{skill.limits}</dd>
+              <dt>Source</dt><dd><a href={skill.source.url} rel="noopener" target="_blank">{skill.source.repo}</a>, by {skill.source.by}</dd>
+              <dt>Checked</dt><dd>{skill.checked}, against the skill’s own SKILL.md</dd>
+            </dl>
+          </section>
+
+          <section class="ais-section" aria-labelledby="ai-faq">
+            <h2 id="ai-faq" class="ais-h2">Questions</h2>
+            <div class="ais-faq">
+              {faq.map(f => (
+                <details>
+                  <summary>{f.question}</summary>
+                  <p>{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section class="ais-section" aria-labelledby="ai-next">
+            <h2 id="ai-next" class="ais-label">Learn and practise on Scidart</h2>
+            <ul class="ais-links">
+              <li><a href={skill.related.href}>{skill.related.label} <span>Free, in your browser</span></a></li>
+              {others.slice(0, 2).map(o => <li><a href={aiSkillHref(o)}>{o.name} skill <span>{o.card}</span></a></li>)}
+            </ul>
+          </section>
+
+          <p class="ais-foot">
+            Written by {skill.source.by}, explained by Scidart. Read a skill before you run it on your data, and check the results. <a href={AI_SKILLS_PATH}>All open-source AI skills →</a>
+          </p>
+        </div>
+      </main>
+    </Site>
+  ) : (
+    <Site title="Page not found" noindex>
+      <NotFound client:idle route={{pathname: Astro.url.pathname}} />
+    </Site>
+  )
+}
+
+<script>
+  import {wireCopyButtons} from '../../../theme/styles/ai-skills-copy';
+  wireCopyButtons();
+</script>

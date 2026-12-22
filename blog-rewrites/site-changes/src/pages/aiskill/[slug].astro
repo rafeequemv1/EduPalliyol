@@ -1,0 +1,13 @@
+---
+/**
+ * `/aiskill/<slug>` (22 Dec 2026): each skill's page moved under /aiforscience/open-source/<slug>.
+ * The slug is kept so an old link lands on the same skill. Never rendered, never indexed.
+ */
+export const prerender = false;
+
+const {slug} = Astro.params;
+const to = /^[a-z0-9-]{1,200}$/.test(slug ?? '') ? `/aiforscience/open-source/${slug}` : '/aiforscience/open-source';
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
+return Astro.redirect(to, 301);
+---

@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import {HUB_CARDS, HUB_GUIDES, HUB_OVERVIEW, HUB_RELATED, HUB_SKILLS, HUB_TOP, MAIN_HUB, MAIN_HUB_POSTS, POSTS, hubsForPost} from '../src/theme/content/hub-links';
+import {HUB_CARDS, HUB_GUIDES, HUB_OVERVIEW, HUB_RELATED, HUB_SKILLS, HUB_TOP, MAIN_HUB, MAIN_HUB_POSTS, POSTS, hubsForPost, TOPIC_HUBS, topicHubForPost} from '../src/theme/content/hub-links';
 import {skills} from '../src/theme/content/skills';
 import {toolSets, type ToolSetKey} from '../src/theme/content/tool-collections';
 
@@ -52,6 +52,26 @@ describe('tool hubs: hub and spoke', () => {
       }
       expect(new Set(top.map(t => t.slug)).size, k).toBe(top.length);
     }
+  });
+
+  it('a topic hub names real posts, once each, and answers for them', () => {
+    const seen = new Set<string>();
+    for (const hub of TOPIC_HUBS) {
+      expect(hub.base.startsWith('/'), hub.base).toBe(true);
+      expect(hub.name.length, hub.base).toBeGreaterThan(0);
+      expect(hub.text.length, hub.base).toBeGreaterThan(40);
+      expect(hub.posts.length, hub.base).toBeGreaterThan(0);
+      for (const slug of hub.posts) {
+        // A post belongs to one topic hub, so the box never shows two of them.
+        expect(seen.has(slug), slug).toBe(false);
+        seen.add(slug);
+        expect(topicHubForPost(slug)?.base, slug).toBe(hub.base);
+      }
+    }
+  });
+
+  it('a post with no topic hub gets none', () => {
+    expect(topicHubForPost('the-best-guis-for-quantum-espresso-a-complete-overview')).toBeUndefined();
   });
 
   it('the main hub card is for posts no niche hub lists', () => {
