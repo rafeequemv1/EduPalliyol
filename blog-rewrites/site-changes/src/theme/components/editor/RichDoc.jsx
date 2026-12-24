@@ -9,6 +9,10 @@
 // field as the editor shows it. A field the page knows but has no value for (a visitor's first name)
 // is left out.
 //
+// A paragraph whose whole text is `[tool:<name>/<id>]` is an INTERACTIVE TOOL (lesson-tools.js):
+// a simulation mounted in the lesson, fetched only once the page is in a browser. A tag no tool
+// answers to stays the text the editor typed.
+//
 // Media nodes, as the platform's editor writes them (packages/rte/src/schema.ts in the platform):
 // `embed` is an https page in a sandboxed frame with the editor's own attributes (YouTube, Vimeo, a
 // gallery video by its file link, which leads to Bunny's player); `video` is an https video file
@@ -18,6 +22,8 @@
 import { createElement, Fragment } from 'react'
 import { cx } from '@/design-system'
 import { mediaSource } from '@/lib/frame-hosts.js'
+import LessonTool from './LessonTool.jsx'
+import { lessonToolOf } from './lesson-tools.js'
 import { isEmptyDoc, safeHttps, variableText } from './rich-doc.js'
 
 // The sandbox and permissions of the editor's embed frame (packages/rte Embed.renderHTML). Each
@@ -171,6 +177,10 @@ function renderNode(node, key, depth = 0, blocks = false, values = null) {
   if (type === 'paragraph') {
     const viewer = viewerLinkOf(node)
     if (viewer) return <Viewer3D key={key} link={viewer} b={b} />
+    // A paragraph that is only `[tool:xrd/c3-find]` is an interactive demo (lesson-tools.js);
+    // anything else, including a tag with a name no tool answers to, stays the text it is.
+    const tool = lessonToolOf(node)
+    if (tool) return <div key={key} {...b}><LessonTool name={tool.name} id={tool.id} /></div>
   }
   if (type === 'embed') return <Embed key={key} attrs={attrs} b={b} />
   if (type === 'video') return <Video key={key} attrs={attrs} b={b} />

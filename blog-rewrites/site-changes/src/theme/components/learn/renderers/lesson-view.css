@@ -1,0 +1,539 @@
+/* The lesson stage and its cards (the student design's watch page, CourseWatch: .stage, .lvc, .lvp,
+   .lvs, .lvo, .lvt), in the design system's tokens so every palette and dark mode follow. Every
+   lesson that isn't a video sits on the dotted stage; a video fills it edge to edge. */
+
+.lv-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: min(56.25vw, 640px);
+  padding: var(--space-6) clamp(var(--space-4), 3vw, var(--space-6));
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-sunken);
+  background-image: radial-gradient(color-mix(in srgb, var(--primary) 12%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  container-type: inline-size;
+}
+.lv-stage-in { inline-size: 100%; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } /* a reader's wide content scrolls in it, never widens it */
+.lv-w-md { max-inline-size: 920px; }
+.lv-w-lg { max-inline-size: 1100px; }
+.lv-w-sm { max-inline-size: 760px; }
+
+.lv-card {
+  min-inline-size: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.lv-card.is-flush { padding: 0; overflow: hidden; }
+.lv-card-title { margin: 0; font-size: 17px; line-height: 24px; font-weight: 600; font-family: var(--font-sans); }
+.lv-card-text { margin: var(--space-2) 0 0; color: var(--ink-muted); font-size: 15px; line-height: 23px; }
+.lv-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-block-end: 1px solid var(--line);
+}
+.lv-card-head > .lv-end { margin-inline-start: auto; }
+
+.lv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  block-size: 26px;
+  padding-inline: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lv-pill.is-plain { background: var(--surface-raised); border: 1px solid var(--line); color: var(--ink-muted); }
+.lv-pill.is-ok { background: var(--success-soft); color: var(--success); }
+.lv-pill.is-no { background: var(--danger-soft); color: var(--danger); }
+button.lv-pill { cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
+button.lv-pill:hover { color: var(--primary); }
+
+.lv-num {
+  display: inline-flex;
+  align-items: center;
+  block-size: 22px;
+  padding-inline: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lv-muted { color: var(--ink-muted); font-size: 14px; }
+.lv-small { color: var(--ink-muted); font-size: 13px; }
+.lv-tabular { font-variant-numeric: tabular-nums; }
+.lv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.lv-row > .lv-end { margin-inline-start: auto; }
+.lv-mt-2 { margin-block-start: var(--space-2); }
+.lv-mt-4 { margin-block-start: var(--space-4); }
+.lv-m0 { margin: 0; }
+
+/* A thin progress line (reading %, downloads, slides). */
+.lv-bar { block-size: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.lv-bar > i { display: block; block-size: 100%; inline-size: var(--lv-pct, 0%); background: var(--primary); transition: inline-size 200ms ease; }
+.lv-bar.is-ok > i { background: var(--success); }
+.lv-bar.is-flat { border-radius: 0; block-size: 3px; }
+
+/* The facts grid of a quiz or assignment (Questions · Time limit · Pass mark · Attempts). */
+.lv-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  margin-block-start: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.lv-stat { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4); border-inline-end: 1px solid var(--line); }
+.lv-stat:last-child { border-inline-end: 0; }
+.lv-stat > dt { font-size: 12px; color: var(--ink-muted); }
+.lv-stat > dd { margin: 0; }
+.lv-stat b { font-size: 16px; font-weight: 600; }
+
+/* An answer option (radio or checkbox drawn as the design's card row). */
+.lv-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 21px;
+  cursor: pointer;
+}
+.lv-option:hover { border-color: var(--primary); background: var(--primary-soft); }
+.lv-option.is-on { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 10%, transparent); }
+.lv-option > input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
+.lv-option:has(> input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lv-radio { flex: none; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface-raised); }
+.lv-option.is-on .lv-radio { border: 5px solid var(--primary); }
+.lv-radio.is-box { border-radius: 4px; }
+.lv-option.is-on .lv-radio.is-box { border-width: 2px; border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 2px var(--surface-raised); }
+.lv-options { display: grid; gap: var(--space-2); border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.lv-option-img { inline-size: 64px; block-size: 48px; object-fit: cover; border-radius: var(--radius-sm); }
+
+/* A numbered scale (survey ratings, NPS). */
+.lv-scale { display: flex; gap: 6px; border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.lv-scale-cell { position: relative; flex: 1; }
+.lv-scale-cell > input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
+.lv-scale-cell > span {
+  display: grid;
+  place-items: center;
+  block-size: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lv-scale-cell > input:checked + span { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.lv-scale-cell > input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lv-scale-ends { display: flex; justify-content: space-between; margin-block-start: 6px; font-size: 12px; color: var(--ink-muted); }
+
+/* An icon square (a result, a sent submission). */
+.lv-ico { display: grid; place-items: center; flex: none; inline-size: 36px; block-size: 36px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary); }
+.lv-ico.is-ok { background: var(--success-soft); color: var(--success); }
+
+/* ---------- Reading (text) ---------- */
+.lv-read { display: flex; gap: var(--space-5); align-items: flex-start; justify-content: center; }
+.lv-read-main { flex: 1; max-inline-size: 760px; }
+.lv-read-body { padding: var(--space-6) clamp(var(--space-4), 4vw, 40px) var(--space-6); }
+.lv-read-body .pg-prose { max-inline-size: none; }
+.lv-read-foot { display: flex; justify-content: flex-end; margin-block-start: var(--space-5); }
+.lv-toc { position: sticky; inset-block-start: var(--space-4); flex: none; inline-size: 240px; padding: var(--space-3) var(--space-4); }
+.lv-toc-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+.lv-toc ol { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.lv-toc a { display: flex; align-items: center; gap: 10px; padding-block: var(--space-2); color: var(--ink); font-size: 14px; text-decoration: none; }
+.lv-toc a:hover { color: var(--primary); }
+.lv-check { display: grid; place-items: center; flex: none; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1.5px solid var(--line-strong); color: var(--ink-muted); }
+.lv-check.is-done { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.lv-end-mark { display: block; block-size: 1px; }
+@container (max-width: 1000px) { .lv-toc { display: none; } }
+
+/* ---------- Documents (PDF, slides) ---------- */
+.lv-doc { position: relative; min-inline-size: 0; max-inline-size: 100%; } /* a reader's width comes from the stage, never from its pages or thumbnails */
+.lv-stamp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: space-evenly;
+  justify-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--ink) 14%, transparent);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+}
+.lv-stamp > span { transform: rotate(-24deg); }
+@media print { .lv-no-print { display: none !important; } }
+
+/* ---------- Downloads (the reference's .res rows) ---------- */
+.lv-res-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lv-res { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--app-line); border-radius: 10px; background: var(--app-surface); }
+.lv-res-ic { display: grid; place-items: center; flex: none; inline-size: 34px; block-size: 34px; border-radius: 8px; background: var(--app-hover); color: var(--app-ink-muted); }
+.lv-res-text { display: grid; flex: 1; min-inline-size: 0; }
+.lv-res-name { overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.lv-res-meta { color: var(--app-ink-muted); font-size: 12.5px; }
+
+/* ---------- Embed ---------- */
+.lv-chrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-block-end: 1px solid var(--line);
+  background: var(--surface-sunken);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.lv-chrome > .lv-pill { margin-inline-start: auto; }
+.lv-frame { position: relative; aspect-ratio: 16 / 10; background: var(--surface-raised); }
+.lv-frame > iframe { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+.lv-frame.is-sized { aspect-ratio: auto; }
+.lv-embed-out { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; color: var(--primary); font-weight: 600; text-decoration: none; }
+.lv-embed-out:hover { color: var(--primary-hover); text-decoration: underline; }
+.lv-embed-away { display: grid; gap: var(--space-3); }
+
+/* ---------- Live (the reference's live room: head, countdown tiles, actions) ---------- */
+.lv-live-ended { display: grid; gap: var(--space-3); }
+.lv-live-note { display: flex; align-items: center; gap: 10px; color: var(--app-ink-muted); }
+.lv-live-note .sg-icon, .lv-live-note svg { color: var(--app-success); }
+
+/* ---------- Ebook ---------- */
+.lv-book-frame { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-inline-size: 0; }
+/* The book's box (QA #1230): 560px; less on a short window, so the page turns and the count stay in
+   view (down to 440px, so the text stays readable); on a phone, one page's height at its width (the
+   stage's sides, the Flipbook's 10px page edges and a page's 1.42 shape). Its one row is the box's
+   height, never the book's, and the Flipbook (`fit`) sizes the pages to fit inside it. 560px first
+   for a browser without dvh or cqi. */
+.lv-book {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  block-size: 560px;
+  block-size: min(560px, max(440px, 100dvh - 200px), (100cqi - 2 * var(--space-3) - 20px) * 1.42 + 2 * var(--space-4));
+}
+.lv-book-nav { display: flex; align-items: center; gap: 10px; }
+.lv-book-nav > .lv-bar { flex: 1; }
+.lv-fs-icon { inline-size: 18px; block-size: 18px; }
+/* Full screen (QA #1204): the frame is the whole screen, the book takes what the page turns leave. */
+.lv-book-frame.is-full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: var(--space-4) clamp(var(--space-4), 3vw, var(--space-6));
+  overflow: auto;
+  background: var(--surface-sunken);
+}
+/* The book takes the screen's height less the frame's padding, the page turns and the count, as laid
+   out (QA #1230); on a very short screen the frame scrolls. */
+.lv-book-frame.is-full > .lv-book { flex: 1 1 0; min-block-size: 320px; block-size: auto; }
+.lv-book-frame.is-full > .lv-book-nav,
+.lv-book-frame.is-full > p { inline-size: 100%; max-inline-size: 1100px; margin-inline: auto; }
+/* Where the browser can't put the reader in full screen (iPhone Safari): over the whole window,
+   under the page's dialogs and toasts. */
+.lv-book-frame.is-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-overlay) - 1);
+  block-size: 100dvh;
+  padding-block: max(var(--space-4), env(safe-area-inset-top, 0px)) max(var(--space-4), env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--space-4), env(safe-area-inset-left, 0px)) max(var(--space-4), env(safe-area-inset-right, 0px));
+  overscroll-behavior: contain;
+}
+/* The stage's query container must not become the overlay's containing block. */
+.lv-stage:has(.lv-book-frame.is-overlay) { container-type: normal; }
+
+/* ---------- Result ---------- */
+.lv-score { font-size: 48px; line-height: 56px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lv-center { text-align: center; }
+.lv-center .lv-row { justify-content: center; }
+
+/* ---------- Video: the resume prompt over the player ---------- */
+.lv-video { position: relative; }
+
+/* ---------- Quiz, survey, assignment ---------- */
+.lq-attempt .lq-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.lv-question { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-4) 0 var(--space-1); font-family: var(--font-sans); font-size: 19px; line-height: 27px; font-weight: 600; }
+
+/* Quiz attempt (compact): the header with the step strip, the question card, review and result. */
+.lq-progress { display: grid; gap: var(--space-3); }
+.lq-head-text { min-inline-size: 0; }
+.lq-count { font-size: 15px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.lq-count > b { color: var(--ink); font-weight: 600; }
+.lq-clocks { display: inline-flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.lq-clocks .lq-clock { block-size: 30px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--surface-sunken); font-size: 13px; }
+.lq-clocks .lq-clock.is-low { background: var(--danger-soft); }
+.lq-steps { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lq-steps > li { flex: 1 1 12px; max-inline-size: 48px; }
+.lq-step { display: block; inline-size: 100%; block-size: 6px; padding: 0; border: 0; border-radius: 3px; background: var(--line); cursor: pointer; }
+.lq-step:disabled { cursor: default; }
+.lq-step.is-done { background: color-mix(in srgb, var(--primary) 55%, var(--line)); }
+.lq-step.is-current { background: var(--primary); }
+.lq-step.is-locked { background: var(--line-strong); }
+.lq-step:not(:disabled):hover { background: color-mix(in srgb, var(--primary) 75%, var(--line)); }
+.lq-step:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* The question navigator: a numbered button per question (QA AuBSfkmn). */
+.lq-steps.is-jump > li { flex: 0 0 auto; max-inline-size: none; }
+.lq-step.is-num { display: grid; place-items: center; min-inline-size: 28px; block-size: 28px; padding-inline: 6px; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lq-step.is-num.is-done, .cw-stage .lq-step.is-num.is-done { background: var(--primary-soft); box-shadow: none; color: var(--primary-ink); }
+.lq-step.is-num.is-current, .cw-stage .lq-step.is-num.is-current { background: var(--primary); box-shadow: none; color: var(--on-primary); }
+.lq-step.is-num.is-locked { background: var(--surface-sunken); color: var(--ink-muted); }
+.lq-step.is-num:not(:disabled):hover { background: var(--primary-soft); color: var(--primary-ink); box-shadow: inset 0 0 0 1px var(--primary); }
+@media (pointer: coarse) { .lq-step.is-num { min-inline-size: 44px; block-size: 44px; } }
+.lq-card { display: grid; gap: var(--space-2); padding-block-start: var(--space-2); border-block-start: 1px solid var(--line); }
+.lq-card .lv-question { margin-block-start: var(--space-3); }
+.lq-review-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+.lq-review-row { display: flex; align-items: center; gap: var(--space-3); padding: 10px 14px; min-block-size: 52px; }
+.lq-review-row + .lq-review-row { border-block-start: 1px solid var(--line); }
+.lq-review-n { display: grid; place-items: center; flex: none; inline-size: 26px; block-size: 26px; border-radius: 50%; background: var(--surface-sunken); color: var(--ink-muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lq-review-row.is-answered .lq-review-n { background: var(--success-soft); color: var(--success); }
+.lq-review-q { flex: 1; min-inline-size: 0; font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.lq-result-row { align-items: flex-start; flex-wrap: nowrap; }
+.lq-result-text { min-inline-size: 0; }
+.lq-score-card { display: grid; justify-items: center; gap: var(--space-1); }
+.lq-score-card.is-ok { border-block-start: 4px solid var(--success); }
+.lq-score-card.is-no { border-block-start: 4px solid var(--danger); }
+.lq-score-bar { inline-size: min(320px, 100%); margin-block-start: var(--space-2); }
+@media (max-width: 640px) {
+  .lq-review-row { flex-wrap: wrap; }
+  .lq-review-q { flex-basis: calc(100% - 40px); }
+}
+
+/* ---------- Quiz player: every setting the quiz service leaves to the player ----------
+   The quiz's own accent (Appearance) replaces the brand colour inside the quiz only; corners,
+   font and field style follow it too. Backgrounds stay the site's (light and dark themes). */
+.lq-frame { display: grid; gap: var(--space-4); }
+.lq-frame.lq-accent {
+  --primary: var(--lq-accent); --primary-hover: color-mix(in srgb, var(--lq-accent) 85%, var(--ink));
+  --primary-soft: color-mix(in srgb, var(--lq-accent) 14%, var(--surface));
+  --app-brand: var(--lq-accent); --app-brand-strong: var(--lq-accent); --app-progress: var(--lq-accent);
+  --app-brand-soft: color-mix(in srgb, var(--lq-accent) 14%, var(--surface));
+  --app-brand-border: color-mix(in srgb, var(--lq-accent) 45%, var(--line));
+}
+.lq-frame.lq-flat .lv-card { border-color: transparent; background: none; box-shadow: none; padding-inline: 0; }
+.lq-frame.lq-r-sm .lv-card, .lq-frame.lq-r-sm .app-choice { border-radius: var(--radius-sm); }
+.lq-frame.lq-r-xl .lv-card, .lq-frame.lq-r-xl .app-choice { border-radius: var(--radius-xl); }
+.lq-frame.lq-mono { font-family: var(--font-mono); }
+.lq-frame.lq-mono .lv-question, .lq-frame.lq-mono .lv-head-title { font-family: var(--font-mono); }
+.lq-frame.lq-field-line .sg-input { border-width: 0 0 1px; border-radius: 0; background: none; }
+/* Copy and print blocked (settings copy, noPrint): text can't be selected; fields still can. */
+.lq-frame.lq-nocopy .lq-attempt, .lq-frame.lq-noprint .lq-attempt { user-select: none; -webkit-user-select: none; }
+.lq-frame.lq-nocopy .lq-attempt :is(input, textarea), .lq-frame.lq-noprint .lq-attempt :is(input, textarea) { user-select: text; -webkit-user-select: text; }
+@media print { .lq-frame.lq-noprint { display: none; } }
+
+.lq-pre { white-space: pre-wrap; }
+/* The quiz's rich text (QuizRich.jsx): paragraphs, lists, formulas and the author's media. */
+.lq-rich { display: grid; gap: var(--space-2); min-inline-size: 0; }
+.lq-rich-p { margin: 0; min-block-size: 1lh; }
+.lq-rich-line { display: block; }
+/* The design system's reset takes list markers off every ul and ol: the author's lists keep them (QA #672). */
+.lq-rich-list { margin: 0; padding-inline-start: 1.25em; display: grid; gap: var(--space-1); }
+ul.lq-rich-list { list-style: disc; }
+ol.lq-rich-list { list-style: decimal; }
+ul.lq-rich-list ul.lq-rich-list { list-style: circle; }
+.lq-rich code { padding: 0 4px; border-radius: var(--radius-sm); background: var(--surface-sunken); font-family: var(--font-mono); font-size: 0.9em; }
+.lq-rich a, .lq-rich-line a { color: var(--primary-ink); text-decoration: underline; text-underline-offset: 2px; }
+.lq-rich-media { display: block; max-inline-size: 100%; max-block-size: 480px; block-size: auto; border-radius: var(--radius-md); object-fit: contain; }
+.lq-rich-audio { display: block; inline-size: 100%; max-inline-size: 28rem; }
+/* A gallery video's frame (QuizVideo): 16:9, as a text lesson's embed (.pg-embed). */
+.lq-video-frame { inline-size: 100%; max-inline-size: 36rem; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; background: var(--surface-sunken); }
+.lq-video-frame iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+.lq-math-block { display: block; margin: var(--space-1) 0; overflow-x: auto; text-align: center; }
+.lq-math-src { font-family: var(--font-mono); }
+.lq-written { margin-block-end: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); }
+/* An answer with equations (richAnswer): the answer as it reads, and the equation editor's preview. */
+.lq-answer-reads { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); }
+.lq-equation-latex .sg-input { font-family: var(--font-mono); }
+.lq-equation-keys { gap: var(--space-1); }
+.lq-equation-preview { display: grid; gap: var(--space-1); min-block-size: 4.5rem; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); overflow-x: auto; }
+.lq-center-row { justify-content: center; }
+.lq-link { padding: 0; border: 0; background: none; color: var(--primary-ink); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.lq-link:hover { color: var(--primary); }
+.lq-clock { display: inline-flex; align-items: center; gap: 6px; block-size: 30px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--surface-sunken); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lq-clock.is-low { background: var(--danger-soft); color: var(--danger); }
+.lq-save { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-muted); font-size: 13px; }
+.lq-save.is-warn { color: var(--warning); }
+
+/* Start screen: the rules, the password, the honeypot (off screen), the attempts. */
+.lq-rules { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--ink-muted); font-size: 14px; }
+.lq-rules > li { display: flex; align-items: center; gap: 8px; }
+.lq-start { display: grid; gap: var(--space-3); justify-items: start; inline-size: min(420px, 100%); }
+.lq-start .sg-field { inline-size: 100%; }
+.lq-hp { position: absolute; inset-inline-start: -10000px; inline-size: 1px; block-size: 1px; overflow: hidden; }
+.lq-attempts { display: grid; margin: 0; padding: 0; list-style: none; }
+.lq-attempts > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto auto; align-items: center; gap: var(--space-3); padding-block: 8px; }
+.lq-attempts > li + li { border-block-start: 1px solid var(--line); }
+@media (max-width: 640px) { .lq-attempts > li { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* The attempt: section titles, passages, one card per question. */
+.lq-section { display: grid; gap: 4px; }
+.lq-passage { display: grid; gap: var(--space-2); position: sticky; inset-block-start: 0; z-index: 2; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); }
+/* A sticky element with the questions it covers (pinGroups): its box ends where its cover does, so the
+   card lets go there instead of staying pinned to the end of the page (QA #657 retest). */
+.lq-pin { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.lq-passage-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.lq-passage-head .lv-small { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.lq-passage-body { max-block-size: 38vh; overflow: auto; font-size: 15px; line-height: 1.6; }
+.lq-q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.lq-q-n { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.lq-points { font-weight: 400; }
+.lq-locked { opacity: .75; }
+.lq-media { margin: 0; display: grid; gap: 6px; }
+.lq-media > :is(img, video) { inline-size: 100%; max-block-size: 60vh; object-fit: contain; border-radius: var(--radius-md); background: var(--surface-sunken); }
+.lq-media > audio { inline-size: 100%; }
+/* A sticky clip (QA #657) leaves room for the question under it. */
+.lq-sticky-media > :is(img, video) { max-block-size: 38vh; }
+.lq-sticky-media > .lq-video-frame { max-inline-size: min(100%, calc(38vh * 16 / 9)); margin-inline: auto; }
+.lq-sticky-media[hidden] { display: none; }
+
+/* Fields: option letters and layouts, order, match, fill, stars, uploads, recording, drawing. */
+.lq-letter { display: inline-grid; place-items: center; flex: none; inline-size: 22px; block-size: 22px; margin-inline-end: 4px; border-radius: 6px; background: var(--surface-sunken); font-size: 12px; font-weight: 600; }
+.lq-opts-horizontal { display: flex; flex-wrap: wrap; }
+.lq-opts-horizontal > .app-choice { flex: 1 1 160px; }
+.lq-opts-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lq-opts-columns3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .lq-opts-columns, .lq-opts-columns3 { grid-template-columns: minmax(0, 1fr); } }
+.lq-opts-columns > p, .lq-opts-columns3 > p { grid-column: 1 / -1; }
+.lq-order-n { display: grid; place-items: center; flex: none; inline-size: 24px; block-size: 24px; border-radius: 50%; background: var(--surface-sunken); font-size: 12px; font-weight: 600; }
+.lq-order-label { flex: 1; min-inline-size: 0; }
+.lq-match { display: grid; gap: var(--space-2); }
+.lq-match-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 1fr); align-items: end; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.lq-match-label { align-self: center; }
+/* The match picker (QA #672): the kit's AppSelect, its trigger drawn as the form fields are, growing
+   with a formula; the options wrap. */
+.lq-match-select { min-inline-size: 0; }
+.lq-match-select .app-select-btn {
+  block-size: auto; min-block-size: 48px; padding-block: 8px; padding-inline: 16px 14px; border-radius: var(--radius-md);
+  background: var(--surface-raised); box-shadow: inset 0 0 0 1.5px var(--line-strong), var(--shadow-sm);
+  color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5;
+}
+.lq-match-select .app-select-btn:hover:not(:disabled) { background: var(--surface-raised); box-shadow: inset 0 0 0 1.5px var(--ink-muted), var(--shadow-sm); }
+.lq-match-select .app-select-btn:focus-visible,
+.lq-match-select .app-select.is-open .app-select-btn { outline: 2px solid var(--focus); outline-offset: 1px; box-shadow: inset 0 0 0 1.5px var(--focus); }
+.lq-match-select .app-select-btn:disabled { background: var(--surface-sunken); color: var(--ink-subtle); cursor: not-allowed; }
+.lq-match-select .app-select-btn .app-ic { color: var(--ink-muted); }
+.lq-match-select .app-select-value { white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+.lq-match-select .app-select-value.is-empty { color: var(--ink-subtle); }
+.lq-match-select .app-listbox { inline-size: 100%; max-inline-size: min(480px, calc(100vw - 32px)); max-block-size: min(360px, 60dvh); }
+.lq-match-select .app-option { font-size: 15px; line-height: 1.45; }
+.lq-match-select .app-option:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.lq-match-select .app-option.is-active { box-shadow: inset 0 0 0 1.5px var(--app-brand-border); }
+.lq-match-select .app-option-label { white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+.lq-match-rich { display: inline; }
+.lq-match-select .lq-rich { display: inline-grid; gap: 2px; }
+.lq-match-select .lq-rich-media { max-block-size: 96px; border-radius: var(--radius-sm); }
+@media (max-width: 640px) { .lq-match-row { grid-template-columns: minmax(0, 1fr); } }
+.lq-fill { margin: 0; font-size: 16px; line-height: 2.4; }
+.lq-blank { display: inline-block; inline-size: 14ch; max-inline-size: 100%; block-size: 34px; margin-inline: 3px; padding: 0 8px; border: 0; border-block-end: 2px solid var(--line-strong); border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--surface-sunken); color: var(--ink); font: inherit; vertical-align: baseline; }
+.lq-blank:hover { border-block-end-color: var(--primary); }
+.lq-blank:focus { outline: none; border-block-end-color: var(--primary); background: var(--primary-soft); }
+/* A blank to pick from a list: the kit's select (AppSelect), inline in the sentence. */
+.lq-fill .lq-blank-pick { display: inline-grid; vertical-align: middle; min-inline-size: 14ch; max-inline-size: 100%; margin-inline: 3px; line-height: normal; }
+.lq-stars .lv-scale-cell > span { color: var(--ink-subtle); }
+.lq-stars .lv-scale-cell > span.is-lit { color: var(--warning); }
+.lq-stars .lv-scale-cell > input:checked + span { background: var(--surface); color: var(--warning); }
+.lq-file.is-disabled { cursor: not-allowed; opacity: .6; }
+.lq-record-preview { inline-size: min(360px, 100%); border-radius: var(--radius-md); background: var(--surface-inverse); }
+.lq-record-audio { inline-size: min(360px, 100%); }
+.lq-draw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lq-swatch { inline-size: 28px; block-size: 28px; padding: 0; border: 2px solid var(--line); border-radius: 50%; background: var(--sw); cursor: pointer; }
+.lq-swatch:hover { border-color: var(--ink-muted); }
+.lq-swatch.is-on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+.lq-swatch:disabled { cursor: not-allowed; opacity: .5; }
+.lq-canvas { inline-size: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line-strong); border-radius: var(--radius-md); touch-action: none; cursor: crosshair; }
+
+/* Feedback after each question, the review's answers, the result's extras. */
+.lq-feedback { display: grid; gap: 4px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-sunken); }
+.lq-feedback.is-ok { background: var(--success-soft); }
+.lq-feedback.is-ok > p > b { color: var(--success); }
+.lq-feedback.is-no { background: var(--danger-soft); }
+.lq-feedback.is-no > p > b { color: var(--danger); }
+.lq-review-a { display: block; color: var(--ink-muted); font-size: 13px; }
+.lq-blank-list { display: grid; gap: 4px; margin: 0; padding-inline-start: var(--space-4); }
+.lq-breakdown { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; padding: 0; list-style: none; color: var(--ink-muted); font-size: 14px; }
+.lq-breakdown b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lq-extras { display: grid; gap: var(--space-2); margin-block-start: var(--space-3); text-align: start; }
+.lq-extras .lv-small { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lq-grader { display: grid; gap: 6px; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); }
+.lq-answer-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.lq-answer { display: grid; gap: 6px; padding-block-end: var(--space-3); }
+.lq-answer + .lq-answer { padding-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
+.lq-answer-head { display: flex; align-items: flex-start; gap: var(--space-3); }
+.lq-answer-q { flex: 1; min-inline-size: 0; margin: 0; font-weight: 600; }
+.lq-answer-line { display: grid; gap: 2px; margin: 0; }
+.lq-answer-line.is-right { color: var(--success); }
+.lq-explain { margin: 0; padding: var(--space-2) var(--space-3); border-inline-start: 3px solid var(--line-strong); color: var(--ink-muted); font-size: 14px; }
+
+/* ---------- On the watch page (the approved reference's doc-type stages) ----------
+   The stage there is the page's own white band (course-watch.css .cw-stage.is-panel): no dotted
+   ground, no frame; the content sits in an 820px column like the reference's reader, quiz,
+   assignment and live room, on the student kit's tokens. */
+.cw-stage .lv-stage { min-block-size: 0; padding: 0; border-radius: 0; background: none; }
+.cw-stage .lv-w-sm,
+.cw-stage .lv-w-md { max-inline-size: 820px; }
+.cw-stage .lv-w-lg { max-inline-size: 1100px; }
+.cw-stage .lv-card { border-color: var(--app-line); border-radius: 16px; background: var(--app-surface); }
+.cw-stage .lv-card-title { font-size: 18px; }
+.cw-stage .lv-pill { background: var(--app-brand-soft); color: var(--app-brand-strong); font-size: 12px; letter-spacing: .02em; }
+.cw-stage .lv-pill.is-ok { background: var(--app-success-pill); color: var(--app-success-ink); }
+.cw-stage .lv-pill.is-no { background: var(--app-danger-soft); color: var(--app-danger); }
+.cw-stage .lv-bar > i { background: var(--app-progress); }
+
+/* The reader: a read progress line pinned to the top while it scrolls, the eyebrow and title, the
+   text at a reading size, and the green end-of-reading line. */
+.lv-reader { position: relative; }
+.lv-readbar { position: sticky; inset-block-start: 0; z-index: 5; block-size: 3px; margin-block-start: -36px; margin-block-end: 17px; margin-inline: calc(-1 * var(--cw-gutter, 24px)); background: var(--app-line); }
+@media (max-width: 640px) { .lv-readbar { margin-block-start: -28px; } }
+.lv-readbar > i { display: block; block-size: 100%; inline-size: 0; background: var(--app-progress); transition: inline-size .15s ease; }
+.lv-reader .lv-read-body { padding: 0; }
+.lv-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--app-brand-strong); font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.lv-eyebrow.is-warning { color: var(--app-warning); }
+/* The head of a doc-type stage (StageHead): eyebrow, title, one muted line. */
+.lv-head { display: grid; justify-items: start; }
+.lv-head-title { margin: 8px 0 6px; font-family: var(--font-app); font-size: clamp(26px, 3.4vw, 36px); font-weight: 600; line-height: 1.55; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.lv-head-sub { margin: 0; color: var(--app-ink-muted); font-size: 14.5px; }
+.lv-read-title { margin: 8px 0 18px; font-size: clamp(26px, 3.4vw, 38px); font-weight: 600; line-height: 1.55; letter-spacing: -.02em; }
+.lv-reader .pg-prose { font-size: 16.5px; line-height: 1.7; }
+.lv-reader .pg-prose h2 { margin: 30px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.lv-readend { display: flex; align-items: center; gap: 10px; margin: 28px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--app-success-soft); color: var(--app-success-ink); font-weight: 600; }
+.lv-reader .lv-read-foot { justify-content: flex-start; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+/* Quiz, survey and assignment: questions as cards, answers as the kit's choices. The start screen
+   is the reference's head (eyebrow, title, facts line), the intro, then Start. */
+.lv-quiz-intro { display: grid; gap: 16px; justify-items: start; }
+.lv-quiz-text { max-inline-size: 68ch; margin: 0; color: var(--app-ink-2); font-size: 15px; line-height: 1.55; }
+.cw-stage .lv-question { font-size: 17px; line-height: 1.4; }
+.cw-stage .lq-step.is-current,
+.cw-stage .lq-step.is-done { background: var(--app-progress); }
+.cw-stage .lv-score { font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -.02em; }
+.cw-stage .lq-score-card.is-ok { background: var(--app-success-soft); border-color: transparent; }
+.cw-stage .lq-score-card.is-no { background: var(--app-warning-soft); border-color: transparent; }
+
+/* An interactive tool mounted in a lesson's text (`[tool:xrd/c3-find]`, editor/LessonTool.jsx).
+   It breaks out of the reading column, because a 3D scene or a chart needs the room, and it keeps
+   a box of its own height while its code is still on its way, so the text below never jumps. */
+.pg-tool { margin-block: 28px; }
+.pg-tool.is-loading { min-block-size: 360px; border-radius: 14px; border: 1px solid var(--line, #e5e7eb); background: var(--surface-sunken, #f6f7f9); }
+.lv-reader .pg-prose .pg-tool { margin-inline: calc(-1 * clamp(0px, 4vw, 48px)); }
+@media (max-width: 720px) { .pg-tool.is-loading { min-block-size: 280px; } .lv-reader .pg-prose .pg-tool { margin-inline: 0; } }
