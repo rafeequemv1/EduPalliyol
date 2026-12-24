@@ -30,7 +30,9 @@ export const prerender = false;
 
 // `/blog/aiforscience` and `/aiskill` moved on 22 Dec 2026 and now only redirect: a sitemap lists
 // the address a page is at, not the one it left.
-const EXCLUDE = new Set(['/blog/aiforscience', '/aiskill', '/404', '/500', '/search', '/login', '/signup', '/forgot-password', '/reset-password', '/verify-email', '/sign-in-link', '/verify', '/site-access', '/join-organization']);
+// `/skills` and `/labs` folded into `/courses` on 24 Dec 2026 and now only redirect: a sitemap
+// lists the address a page is at, not the one it left.
+const EXCLUDE = new Set(['/blog/aiforscience', '/aiskill', '/skills', '/labs', '/404', '/500', '/search', '/login', '/signup', '/forgot-password', '/reset-password', '/verify-email', '/sign-in-link', '/verify', '/site-access', '/join-organization']);
 const PRIVATE = /^\/(student|checkout|site-api|api)(\/|$)/;
 
 /** A page file of `src/pages/` (as `import.meta.glob` keys it, `./lp/python.astro`) and what it sells. */

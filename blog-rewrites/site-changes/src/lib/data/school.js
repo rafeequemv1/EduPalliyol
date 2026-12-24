@@ -34,14 +34,14 @@ export const school = {
 
 // The site's menu: the header's links, and the community's too (the platform's community pages on
 // this host read it from /site-menu.json): AGENTS.md "The site menu".
-// Scidart (the owner, 2026-12-12): Events and Communities are in the footer only; Skills is the
-// in-house catalogue (/skills); Resources opens a dropdown in this site's header (`children`, drawn by
+// Scidart (the owner, 2026-12-12): Events and Communities are in the footer only. Skills was a
+// section of its own until 24 Dec 2026, when it was folded into Courses. Resources opens a
+// dropdown in this site's header (`children`, drawn by
 // SchoolHeader). The menu the platform reads stays flat (`siteMenu` keeps only label and href), so
 // the community's copy of the menu shows Resources as a link to the blog.
 export const nav = [
   { label: 'Home', href: '/' },
   { label: 'Courses', href: '/courses' },
-  { label: 'Skills', href: '/skills' },
   {
     label: 'Resources',
     href: '/blog',
@@ -67,8 +67,7 @@ export const footerColumns = [
     title: 'Learn',
     links: [
       { label: 'Courses', href: '/courses' },
-      { label: 'Skills', href: '/skills' },
-      { label: 'Memberships', href: '/memberships' },
+          { label: 'Memberships', href: '/memberships' },
       { label: 'Events', href: '/events' },
       { label: 'Communities', href: '/communities' },
       { label: 'Certificates', href: '/certificates' },

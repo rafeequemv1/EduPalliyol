@@ -1,0 +1,12 @@
+---
+/**
+ * `/skills` (24 Dec 2026): Scidart Skills was folded into the ordinary course catalogue, so that
+ * there is one place to learn and one kind of thing to enrol in. The first of them, powder X-ray
+ * diffraction, is a free course. Never rendered, never indexed; it only sends the visitor on.
+ * The catalogue it used to draw is kept in blog-rewrites/SKILL-TOPICS.md.
+ */
+export const prerender = false;
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
+return Astro.redirect('/courses', 301);
+---

@@ -83,7 +83,11 @@ export function HubGuides({ set, limit, headingId = 'qt-reads' }) {
 
 const skillBySlug = Object.fromEntries(skills.map((k) => [k.slug, k]))
 
-/** The Scidart Skills that teach the topic: live ones open, the rest say "Coming soon". */
+/**
+ * The hands-on skills that teach the topic: live ones open, the rest say "Coming soon".
+ * Since 24 Dec 2026 the ones that are not built yet point at the course catalogue, because the
+ * `/skills` hub they used to point at was folded into it.
+ */
 function HubSkills({ set }) {
   const list = (HUB_SKILLS[set] || []).map((s) => skillBySlug[s]).filter(Boolean)
   if (!list.length) return null
@@ -99,7 +103,7 @@ function HubSkills({ set }) {
               </span>
               <span className="qt-soft-name">{k.title}</span>
               <span className="qt-soft-text">{k.lead}</span>
-              <span className="qt-soft-foot">{k.href ? SKILL_KINDS[k.kind].cta : 'See Scidart Skills'}<Icon name="arrow-right" size={15} /></span>
+              <span className="qt-soft-foot">{k.href ? SKILL_KINDS[k.kind].cta : 'See the courses'}<Icon name="arrow-right" size={15} /></span>
             </a>
           </li>
         ))}
